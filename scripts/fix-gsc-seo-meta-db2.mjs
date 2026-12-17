@@ -8,7 +8,7 @@
 
 const SUPABASE_URL = "https://fdojxnluwuzsqeejslzo.supabase.co";
 const SERVICE_ROLE_KEY =
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZkb2p4bmx1d3V6c3FlZWpzbHpvIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc2NTg4NDMyOCwiZXhwIjoyMDgxNDYwMzI4fQ.FoMKTuznOjWu2MdD-32RrNXK8Birul1GY28dDXnVHlo";
+  process.env.SUPABASE_SERVICE_ROLE_KEY; // set it in .env.local (never commit the key)
 
 const SEO_UPDATES = [
   // Correct slug from DB listing (was "madinah-airport-taxi-transfer-guide" before)
