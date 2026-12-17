@@ -238,7 +238,7 @@ export default function DammamRiyadhRoutePageArabic() {
                     {
                         question: "هل توصلون إلى مطار الملك خالد في الرياض؟",
                         shortAnswer: "نعم",
-                        detailedAnswer: "نعم، يمكننا توصيلك إلى مطار الملك خالد الدولي (KAIA) في الرياض، أو إلى أي فندق أو مكتب أو منزل.",
+                        detailedAnswer: "نعم، يمكننا توصيلك إلى مطار الملك خالد الدولي (RUH) في الرياض، أو إلى أي فندق أو مكتب أو منزل.",
                         perspectives: []
                     }
                 ]}
