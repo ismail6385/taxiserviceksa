@@ -30,7 +30,9 @@ import { readVehicleOptions, TRIP_LABEL, formatOptionPrice } from '@/lib/vehicle
 type DocLang = 'en' | 'ar';
 type QuoteStatus = 'pending' | 'availability' | 'confirmed';
 type Arrangement = 'none' | 'direct' | 'border_change' | 'multiple';
-type PaymentPlan = 'cash' | 'advance' | 'prepaid' | 'online' | 'onboard' | 'paid' | 'none';
+type PaymentPlan = 'cash' | 'advance' | 'prepaid' | 'bank_after' | 'choice' | 'online' | 'onboard' | 'paid' | 'none';
+// Plans paid in cash or by bank transfer: no VAT (VAT applies to card payments).
+const NO_VAT_PLANS: PaymentPlan[] = ['cash', 'advance', 'prepaid', 'bank_after', 'choice'];
 type IncludedKey = 'vehicleDriver' | 'fuel' | 'tolls' | 'parking' | 'waiting' | 'borderFees';
 
 const TXT = {
@@ -76,6 +78,13 @@ const TXT = {
         optionCash: 'Option 1: Cash to the driver on the day', optionTransfer: 'Option 2: Bank transfer in advance',
         optionsNote: 'Please choose one option. The price depends on the payment method.',
         payPaidNote: 'Payment has been received in full. Thank you.',
+        payBankAfterRow: (d: number) => `Full amount by bank transfer within ${d} days of the invoice`,
+        payBankAfterNote: 'Payable by bank transfer after the service, on our invoice. No advance payment is required.',
+        choiceCashBank: 'Cash to the driver or bank transfer (no VAT)',
+        choiceCard: 'Card / online payment (incl. 15% VAT)',
+        choiceNote: 'Please let us know how you will pay. Cash and bank transfer prices do not include VAT; card payments include 15% VAT.',
+        noVatNote: 'Cash and bank transfer prices do not include VAT.',
+        bankDetails: 'Bank transfer details',
         vatLine: 'VAT (15%)', baseFareExVat: 'Base Transportation Fare (excl. VAT)',
         acceptancePaid: 'Your booking is confirmed and paid in full. We will share your driver\'s name and contact details before the pickup.',
         terms: 'Terms & Conditions',
@@ -136,6 +145,13 @@ const TXT = {
         optionCash: 'الخيار 1: نقداً للسائق يوم الخدمة', optionTransfer: 'الخيار 2: تحويل بنكي مقدماً',
         optionsNote: 'يرجى اختيار أحد الخيارين، يختلف السعر حسب طريقة الدفع.',
         payPaidNote: 'تم استلام المبلغ بالكامل. شكراً لكم.',
+        payBankAfterRow: (d: number) => `المبلغ كاملاً بتحويل بنكي خلال ${d} أيام من تاريخ الفاتورة`,
+        payBankAfterNote: 'يُدفع بتحويل بنكي بعد تقديم الخدمة بموجب فاتورتنا. لا يلزم دفع مقدم.',
+        choiceCashBank: 'نقداً للسائق أو تحويل بنكي (بدون ضريبة)',
+        choiceCard: 'بطاقة / دفع إلكتروني (شامل ضريبة 15%)',
+        choiceNote: 'يرجى إخبارنا بطريقة الدفع. أسعار النقد والتحويل البنكي لا تشمل الضريبة، والدفع بالبطاقة يشمل ضريبة 15%.',
+        noVatNote: 'أسعار النقد والتحويل البنكي لا تشمل ضريبة القيمة المضافة.',
+        bankDetails: 'بيانات التحويل البنكي',
         vatLine: 'ضريبة القيمة المضافة (15%)', baseFareExVat: 'أجرة النقل الأساسية (بدون الضريبة)',
         acceptancePaid: 'تم تأكيد حجزكم ودفع المبلغ بالكامل. سنرسل لكم اسم السائق ورقم التواصل قبل موعد الانطلاق.',
         terms: 'الشروط والأحكام',
@@ -239,6 +255,16 @@ export default function LetterheadPage() {
     // A fixed advance amount (e.g. 3,500 by bank, rest cash) wins over the percentage.
     const [advanceAmount, setAdvanceAmount] = useState('');
     const [paymentLink, setPaymentLink] = useState('');
+    const [bankAfterDays, setBankAfterDays] = useState(7);
+    // Printed on bank-transfer quotes; remembered in this browser.
+    const [bankDetails, setBankDetails] = useState('');
+    useEffect(() => {
+        try { setBankDetails(localStorage.getItem('quote-bank-details') || ''); } catch { /* storage blocked */ }
+    }, []);
+    const updateBankDetails = (v: string) => {
+        setBankDetails(v);
+        try { localStorage.setItem('quote-bank-details', v); } catch { /* storage blocked */ }
+    };
     const [extras, setExtras] = useState<ExtraCharge[]>([]);
     const [transferPrice, setTransferPrice] = useState<number | null>(null);
     const [showCardVat, setShowCardVat] = useState(true);
@@ -268,6 +294,8 @@ export default function LetterheadPage() {
                 if (data.status === 'confirmed' || data.status === 'completed') setQuoteStatus('confirmed');
                 // Cash-to-driver bookings with no advance recorded default to "full amount in cash".
                 if (!Number(data.deposit_amount) && (data.payment_method || 'Cash to Driver') === 'Cash to Driver') setPaymentPlan('cash');
+                // Bank transfer bookings open on 'bank transfer before the trip', not 25% advance + cash.
+                if (!Number(data.deposit_amount) && /bank|transfer/i.test(data.payment_method || '')) setPaymentPlan('prepaid');
                 if ((data.payment_status || '').toLowerCase() === 'paid') setPaymentPlan('paid');
                 if (isCardOrOnline(data.payment_method)) {
                     setShowCardVat(false);
@@ -432,6 +460,8 @@ export default function LetterheadPage() {
     };
     const cashPrice = priceLines(price);
     const total = cashPrice.total;
+    // "Customer chooses": the card price adds 15% VAT on the fare (not on extra charges).
+    const cardTotal = vatMode === 'none' ? Math.round((price * 1.15 + extrasTotal(extras)) * 100) / 100 : total;
     const twoOptions = !!transferPrice && transferPrice > 0 && transferPrice !== price;
     const hasPrice = booking.total_price !== undefined && booking.total_price !== null && price > 0;
     // Alternative vehicles quoted for this same trip, none chosen yet.
@@ -564,24 +594,42 @@ export default function LetterheadPage() {
                             setPaymentPlan(plan);
                             // Card payments carry 15% VAT: show the price as base + VAT.
                             if (plan === 'online' || plan === 'onboard') { setVatMode('added'); setShowCardVat(false); }
+                            // Cash / bank transfer: no VAT. Switching back from a card plan used
+                            // to keep the +15% (quote went out 15% too high). Keep VAT only when
+                            // "+15% VAT" was ticked on the booking itself.
+                            else if (NO_VAT_PLANS.includes(plan)) {
+                                if (!booking?.vat_added) setVatMode('none');
+                                setShowCardVat(plan !== 'choice');
+                            }
                         }} className="block w-full h-8 rounded border border-gray-300 px-2">
-                            <option value="cash">Full amount cash to driver (no advance)</option>
-                            <option value="advance">Advance + balance cash to driver</option>
-                            <option value="prepaid">Full amount in advance (bank transfer)</option>
-                            <option value="online">Pay online by card (payment link)</option>
-                            <option value="onboard">Pay in the car at pickup (card / payment link)</option>
+                            <option value="cash">Full amount cash to driver (no VAT)</option>
+                            <option value="prepaid">Full amount by bank transfer before the trip (no VAT)</option>
+                            <option value="bank_after">Bank transfer after the trip, on invoice (no VAT)</option>
+                            <option value="advance">Advance by bank + balance cash to driver (no VAT)</option>
+                            <option value="choice">Customer chooses: cash/bank (no VAT) or card (+15% VAT)</option>
+                            <option value="online">Pay online by card, payment link (+15% VAT)</option>
+                            <option value="onboard">Pay by card in the car at pickup (+15% VAT)</option>
                             <option value="paid">Paid in full (online / already received)</option>
                             <option value="none">Don&apos;t mention payment</option>
                         </select>
                         {(paymentPlan === 'online' || paymentPlan === 'onboard') && (
                             <input type="url" value={paymentLink} onChange={e => setPaymentLink(e.target.value)} placeholder="Paste payment link (optional)" className="block w-full h-8 rounded border border-gray-300 px-2" />
                         )}
+                        {paymentPlan === 'bank_after' && (
+                            <p className="flex items-center gap-1.5">Payable within <input type="number" min={1} value={bankAfterDays} onChange={e => setBankAfterDays(Math.max(1, Number(e.target.value) || 1))} className="w-14 h-6 rounded border border-gray-300 px-1" /> days of the invoice</p>
+                        )}
+                        {['prepaid', 'advance', 'bank_after', 'choice'].includes(paymentPlan) && (
+                            <textarea value={bankDetails} onChange={e => updateBankDetails(e.target.value)} rows={3} placeholder={'Bank details to print (optional, remembered):\nBank name, account name, IBAN'} className="block w-full rounded border border-gray-300 px-2 py-1" />
+                        )}
+                        {paymentPlan === 'advance' && advance >= total && total > 0 && (
+                            <p className="text-red-600 font-semibold">Advance is the full amount or more. Choose &quot;Full amount by bank transfer&quot; instead.</p>
+                        )}
                         {paymentPlan === 'advance' && (
                             <p className="flex items-center gap-1.5">
                                 {recordedDeposit > 0 ? `Advance recorded: ${curr} ${money(recordedDeposit)}` : <>Bank advance {curr} <input type="number" min={0} value={advanceAmount} onChange={e => setAdvanceAmount(e.target.value)} placeholder="e.g. 3500" className="w-20 h-6 rounded border border-gray-300 px-1" /> or <input type="number" min={0} max={100} value={advancePercent} onChange={e => setAdvancePercent(Math.min(100, Math.max(0, Number(e.target.value) || 0)))} className="w-12 h-6 rounded border border-gray-300 px-1" />%</>}
                             </p>
                         )}
-                        <select value={vatMode} onChange={e => setVatMode(e.target.value as typeof vatMode)} className="block w-full h-8 rounded border border-gray-300 px-2"><option value="none">No VAT line</option><option value="added">Add 15% VAT on top (e.g. 4,500 + 675 = 5,175)</option><option value="included">Price already includes 15% VAT (split it)</option></select>
+                        <select value={vatMode} onChange={e => setVatMode(e.target.value as typeof vatMode)} className="block w-full h-8 rounded border border-gray-300 px-2"><option value="none">No VAT (cash / bank transfer)</option><option value="added">Add 15% VAT on top (e.g. 4,500 + 675 = 5,175)</option><option value="included">Price already includes 15% VAT (split it)</option></select>
                         <label className="flex items-center gap-1.5"><input type="checkbox" checked={showCardVat} onChange={e => setShowCardVat(e.target.checked)} /> Card payments +15% VAT note</label>
                         <label className="flex items-center gap-1.5"><input type="checkbox" checked={showCancellation} onChange={e => setShowCancellation(e.target.checked)} /> Free cancellation up to 24 h</label>
                         <label className="flex items-center gap-1.5"><input type="checkbox" checked={showDocuments} onChange={e => setShowDocuments(e.target.checked)} /> Travel documents note (international)</label>
@@ -773,6 +821,21 @@ export default function LetterheadPage() {
                                         <span className="font-semibold text-sky-900">{t.payOnboardRow}</span><b className="text-sky-950 whitespace-nowrap">{curr} {money(total)}</b>
                                     </div>
                                 )}
+                                {paymentPlan === 'bank_after' && (
+                                    <div className="flex justify-between gap-3 px-4 py-1.5 border-b border-slate-200 text-[11px]">
+                                        <span className="font-semibold text-slate-800">{t.payBankAfterRow(bankAfterDays)}</span><b className="whitespace-nowrap">{curr} {money(total)}</b>
+                                    </div>
+                                )}
+                                {paymentPlan === 'choice' && (
+                                    <>
+                                        <div className="flex justify-between gap-3 px-4 py-1.5 border-b border-slate-200 text-[11px] bg-emerald-50">
+                                            <span className="font-semibold text-emerald-800">{t.choiceCashBank}</span><b className="text-emerald-900 whitespace-nowrap">{curr} {money(total)}</b>
+                                        </div>
+                                        <div className="flex justify-between gap-3 px-4 py-1.5 border-b border-slate-200 text-[11px] bg-sky-50">
+                                            <span className="font-semibold text-sky-900">{t.choiceCard}</span><b className="text-sky-950 whitespace-nowrap">{curr} {money(cardTotal)}</b>
+                                        </div>
+                                    </>
+                                )}
                                 {paymentPlan === 'prepaid' && (
                                     <div className="flex justify-between gap-3 px-4 py-1.5 border-b border-slate-200 text-[11px]">
                                         <span className="font-semibold text-slate-800">{t.payPrepaidRow}</span><b className="whitespace-nowrap">{curr} {money(total)}</b>
@@ -794,6 +857,15 @@ export default function LetterheadPage() {
                                     {!twoOptions && paymentPlan === 'advance' && advance > 0 && advance < total && <p className="text-slate-600">{t.paymentSecured} {t.bankNote}</p>}
                                     {!twoOptions && paymentPlan === 'cash' && <p className="text-slate-600">{t.payCashNote}</p>}
                                     {!twoOptions && paymentPlan === 'prepaid' && <p className="text-slate-600">{t.payPrepaidNote}</p>}
+                                    {!twoOptions && paymentPlan === 'bank_after' && <p className="text-slate-600">{t.payBankAfterNote}</p>}
+                                    {!twoOptions && paymentPlan === 'choice' && <p className="font-semibold text-slate-800">{t.choiceNote}</p>}
+                                    {!twoOptions && !includesVat && ['cash', 'prepaid', 'bank_after', 'advance'].includes(paymentPlan) && <p className="text-slate-600">{t.noVatNote}</p>}
+                                    {!twoOptions && bankDetails.trim() && ['prepaid', 'advance', 'bank_after', 'choice'].includes(paymentPlan) && (
+                                        <div className="mt-1 rounded border border-slate-200 bg-white px-3 py-1.5">
+                                            <p className="text-slate-500">{t.bankDetails}:</p>
+                                            <p className="whitespace-pre-wrap font-semibold text-slate-900" dir="ltr">{bankDetails.trim()}</p>
+                                        </div>
+                                    )}
                                     {!twoOptions && paymentPlan === 'online' && <p className="text-slate-600">{t.payOnlineNote}</p>}
                                     {!twoOptions && paymentPlan === 'onboard' && <p className="text-slate-600">{t.payOnboardNote}</p>}
                                     {!twoOptions && (paymentPlan === 'online' || paymentPlan === 'onboard') && paymentLink.trim() && (
