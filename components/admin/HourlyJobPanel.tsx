@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { Clock, CheckCircle2 } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { readExtras, type ExtraCharge } from '@/lib/extra-charges';
-import { ksaToday } from '@/lib/ksa-time';
+import { ksaToday, ksaNowTime } from '@/lib/ksa-time';
 
 // Hourly hire: booked N hours. When the job ends the admin enters the hours
 // actually used; any extra hours x rate become an "Extra hours" line in the
@@ -22,7 +22,19 @@ type HourlyBooking = {
     status: string;
     internal_notes?: string | null;
     extra_charges?: unknown;
+    pickup_date?: string | null;
+    trip_started_at?: string | null;
 };
+
+// Hours from the recorded start time (Start Job) until now, KSA time,
+// rounded up to the next half hour. Only for a job that started today.
+function hoursSinceStart(b: HourlyBooking): number | null {
+    if (!b.trip_started_at || b.pickup_date !== ksaToday()) return null;
+    const toMin = (t: string) => { const [h, m] = t.split(':').map(Number); return h * 60 + (m || 0); };
+    let mins = toMin(ksaNowTime()) - toMin(b.trip_started_at);
+    if (mins < 0) mins += 24 * 60;
+    return Math.ceil(mins / 30) / 2;
+}
 
 export default function HourlyJobPanel({ booking, hourlyRates, onCompleted }: {
     booking: HourlyBooking;
@@ -38,7 +50,8 @@ export default function HourlyJobPanel({ booking, hourlyRates, onCompleted }: {
     const defaultRate = hourlyRates[booking.vehicle_type || ''] || (booked > 0 && booking.total_price ? Math.round(Number(booking.total_price) / booked) : 0);
 
     const [open, setOpen] = useState(false);
-    const [actual, setActual] = useState<string>(booked ? String(booked) : '');
+    const sinceStart = hoursSinceStart(booking);
+    const [actual, setActual] = useState<string>(sinceStart ? String(sinceStart) : booked ? String(booked) : '');
     const [rate, setRate] = useState<string>(defaultRate ? String(defaultRate) : '');
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState<string | null>(null);
@@ -94,6 +107,9 @@ export default function HourlyJobPanel({ booking, hourlyRates, onCompleted }: {
             )}
             {open && (
                 <div className="space-y-3">
+                    {booking.trip_started_at && (
+                        <p className="text-xs text-violet-900">Started at <b>{booking.trip_started_at.slice(0, 5)}</b>{sinceStart ? <> · <b>{sinceStart} h</b> so far (filled in below, change if needed)</> : null}</p>
+                    )}
                     <div className="grid grid-cols-2 gap-3">
                         <label className="text-xs font-semibold text-gray-700">Hours actually used
                             <input type="number" min={0} step="0.5" inputMode="decimal" value={actual} onChange={e => setActual(e.target.value)} className="mt-1 w-full h-9 rounded-md border border-gray-300 px-2 text-sm font-bold bg-white" />

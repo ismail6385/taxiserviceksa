@@ -12,7 +12,7 @@ import { Clock, Loader2, Plus, FileText, Receipt, ClipboardList, MessageCircle, 
 import { supabase, vehicleClasses } from '@/lib/supabase';
 import { fetchAll } from '@/lib/fetch-all';
 import { adminFetch } from '@/lib/admin-fetch';
-import { ksaToday } from '@/lib/ksa-time';
+import { ksaToday, ksaNowTime } from '@/lib/ksa-time';
 import { readExtras, extrasTotal } from '@/lib/extra-charges';
 import HourlyJobPanel from '@/components/admin/HourlyJobPanel';
 
@@ -35,9 +35,14 @@ type Job = {
     extra_charges?: unknown;
     driver_name?: string | null;
     special_requests?: string | null;
+    trip_started_at?: string | null;
 };
 
-type Tab = 'upcoming' | 'complete' | 'done' | 'all';
+type Tab = 'upcoming' | 'progress' | 'complete' | 'done' | 'all';
+
+const STATUSES: [string, string][] = [
+    ['pending', 'Pending'], ['confirmed', 'Confirmed'], ['in_progress', 'In Progress'], ['completed', 'Completed'], ['cancelled', 'Cancelled'],
+];
 
 const VEHICLES = vehicleClasses.map(v => v.name);
 const shortVehicle = (v: string) => v.replace(/\s*\(.*\)\s*$/, '');
@@ -109,7 +114,8 @@ export default function HourlyJobsPage() {
         const open = (j: Job) => j.status !== 'completed' && j.status !== 'cancelled';
         const byDateAsc = (a: Job, b: Job) => `${a.pickup_date || '9999'} ${a.pickup_time || ''}`.localeCompare(`${b.pickup_date || '9999'} ${b.pickup_time || ''}`);
         return {
-            upcoming: jobs.filter(j => open(j) && (!j.pickup_date || j.pickup_date >= today)).sort(byDateAsc),
+            upcoming: jobs.filter(j => open(j) && j.status !== 'in_progress' && (!j.pickup_date || j.pickup_date >= today)).sort(byDateAsc),
+            progress: jobs.filter(j => j.status === 'in_progress').sort(byDateAsc),
             complete: jobs.filter(j => open(j) && j.pickup_date && j.pickup_date < today).sort(byDateAsc),
             done: jobs.filter(j => j.status === 'completed'),
             all: jobs,
@@ -160,9 +166,12 @@ export default function HourlyJobsPage() {
     };
 
     const setStatus = async (job: Job, status: string) => {
-        const { error: e } = await supabase.from('bookings').update({ status }).eq('id', job.id);
+        // Starting the job records the start time, used later to work out the hours used.
+        const patch: Partial<Job> = { status };
+        if (status === 'in_progress' && !job.trip_started_at) patch.trip_started_at = ksaNowTime();
+        const { error: e } = await supabase.from('bookings').update(patch).eq('id', job.id);
         if (e) { alert(`Not saved: ${e.message}`); return; }
-        setJobs(prev => prev.map(j => j.id === job.id ? { ...j, status } : j));
+        setJobs(prev => prev.map(j => j.id === job.id ? { ...j, ...patch } : j));
         if (job.customer_email && ['confirmed', 'cancelled', 'completed'].includes(status)) {
             adminFetch('/api/send-status-email', {
                 method: 'POST',
@@ -255,9 +264,9 @@ export default function HourlyJobsPage() {
             )}
 
             <div className="flex flex-wrap gap-1.5 rounded-xl bg-gray-100 p-1.5">
-                {([['upcoming', 'Upcoming'], ['complete', 'Needs completing'], ['done', 'Completed'], ['all', 'All']] as [Tab, string][]).map(([k, label]) => (
+                {([['upcoming', 'Upcoming'], ['progress', 'In Progress'], ['complete', 'Needs completing'], ['done', 'Completed'], ['all', 'All']] as [Tab, string][]).map(([k, label]) => (
                     <button key={k} type="button" onClick={() => setTab(k)} className={`flex-1 min-w-[110px] h-9 rounded-lg text-sm font-bold ${tab === k ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-500'}`}>
-                        {label} <span className={`ml-1 text-xs ${k === 'complete' && lists.complete.length ? 'text-red-600' : 'text-gray-400'}`}>{lists[k].length}</span>
+                        {label} <span className={`ml-1 text-xs ${(k === 'complete' && lists.complete.length) ? 'text-red-600' : (k === 'progress' && lists.progress.length) ? 'text-violet-700' : 'text-gray-400'}`}>{lists[k].length}</span>
                     </button>
                 ))}
             </div>
@@ -286,6 +295,7 @@ export default function HourlyJobsPage() {
                                         <p className="font-bold text-gray-900">{job.customer_name || 'No name'} <span className="text-xs font-mono text-gray-400">#{job.id.slice(0, 8).toUpperCase()}</span></p>
                                         <p className="text-sm text-gray-600">{job.pickup_date || 'Date TBD'} · {time12(job.pickup_time)} · <b>{job.duration_hours || '?'} h</b> · {shortVehicle(job.vehicle_type || '')}</p>
                                         <p className="text-sm text-gray-600 truncate">📍 {job.pickup_location || 'Pickup TBD'}{job.driver_name ? ` · 🚗 ${job.driver_name}` : ''}</p>
+                                        {job.trip_started_at && <p className="text-xs font-semibold text-violet-700">▶ Started at {time12(job.trip_started_at)}</p>}
                                     </div>
                                     <div className="text-right">
                                         <span className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-bold ${STATUS_STYLE[job.status] || 'bg-gray-100 text-gray-700'}`}>{job.status.replace('_', ' ')}</span>
@@ -307,13 +317,16 @@ export default function HourlyJobsPage() {
 
                                 <div className="flex flex-wrap gap-1.5">
                                     {job.status === 'pending' && <button type="button" onClick={() => setStatus(job, 'confirmed')} className="h-8 px-2.5 rounded-md bg-emerald-600 text-xs font-bold text-white">Confirm</button>}
+                                    {job.status === 'confirmed' && <button type="button" onClick={() => setStatus(job, 'in_progress')} className="h-8 px-2.5 rounded-md bg-violet-700 text-xs font-bold text-white">▶ Start Job</button>}
+                                    <select value={job.status} onChange={e => { const v = e.target.value; if (v === 'cancelled' && !confirm('Cancel this hourly job?')) return; setStatus(job, v); }} title="Change status" className="h-8 rounded-md border border-gray-200 bg-white px-1.5 text-xs font-semibold text-gray-700">
+                                        {STATUSES.map(([v, label]) => <option key={v} value={v}>{label}</option>)}
+                                    </select>
                                     <a href={`/admin/bookings/${job.id}/letterhead/`} target="_blank" className="h-8 px-2.5 rounded-md border border-gray-200 text-xs font-semibold text-gray-700 inline-flex items-center gap-1 hover:bg-gray-50"><FileText className="w-3.5 h-3.5" /> Quotation</a>
                                     <a href={`/admin/bookings/${job.id}/invoice/`} target="_blank" className="h-8 px-2.5 rounded-md border border-gray-200 text-xs font-semibold text-gray-700 inline-flex items-center gap-1 hover:bg-gray-50"><FileText className="w-3.5 h-3.5" /> Invoice</a>
                                     <a href={`/admin/bookings/${job.id}/receipt/`} target="_blank" className="h-8 px-2.5 rounded-md border border-gray-200 text-xs font-semibold text-gray-700 inline-flex items-center gap-1 hover:bg-gray-50"><Receipt className="w-3.5 h-3.5" /> Receipt</a>
                                     <a href={`/admin/bookings/${job.id}/handover/`} target="_blank" className="h-8 px-2.5 rounded-md border border-gray-200 text-xs font-semibold text-gray-700 inline-flex items-center gap-1 hover:bg-gray-50"><ClipboardList className="w-3.5 h-3.5" /> Driver sheet</a>
                                     {waLink && <a href={waLink} target="_blank" className="h-8 px-2.5 rounded-md border border-green-200 text-xs font-semibold text-green-700 inline-flex items-center gap-1 hover:bg-green-50"><MessageCircle className="w-3.5 h-3.5" /> WhatsApp</a>}
                                     <Link href={`/admin/bookings/?open=${job.id}`} className="h-8 px-2.5 rounded-md border border-gray-200 text-xs font-semibold text-gray-700 inline-flex items-center gap-1 hover:bg-gray-50"><ExternalLink className="w-3.5 h-3.5" /> Edit in Bookings</Link>
-                                    {job.status !== 'cancelled' && job.status !== 'completed' && <button type="button" onClick={() => { if (confirm('Cancel this hourly job?')) setStatus(job, 'cancelled'); }} className="h-8 px-2.5 rounded-md text-xs font-semibold text-red-600 hover:bg-red-50">Cancel job</button>}
                                 </div>
                             </div>
                         );
