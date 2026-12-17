@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useCallback } from 'react';
 import { supabase } from '@/lib/supabase';
+import { fetchAll } from '@/lib/fetch-all';
 import { useRouter } from 'next/navigation';
 import {
     Calendar, Clock, CheckCircle2, DollarSign, TrendingUp,
@@ -89,11 +90,7 @@ export default function AdminDashboard() {
 
     const fetchData = useCallback(async () => {
         const [{ data: bData }, { count: sCount }] = await Promise.all([
-            supabase
-                .from('bookings')
-                .select('id,created_at,status,pickup_location,destination,pickup_date,pickup_time,vehicle_type,customer_name,customer_phone,driver_name,total_price,currency')
-                .is('deleted_at', null)
-                .order('created_at', { ascending: false }),
+            fetchAll((from, to) => supabase.from('bookings').select('id,created_at,status,pickup_location,destination,pickup_date,pickup_time,vehicle_type,customer_name,customer_phone,driver_name,total_price,currency').is('deleted_at', null).order('created_at', { ascending: false }).order('id').range(from, to)),
             supabase
                 .from('support_inquiries')
                 .select('id', { count: 'exact', head: true })

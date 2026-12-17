@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase';
+import { fetchAll } from '@/lib/fetch-all';
 import { ksaToday } from '@/lib/ksa-time';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
@@ -55,10 +56,7 @@ export default function AdminCalendarPage() {
 
     const fetchBookings = async () => {
         try {
-            const { data, error } = await supabase
-                .from('bookings')
-                .select('id, pickup_date, pickup_time, customer_name, pickup_location, destination, vehicle_type, passengers, status')
-                .order('pickup_date', { ascending: true });
+            const { data, error } = await fetchAll((from, to) => supabase.from('bookings').select('id, pickup_date, pickup_time, customer_name, pickup_location, destination, vehicle_type, passengers, status').order('pickup_date', { ascending: true }).order('id').range(from, to));
             if (error) throw error;
             setBookings(data || []);
         } catch (e) {

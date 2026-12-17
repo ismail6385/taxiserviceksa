@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
+import { fetchAll } from '@/lib/fetch-all';
 import { Loader2, AlertTriangle, Check, Copy, Link2 } from 'lucide-react';
 import { adminFetch } from '@/lib/admin-fetch';
 import { Button } from '@/components/ui/button';
@@ -69,13 +70,15 @@ export default function CommissionsPage() {
                 .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
                 .then(j => setLinks(j.links || []))
                 .catch(() => setLinksError('Could not load driver links.'));
-            const query = (fields: string) => supabase
+            const query = (fields: string) => fetchAll<any>((from, to) => supabase
                 .from('bookings')
                 .select(fields)
                 .is('deleted_at', null)
                 .not('driver_name', 'is', null)
                 .neq('driver_name', '')
-                .order('pickup_date', { ascending: false });
+                .order('pickup_date', { ascending: false })
+                .order('id')
+                .range(from, to));
             let { data, error } = await query(`${FIELDS},driver_cost`);
             if (isMissingCostColumn(error)) {
                 setCostsEnabled(false);

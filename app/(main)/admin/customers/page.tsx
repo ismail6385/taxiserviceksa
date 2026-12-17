@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase';
+import { fetchAll } from '@/lib/fetch-all';
 import { useRouter } from 'next/navigation';
 import {
     Search, Crown, Phone, Mail, Eye, Loader2,
@@ -90,11 +91,7 @@ export default function CustomersPage() {
     const fetchCustomers = async () => {
         setLoading(true);
         const [{ data: bData }, { data: nData }] = await Promise.all([
-            supabase
-                .from('bookings')
-                .select('id,customer_phone,customer_name,customer_email,pickup_location,destination,pickup_date,status,total_price,currency,vehicle_type,created_at')
-                .is('deleted_at', null)
-                .order('created_at', { ascending: false }),
+            fetchAll((from, to) => supabase.from('bookings').select('id,customer_phone,customer_name,customer_email,pickup_location,destination,pickup_date,status,total_price,currency,vehicle_type,created_at').is('deleted_at', null).order('created_at', { ascending: false }).order('id').range(from, to)),
             supabase.from('customer_notes').select('phone,notes'),
         ]);
 

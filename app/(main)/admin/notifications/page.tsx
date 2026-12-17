@@ -3,6 +3,7 @@
 import { useEffect, useState, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
+import { fetchAll } from '@/lib/fetch-all';
 import { adminFetch } from '@/lib/admin-fetch';
 import {
     Mail, Search, RefreshCw, Send, Loader2,
@@ -95,12 +96,7 @@ export default function NotificationsPage() {
 
     const fetchData = async () => {
         setLoading(true);
-        const { data } = await supabase
-            .from('bookings')
-            .select('id,customer_name,customer_email,status,internal_notes')
-            .is('deleted_at', null)
-            .not('internal_notes', 'is', null)
-            .order('created_at', { ascending: false });
+        const { data } = await fetchAll((from, to) => supabase.from('bookings').select('id,customer_name,customer_email,status,internal_notes').is('deleted_at', null).not('internal_notes', 'is', null).order('created_at', { ascending: false }).order('id').range(from, to));
         setBookings((data as Booking[]) || []);
         setLoading(false);
     };

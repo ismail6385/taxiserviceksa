@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
+import { fetchAll } from '@/lib/fetch-all';
 import { ksaToday, shiftIsoDate } from '@/lib/ksa-time';
 import { Loader2, MapPin, ArrowRight, X, Search, Car } from 'lucide-react';
 import DriverMessageDialog from '@/components/admin/DriverMessageDialog';
@@ -135,10 +136,10 @@ export default function TripsByCity({ initialView = 'all' }: { initialView?: 'al
             if (!session) { router.push('/admin/login'); return; }
             // All columns: the driver message needs stops, return leg, payment and more.
             const cols = '*';
-            let res = await supabase.from('bookings').select(cols).is('deleted_at', null).order('pickup_date', { ascending: false });
+            let res = await fetchAll<any>((from, to) => supabase.from('bookings').select(cols).is('deleted_at', null).order('pickup_date', { ascending: false }).order('id').range(from, to));
             // Older databases may not have the soft-delete column.
-            if (res.error) res = await supabase.from('bookings').select(cols).order('pickup_date', { ascending: false });
-            if (res.error) setError(res.error.message);
+            if (res.error) res = await fetchAll<any>((from, to) => supabase.from('bookings').select(cols).order('pickup_date', { ascending: false }).order('id').range(from, to));
+            if (res.error) setError(res.error.message || 'Could not load trips');
             setTrips((res.data as Trip[]) || []);
             setLoading(false);
         });

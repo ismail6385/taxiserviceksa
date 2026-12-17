@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { supabase, vehicleClasses } from '@/lib/supabase';
+import { fetchAll } from '@/lib/fetch-all';
 import { TEAM_DRIVERS } from '@/lib/team-drivers';
 import { ksaToday, ksaNowTime, shiftIsoDate } from '@/lib/ksa-time';
 import ManualEmailBox from '@/components/admin/ManualEmailBox';
@@ -592,10 +593,7 @@ export default function BookingsPage() {
 
     const fetchBookings = async () => {
         try {
-            const { data, error } = await supabase
-                .from('bookings')
-                .select('*')
-                .order('created_at', { ascending: false });
+            const { data, error } = await fetchAll((from, to) => supabase.from('bookings').select('*').order('created_at', { ascending: false }).order('id').range(from, to));
 
             if (error) throw error;
             setBookings(data || []);

@@ -3,6 +3,7 @@
 import { useEffect, useState, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
+import { fetchAll } from '@/lib/fetch-all';
 import {
     BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer,
     PieChart, Pie, Cell, Legend
@@ -53,11 +54,7 @@ export default function ReportsPage() {
     useEffect(() => {
         supabase.auth.getSession().then(({ data: { session } }) => {
             if (!session) { router.push('/admin/login'); return; }
-            supabase
-                .from('bookings')
-                .select('id,pickup_location,destination,pickup_date,vehicle_type,status,total_price,currency,created_at')
-                .is('deleted_at', null)
-                .then(({ data }) => {
+            fetchAll((from, to) => supabase.from('bookings').select('id,pickup_location,destination,pickup_date,vehicle_type,status,total_price,currency,created_at').is('deleted_at', null).order('created_at', { ascending: false }).order('id').range(from, to)).then(({ data }) => {
                     setBookings((data as Booking[]) || []);
                     setLoading(false);
                 });
@@ -174,7 +171,7 @@ export default function ReportsPage() {
                 </div>
                 <Button
                     variant="outline" size="sm"
-                    onClick={() => { setBookings([]); setLoading(true); supabase.from('bookings').select('id,pickup_location,destination,pickup_date,vehicle_type,status,total_price,currency,created_at').is('deleted_at', null).then(({ data }) => { setBookings((data as Booking[]) || []); setLoading(false); }); }}
+                    onClick={() => { setBookings([]); setLoading(true); fetchAll((from, to) => supabase.from('bookings').select('id,pickup_location,destination,pickup_date,vehicle_type,status,total_price,currency,created_at').is('deleted_at', null).order('created_at', { ascending: false }).order('id').range(from, to)).then(({ data }) => { setBookings((data as Booking[]) || []); setLoading(false); }); }}
                     className="border-neutral-600 text-neutral-300 hover:bg-neutral-800 gap-2 shrink-0"
                 >
                     <RefreshCw className="w-4 h-4" /> Refresh
