@@ -56,6 +56,7 @@ import { getPrice } from '@/lib/pricing';
 import { validateRoundTrip, hasStructuredReturnLeg, getReturnRoute, isSameDate, DELIVERY_ITEM_TYPES } from '@/lib/booking-validation';
 import ItineraryLegsEditor, { type ItineraryLeg } from '@/components/admin/ItineraryLegsEditor';
 import { VehicleOptionsEditor, VehicleOptionsView } from '@/components/admin/VehicleQuoteOptions';
+import HourlyJobPanel from '@/components/admin/HourlyJobPanel';
 import { type VehicleOption, readVehicleOptions, cleanVehicleOptions, applySelectedOption, vehicleOptionsText, newOptionId } from '@/lib/vehicle-options';
 import AdditionalStopsEditor, { type AdditionalStop } from '@/components/admin/AdditionalStopsEditor';
 import DriverMessageDialog from '@/components/admin/DriverMessageDialog';
@@ -290,6 +291,8 @@ interface Booking {
     // Alternative vehicle quotes for the same trip (lib/vehicle-options.ts).
     // undefined when the column does not exist yet in the database.
     vehicle_options?: VehicleOption[] | null;
+    // Extra charge lines (lib/extra-charges.ts), e.g. border fee, extra hours.
+    extra_charges?: unknown;
 }
 
 // Shown under a list row's price when a booking carries several vehicle quotes.
@@ -3090,6 +3093,27 @@ Please let us know if you would like to proceed with the booking. *Taxi Service 
                                             </div>
                                         </div>
                                     </div>
+
+                                    {/* Hourly hire: hours actually used -> extra hours charge, complete the job */}
+                                    {!isEditing && selectedBooking.trip_type === 'hourly' && (
+                                        <HourlyJobPanel
+                                            booking={selectedBooking}
+                                            hourlyRates={hourlyRates}
+                                            onCompleted={async (patch, markCompleted) => {
+                                                const merged = { ...selectedBooking, ...patch } as Booking;
+                                                setSelectedBooking(merged);
+                                                setEditedBooking(merged);
+                                                setBookings(prev => prev.map(b => b.id === merged.id ? { ...b, ...patch } as Booking : b));
+                                                if (markCompleted && selectedBooking.status !== 'completed') {
+                                                    await updateStatus(selectedBooking.id, 'completed');
+                                                }
+                                                // updateStatus works from the list as it was; reload the saved row
+                                                // so the extra hours and notes show correctly.
+                                                await refreshSelectedBooking(selectedBooking.id);
+                                                setEditedBooking(prev => prev && prev.id === selectedBooking.id ? { ...prev, ...patch, status: markCompleted ? 'completed' : prev.status } as Booking : prev);
+                                            }}
+                                        />
+                                    )}
 
                                     {/* Alternative vehicle quotes for this same trip */}
                                     {isEditing ? (

@@ -30,6 +30,8 @@ interface Booking {
     pickup_time: string;
     trip_end_date?: string;
     vehicle_type: string;
+    trip_type?: 'point_to_point' | 'hourly' | null;
+    duration_hours?: number | null;
     passengers: number;
     luggage: number;
     customer_name: string;
@@ -243,6 +245,12 @@ export default function HandoverPage() {
                                 <p className="text-sm font-bold text-slate-900">{booking.destination}</p>
                             </div>
                         </div>
+                        {booking.trip_type === 'hourly' && (
+                            <div className="mt-4 rounded-lg border border-violet-200 bg-violet-50 px-3 py-2">
+                                <p className="text-[10px] font-bold text-violet-500 uppercase leading-none mb-1">Hourly Hire</p>
+                                <p className="text-sm font-bold text-violet-900">{booking.duration_hours || '?'} hours booked. Note the end time; extra hours are charged.</p>
+                            </div>
+                        )}
                     </div>
 
                     {booking.booking_type === 'delivery' && (booking.item_description || booking.item_size_weight) && (
