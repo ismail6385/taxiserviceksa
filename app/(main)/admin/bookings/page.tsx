@@ -1074,6 +1074,17 @@ export default function BookingsPage() {
         setFlightStatusResult(null);
     };
 
+    // /admin/bookings/?open=<id> (e.g. from Hourly Jobs) opens that booking once loaded.
+    useEffect(() => {
+        if (!bookings.length || typeof window === 'undefined') return;
+        const id = new URLSearchParams(window.location.search).get('open');
+        if (!id) return;
+        const b = bookings.find(x => x.id === id);
+        if (b) openBookingDetails(b);
+        window.history.replaceState(null, '', window.location.pathname);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [bookings.length]);
+
     // Clicking anywhere on a booking row/card opens it, so the details are
     // never hidden behind the Actions column on smaller screens. Clicks on
     // the row's own controls (buttons, links, checkbox, status dropdown,
