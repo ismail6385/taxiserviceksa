@@ -11,6 +11,7 @@ import { getReturnRoute, DELIVERY_ITEM_TYPES } from '@/lib/booking-validation';
 import { ksaToday } from '@/lib/ksa-time';
 import { driverDocFromParams, loadDocBooking } from '@/lib/doc-source';
 import { ExtraCharge, readExtras, extrasTotal } from '@/lib/extra-charges';
+import { readPayments, paymentsTotal, paymentMethodSummary, type Payment } from '@/lib/payments';
 import ExtraChargesEditor from '@/components/admin/ExtraChargesEditor';
 import { ArrowLeft, Mail, Printer, Languages, ShieldCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -71,7 +72,7 @@ const TXT: Record<DocLang, Record<string, string>> = {
     },
 };
 
-const METHOD_AR: Record<string, string> = { 'Cash to Driver': 'نقداً للسائق', Online: 'دفع إلكتروني', 'Bank Transfer': 'تحويل بنكي', 'Card Payment': 'بطاقة', 'Cash + Bank Transfer': 'نقداً + تحويل بنكي' };
+const METHOD_AR: Record<string, string> = { Cash: 'نقداً', Card: 'بطاقة', 'Online Link': 'رابط دفع إلكتروني', Other: 'أخرى', 'Cash to Driver': 'نقداً للسائق', Online: 'دفع إلكتروني', 'Bank Transfer': 'تحويل بنكي', 'Card Payment': 'بطاقة', 'Cash + Bank Transfer': 'نقداً + تحويل بنكي' };
 
 interface Booking {
     id: string;
@@ -93,6 +94,7 @@ interface Booking {
     extra_charges?: unknown;
     vat_added?: boolean | null;
     deposit_amount?: number | null;
+    payments?: unknown;
     passenger_nationality?: string | null;
     currency?: string;
     payment_status?: string;
@@ -134,6 +136,7 @@ export default function ReceiptPage() {
         setCashPart(cash); setBankPart(bank);
         setAmountPaid(((Number(cash) || 0) + (Number(bank) || 0)).toFixed(2));
     };
+    const [paymentsList, setPaymentsList] = useState<Payment[]>([]);
     const [receiptNote, setReceiptNote] = useState('');
     const [payerName, setPayerName] = useState('');
     const [paymentConfirmed, setPaymentConfirmed] = useState(false);
@@ -156,6 +159,19 @@ export default function ReceiptPage() {
                 if (status.includes('partial') && data.deposit_amount) setAmountPaid(Number(data.deposit_amount).toFixed(2));
                 else if (data.total_price) setAmountPaid((Number(data.total_price) + vat + extrasTotal(ex)).toFixed(2));
                 if (status === 'paid') setPaymentConfirmed(true);
+                // Payments recorded on the booking (e.g. 500 cash + 150 bank transfer) fill
+                // in the amount received and the method; each one is listed on the receipt.
+                const pays = readPayments(data.payments);
+                setPaymentsList(pays);
+                if (pays.length) {
+                    setAmountPaid(paymentsTotal(pays).toFixed(2));
+                    const m = paymentMethodSummary(pays);
+                    if (m) setPaymentMethod(m);
+                    if (m === 'Cash + Bank Transfer') {
+                        setCashPart(String(paymentsTotal(pays.filter(p => p.method === 'Cash'))));
+                        setBankPart(String(paymentsTotal(pays.filter(p => p.method === 'Bank Transfer'))));
+                    }
+                }
             } catch (err) {
                 console.error('Error fetching booking:', err);
             } finally {
@@ -394,8 +410,12 @@ export default function ReceiptPage() {
                                 : <Line k={t.passengers} v={booking.passengers} />}
                             {booking.passenger_nationality && <Line k={t.nationality} v={booking.passenger_nationality} />}
                             <Line k={t.paymentMethod} v={lang === 'ar' ? (METHOD_AR[paymentMethod] || paymentMethod) : paymentMethod} />
-                            {isSplit && Number(cashPart) > 0 && <Line k={t.cashPart} v="" amt={money(Number(cashPart))} />}
-                            {isSplit && Number(bankPart) > 0 && <Line k={t.bankPart} v="" amt={money(Number(bankPart))} />}
+                            {paymentsList.length > 1 && Math.abs(paymentsTotal(paymentsList) - received) < 0.01
+                                ? paymentsList.map((p, i) => <Line key={i} k={`· ${lang === 'ar' ? (METHOD_AR[p.method] || p.method) : p.method}`} v={p.date ? <span className="text-slate-500">{p.date}{p.note ? ` · ${p.note}` : ''}</span> : (p.note || '')} amt={money(p.amount)} />)
+                                : <>
+                                    {isSplit && Number(cashPart) > 0 && <Line k={t.cashPart} v="" amt={money(Number(cashPart))} />}
+                                    {isSplit && Number(bankPart) > 0 && <Line k={t.bankPart} v="" amt={money(Number(bankPart))} />}
+                                </>}
                             {partial && <Line k={t.bookingTotal} v={`${t.balanceRemaining}: ${money(total - received)}`} amt={money(total)} />}
                             {receiptNote.trim() && <Line k={t.remarks} v={<span className="italic">{receiptNote.trim()}</span>} />}
                             <tr className="bg-emerald-50">

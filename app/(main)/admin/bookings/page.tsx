@@ -57,6 +57,7 @@ import { validateRoundTrip, hasStructuredReturnLeg, getReturnRoute, isSameDate, 
 import ItineraryLegsEditor, { type ItineraryLeg } from '@/components/admin/ItineraryLegsEditor';
 import { VehicleOptionsEditor, VehicleOptionsView } from '@/components/admin/VehicleQuoteOptions';
 import HourlyJobPanel from '@/components/admin/HourlyJobPanel';
+import PaymentsEditor from '@/components/admin/PaymentsEditor';
 import { type VehicleOption, readVehicleOptions, cleanVehicleOptions, applySelectedOption, vehicleOptionsText, newOptionId } from '@/lib/vehicle-options';
 import AdditionalStopsEditor, { type AdditionalStop } from '@/components/admin/AdditionalStopsEditor';
 import DriverMessageDialog from '@/components/admin/DriverMessageDialog';
@@ -293,6 +294,8 @@ interface Booking {
     vehicle_options?: VehicleOption[] | null;
     // Extra charge lines (lib/extra-charges.ts), e.g. border fee, extra hours.
     extra_charges?: unknown;
+    // Payments received in parts (lib/payments.ts), e.g. cash + bank transfer.
+    payments?: unknown;
 }
 
 // Shown under a list row's price when a booking carries several vehicle quotes.
@@ -3122,6 +3125,20 @@ Please let us know if you would like to proceed with the booking. *Taxi Service 
                                                 // so the extra hours and notes show correctly.
                                                 await refreshSelectedBooking(selectedBooking.id);
                                                 setEditedBooking(prev => prev && prev.id === selectedBooking.id ? { ...prev, ...patch, status: markCompleted ? 'completed' : prev.status } as Booking : prev);
+                                            }}
+                                        />
+                                    )}
+
+                                    {/* Payments received (cash, bank transfer... in parts) */}
+                                    {!isEditing && (
+                                        <PaymentsEditor
+                                            key={`${selectedBooking.id}-${selectedBooking.total_price}`}
+                                            booking={selectedBooking}
+                                            onSaved={(patch) => {
+                                                const merged = { ...selectedBooking, ...patch } as Booking;
+                                                setSelectedBooking(merged);
+                                                setEditedBooking(merged);
+                                                setBookings(prev => prev.map(b => b.id === merged.id ? { ...b, ...patch } as Booking : b));
                                             }}
                                         />
                                     )}

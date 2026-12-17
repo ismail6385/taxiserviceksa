@@ -15,6 +15,7 @@ import { adminFetch } from '@/lib/admin-fetch';
 import { ksaToday, ksaNowTime } from '@/lib/ksa-time';
 import { readExtras, extrasTotal } from '@/lib/extra-charges';
 import HourlyJobPanel from '@/components/admin/HourlyJobPanel';
+import PaymentsEditor from '@/components/admin/PaymentsEditor';
 
 type Job = {
     id: string;
@@ -36,6 +37,9 @@ type Job = {
     driver_name?: string | null;
     special_requests?: string | null;
     trip_started_at?: string | null;
+    payments?: unknown;
+    vat_added?: boolean | null;
+    payment_status?: string | null;
 };
 
 type Tab = 'upcoming' | 'progress' | 'complete' | 'done' | 'all';
@@ -313,6 +317,10 @@ export default function HourlyJobsPage() {
                                             if (markCompleted && job.status !== 'completed') await setStatus({ ...job, ...patch }, 'completed');
                                         }}
                                     />
+                                )}
+
+                                {job.status !== 'cancelled' && (
+                                    <PaymentsEditor key={`${job.id}-${job.total_price}-${extrasTotal(extras)}`} booking={job} onSaved={patch => setJobs(prev => prev.map(j => j.id === job.id ? { ...j, ...patch } as Job : j))} />
                                 )}
 
                                 <div className="flex flex-wrap gap-1.5">

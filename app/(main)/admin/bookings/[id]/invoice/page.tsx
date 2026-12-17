@@ -14,6 +14,7 @@ import { ksaToday } from '@/lib/ksa-time';
 import { cleanCustomerNote, splitVat, isCardOrOnline } from '@/lib/doc-helpers';
 import { driverDocFromParams, loadDocBooking } from '@/lib/doc-source';
 import { ExtraCharge, readExtras, extrasTotal } from '@/lib/extra-charges';
+import { readPayments } from '@/lib/payments';
 import ExtraChargesEditor from '@/components/admin/ExtraChargesEditor';
 import {
     Printer,
@@ -113,7 +114,7 @@ const INVOICE_TEXT: Record<DocLang, Record<string, string>> = {
 };
 
 const STATUS_LABEL_KEY: Record<NormalizedStatus, string> = { paid: 'statusPaid', unpaid: 'statusUnpaid', partial: 'statusPartial' };
-const METHOD_AR: Record<string, string> = { 'Cash to Driver': 'نقداً للسائق', 'Online': 'دفع إلكتروني', 'Bank Transfer': 'تحويل بنكي', 'Cash + Bank Transfer': 'نقداً + تحويل بنكي' };
+const METHOD_AR: Record<string, string> = { 'Cash': 'نقداً', 'Card': 'بطاقة', 'Online Link': 'رابط دفع إلكتروني', 'Other': 'أخرى', 'Cash to Driver': 'نقداً للسائق', 'Online': 'دفع إلكتروني', 'Bank Transfer': 'تحويل بنكي', 'Cash + Bank Transfer': 'نقداً + تحويل بنكي' };
 
 function normalizeStatus(raw: string): NormalizedStatus {
     const v = (raw || '').toLowerCase();
@@ -162,6 +163,7 @@ interface Booking {
     itinerary_legs?: { date: string; time: string; pickup: string; dropoff: string }[] | null;
     additional_stops?: Stop[] | null;
     deposit_amount?: number | null;
+    payments?: unknown;
     passenger_nationality?: string | null;
     booking_type?: 'passenger' | 'delivery';
     recipient_name?: string | null;
@@ -396,6 +398,9 @@ export default function InvoicePage() {
         : vatMode === 'included' ? splitVat(fare) : null;
     const total = (vatMode === 'added' && vatSplit ? fare + vatSplit.vat : fare) + extrasTotal(extras);
     const received = status === 'paid' ? total : status === 'partial' ? Math.min(booking.deposit_amount || 0, total) : 0;
+    // Each payment recorded on the booking (e.g. SAR 500 cash + SAR 150 bank transfer).
+    const paymentsList = readPayments(booking.payments);
+    const methodName = (m: string) => (lang === 'ar' ? METHOD_AR[m] || m : m);
     const balance = Math.max(total - received, 0);
     const STATUS_STYLE: Record<NormalizedStatus, string> = {
         paid: 'border-emerald-600 text-emerald-700',
@@ -1003,6 +1008,9 @@ export default function InvoicePage() {
                                 <Row label={t.paymentMethodLabel} value={lang === 'ar' ? (METHOD_AR[paymentMethod] || paymentMethod) : paymentMethod} />
                                 <Row label={t.invoiceStatus} value={t[STATUS_LABEL_KEY[status]]} />
                                 <Row label={t.amountReceived} value={money(received)} />
+                                {paymentsList.map((p, i) => (
+                                    <Row key={i} label={`  · ${methodName(p.method)}${p.date ? ` (${p.date})` : ''}`} value={money(p.amount)} />
+                                ))}
                                 <Row label={t.outstanding} value={money(balance)} />
                             </dl>
                             <p className="mt-1.5 text-[11px] text-slate-600">{paymentNote}</p>
@@ -1027,6 +1035,9 @@ export default function InvoicePage() {
                                 <span className="text-[15px] font-black whitespace-nowrap">{money(total)}</span>
                             </div>
                             <div className="flex justify-between px-3 py-1.5 border-b border-slate-200"><span>{t.amountReceived}</span><span className="font-semibold text-emerald-700">{money(received)}</span></div>
+                            {paymentsList.map((p, i) => (
+                                <div key={i} className="flex justify-between px-3 py-1 border-b border-slate-100 text-[10.5px] text-slate-600"><span>· {methodName(p.method)}{p.date ? ` (${p.date})` : ''}</span><span>{money(p.amount)}</span></div>
+                            ))}
                             <div className="flex justify-between px-3 py-1.5"><span className="font-bold">{status === 'unpaid' ? t.amountDue : t.outstanding}</span><span className={`font-black ${balance > 0 ? 'text-red-700' : 'text-slate-900'}`}>{money(balance)}</span></div>
                         </section>
                     </div>
