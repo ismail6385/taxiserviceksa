@@ -26,7 +26,7 @@ const LUG = [
 ];
 
 // Passengers + luggage -> smallest listed vehicle that fits; cards swipe on mobile.
-export default function BahrainFleet() {
+export default function BahrainFleet({ from = 'Dammam' }: { from?: string } = {}) {
     const [p, setP] = useState('a');
     const [l, setL] = useState('normal');
     const pax = PAX.find((x) => x.key === p)!.n;
@@ -62,7 +62,7 @@ export default function BahrainFleet() {
                     <p>More than one vehicle carries - send exact numbers and we suggest a combination.</p>
                 )}
                 {pick && (
-                    <Link href={`/booking/?${new URLSearchParams({ from: 'Dammam', to: 'Bahrain', vehicle: pick.name, passengers: String(pax), luggage: String(bags) }).toString()}`} className="group inline-flex items-center gap-2 font-bold text-[#ff8a95]">
+                    <Link href={`/booking/?${new URLSearchParams({ from, to: 'Bahrain', vehicle: pick.name, passengers: String(pax), luggage: String(bags) }).toString()}`} className="group inline-flex items-center gap-2 font-bold text-[#ff8a95]">
                         Quote with this vehicle <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
                     </Link>
                 )}
