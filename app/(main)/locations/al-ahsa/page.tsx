@@ -10,17 +10,19 @@ import WhatsAppIcon from '@/components/WhatsAppIcon';
 import ApprovedDriversForLocation from '@/components/ApprovedDriversForLocation';
 
 export const metadata: Metadata = {
-    title: 'Private Car Transfer, Taxi and Chauffeur Service in Al-Ahsa | Taxi Service KSA',
-    description: 'Premium private transfer and executive chauffeur service in Al-Ahsa. Professional, reliable intercity transport and airport pickups. Book online.',
-    keywords: ['Al-Ahsa VIP private transfer', 'Executive chauffeur Al-Ahsa', 'Al-Ahsa taxi service', 'Hofuf taxi', 'Al-Ahsa to Dammam taxi'],
+    // Regional page. City-specific "Hofuf taxi" searches belong to /locations/hofuf/;
+    // this page covers the wider Al Ahsa governorate (Al-Mubarraz, oasis towns).
+    title: { absolute: 'Al Ahsa Private Transfers | Mubarraz & Oasis Towns' },
+    description: 'Pre-booked private transfers across the Al Ahsa region: Al-Mubarraz, the oasis towns and villages, Al Ahsa Airport and intercity trips to Dammam and Riyadh.',
+    keywords: ['Al Ahsa private transfer', 'Al Ahsa taxi', 'Al-Mubarraz transfer', 'Al Ahsa region transport', 'Al Ahsa to Dammam taxi'],
     alternates: {
         canonical: 'https://taxiserviceksa.com/locations/al-ahsa/',
     },
     openGraph: {
-        images: [{ url: 'https://taxiserviceksa.com/og-image.jpg', width: 1200, height: 630, alt: 'Private Car Transfer, Taxi and Chauffeur Service in Al-Ahsa | Taxi Service KSA' }],
+        images: [{ url: 'https://taxiserviceksa.com/og-image.jpg', width: 1200, height: 630, alt: 'Private transfers across the Al Ahsa region' }],
         siteName: 'Taxi Service KSA',
-        title: 'Private Car Transfer, Taxi and Chauffeur Service in Al-Ahsa | Taxi Service KSA',
-        description: 'Need a premium transfer in Al-Ahsa (Hofuf)? We provide comfortable chauffeured trips and intercity transport.',
+        title: 'Al Ahsa Private Transfers | Mubarraz & Oasis Towns',
+        description: 'Pre-booked private transfers across the Al Ahsa region, from Al-Mubarraz and the oasis towns to airports and other Saudi cities.',
         url: 'https://taxiserviceksa.com/locations/al-ahsa/',
         type: 'website',
     },
@@ -37,9 +39,9 @@ export default function AlAhsaLocationPage() {
         <div className="bg-gray-50 min-h-screen">
             <JsonLdLocation
                 cityName="Al-Ahsa"
-                description="Professional transfers in Al-Ahsa (Hofuf). Specializing in airport pickups, corporate travel, and comfortable intercity transfers across the Eastern Province."
+                description="Pre-booked private transfers across the Al Ahsa region, including Al-Mubarraz and the oasis towns, for airport and intercity travel."
                 services={[
-                    { name: 'Al-Ahsa Airport Pickup', description: 'Meet & greet at the airport with flight tracking.' },
+                    { name: 'Al-Ahsa Airport Pickup', description: 'Pre-booked pickups and drop-offs at Al-Ahsa International Airport, planned around your flight details.' },
                     { name: 'Intercity Transfers', description: 'Safe, direct transport to Dammam, Khobar, and Riyadh.' },
                     { name: 'Corporate Travel', description: 'Executive chauffeur services for business meetings.' }
                 ]}
@@ -48,15 +50,15 @@ export default function AlAhsaLocationPage() {
 
             <Hero
                 images={images}
-                h1Text="Private Car Transfer, Taxi and Chauffeur Service in Al-Ahsa"
+                h1Text="Private Transfers Across the Al Ahsa Region"
                 bookingFormTitle="WhatsApp Booking for Premium Transfer in Al-Ahsa"
                 title={
                     <span className="bg-white/20 backdrop-blur-md border border-white/20 text-white font-semibold tracking-wider uppercase px-4 py-2 rounded-lg inline-block decoration-clone leading-snug">
                         Chauffeur Service Al-Ahsa
                     </span>
                 }
-                subtitle="Premium Executive Transport Excellence"
-                location="Al-Ahsa (Hofuf) | Intercity Transfers | Airport Pickups"
+                subtitle="Al-Mubarraz, the oasis towns and villages | Airport and intercity transfers"
+                location="Al Ahsa region | Pre-booked private transport"
             >
                 <div className="flex flex-col sm:flex-row gap-4 justify-center mt-8">
                     <Link href="/booking?pickup=Al-Ahsa&dropoff=Selected%20Hotel">
@@ -86,7 +88,7 @@ export default function AlAhsaLocationPage() {
                                 Transfer Services in Al-Ahsa
                             </h2>
                             <p className="text-lg text-gray-600 mb-6 leading-relaxed">
-                                Al-Ahsa (also known as Al-Hasa or the Hofuf region) is the largest oasis in the world and a UNESCO World Heritage Site. Whether you are visiting for business, tourism, or intercity travel, our premium fleet is ready to serve you with comfort and reliability.
+                                Al-Ahsa (also known as Al-Hasa or the Hofuf region) is the largest oasis in the world and a UNESCO World Heritage Site. This page covers the wider region: Al-Mubarraz, the towns and villages around the oasis, and travel between them and the rest of the Kingdom. For transfers starting in the city of Hofuf itself, including Al-Ahsa Airport and Dammam Airport runs, see <Link href="/locations/hofuf/" className="font-semibold text-emerald-800 underline">Hofuf taxi and private transfers</Link>.
                             </p>
                             <p className="text-lg text-gray-600 mb-8 leading-relaxed">
                                 We prioritize safety, punctuality, and discretion. Avoid the hassle of public transport or standard ride-hailing apps by pre-booking a dedicated chauffeur from Al-Ahsa to Dammam, Riyadh, or any other destination across Saudi Arabia.
