@@ -5,7 +5,7 @@ import { checkRateLimit, getClientIp } from '@/lib/rate-limit';
 import { getAdminSession } from '@/lib/admin-auth';
 import { hasStructuredReturnLeg, getReturnRoute } from '@/lib/booking-validation';
 import { readVehicleOptions, TRIP_LABEL, formatOptionPrice } from '@/lib/vehicle-options';
-import { renderEmail, para, card, rows, highlight, buttons, dataTable, list, whatsappUrl, whenText, niceTime } from '@/lib/email-layout';
+import { renderEmail, para, card, rows, highlight, buttons, dataTable, list, whatsappUrl, whenText, niceTime, changeRows, type FieldChange } from '@/lib/email-layout';
 
 async function appendEmailLog(bookingId: string, entry: string) {
     const { data } = await supabaseAdmin.from('bookings').select('internal_notes').eq('id', bookingId).single();
@@ -38,6 +38,9 @@ export async function POST(request: NextRequest) {
 
         const body = await request.json();
         const { booking, currency, additionalEmails } = body;
+        // Sent by 'Save & Email Client' after an edit: what changed, shown on top.
+        const changes: FieldChange[] = Array.isArray(body.changes) ? body.changes.filter((c: FieldChange) => c && c.field) : [];
+        const isUpdate = changes.length > 0;
 
         // Several vehicle quotes for the same trip, none chosen yet: the email
         // shows them side by side instead of one total price.
@@ -119,11 +122,13 @@ export async function POST(request: NextRequest) {
             preheader: showOptions
                 ? `${vehicleOptions.length} vehicle options for ${booking.pickup_location || 'your trip'} → ${booking.destination || ''}. Valid for 48 hours.`
                 : `Your quote ${refId}: ${curr} ${money(Number(booking.total_price))} for ${booking.pickup_location || 'your trip'} → ${booking.destination || ''}.`,
-            title: 'Your Quote',
+            title: isUpdate ? 'Your Updated Quote' : 'Your Quote',
             subtitle: `Reference ${refId}`,
             greeting: `Dear <strong>${safeName || 'Customer'}</strong>,`,
             blocks: [
-                para(`Thank you for choosing <strong>Taxi Service KSA</strong>. Here is your quote for the requested journey.${body.pdfBase64 ? ' The full quotation is attached as a PDF.' : ''}`),
+                isUpdate ? para(`We have updated your quote as discussed. The changes are shown below, followed by the full updated quote.`) : '',
+                isUpdate ? card('What Changed', changeRows(changes, curr)) : '',
+                isUpdate ? '' : para(`Thank you for choosing <strong>Taxi Service KSA</strong>. Here is your quote for the requested journey.${body.pdfBase64 ? ' The full quotation is attached as a PDF.' : ''}`),
                 card('Journey Details', rows(journeyRows)),
                 itineraryHtml,
                 additionalStopsHtml,
@@ -144,10 +149,10 @@ export async function POST(request: NextRequest) {
         }] : undefined;
 
         // 1. Send quote to customer (+ CC additional emails)
-        await sendLogged(booking.id, 'Quote', {
+        await sendLogged(booking.id, isUpdate ? 'Updated quote' : 'Quote', {
             to: booking.customer_email,
             cc: cc.length ? cc : undefined,
-            subject: `Your Quote ${refId} - Taxi Service KSA`,
+            subject: `${isUpdate ? 'Updated Quote' : 'Your Quote'} ${refId} - Taxi Service KSA`,
             html: quoteHtml,
             attachments,
         }, showOptions ? `${vehicleOptions.length} vehicle options: ${vehicleOptions.map(o => `${o.vehicle} ${formatOptionPrice(o)}`).join(' / ')}` : `${curr} ${price}`);

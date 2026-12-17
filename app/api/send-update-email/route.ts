@@ -3,7 +3,7 @@ import { sendLogged } from '@/lib/email-log';
 import { supabaseAdmin } from '@/lib/supabase-admin';
 import { checkRateLimit, getClientIp } from '@/lib/rate-limit';
 import { getAdminSession, isInternalRequest } from '@/lib/admin-auth';
-import { renderEmail, para, card, rows, buttons, whatsappUrl } from '@/lib/email-layout';
+import { renderEmail, para, card, rows, buttons, whatsappUrl, whenText, changeRows } from '@/lib/email-layout';
 
 async function appendEmailLog(bookingId: string, entry: string) {
     const { data } = await supabaseAdmin.from('bookings').select('internal_notes').eq('id', bookingId).single();
@@ -22,13 +22,6 @@ function escapeHtml(str: unknown): string {
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
-}
-
-function formatValue(field: string, value: unknown, currency: string): string {
-    if (value === null || value === undefined || value === '') return '—';
-    if (field === 'Price') return `${currency} ${Number(value).toFixed(2)}`;
-    if (field === 'Round Trip') return value ? 'Yes' : 'No';
-    return String(value);
 }
 
 interface Change {
@@ -62,12 +55,26 @@ export async function POST(request: NextRequest) {
         const curr = currency || 'SAR';
         const refId = bookingId.slice(0, 8).toUpperCase();
 
-        // Each changed field: the new value, with the previous one struck
-        // through underneath (stacks cleanly on a phone).
-        const changeRows = changes.map((c): [string, string] => [
-            c.field,
-            `${escapeHtml(formatValue(c.field, c.newValue, curr))}<br><span style="font-size:12px;font-weight:400;color:#9ca3af;text-decoration:line-through;">${escapeHtml(formatValue(c.field, c.oldValue, curr))}</span>`,
-        ]);
+        // The booking as it is now, so the client gets the full up-to-date
+        // trip in the same email (best effort: the email still goes without it).
+        const { data: b } = await supabaseAdmin
+            .from('bookings')
+            .select('pickup_location, destination, pickup_date, pickup_time, vehicle_type, passengers, flight_number, has_return_trip, return_date, return_time, return_pickup_location, return_destination, total_price, currency, driver_name, driver_phone, driver_plate')
+            .eq('id', bookingId)
+            .single()
+            .then((r: { data: Record<string, any> | null }) => r, () => ({ data: null }));
+        const tripCard = b ? card('Your Trip Now', rows([
+            ['Booking Ref', `#${refId}`],
+            ['Pickup', escapeHtml(b.pickup_location)],
+            ['Destination', escapeHtml(b.destination)],
+            ['Date & Time', whenText(b.pickup_date, b.pickup_time)],
+            b.has_return_trip && b.return_date ? ['Return', `${escapeHtml(b.return_pickup_location || b.destination)} → ${escapeHtml(b.return_destination || b.pickup_location)}<br>${whenText(b.return_date, b.return_time)}`] : null,
+            ['Vehicle', escapeHtml(b.vehicle_type)],
+            b.passengers ? ['Passengers', String(b.passengers)] : null,
+            b.flight_number ? ['Flight', escapeHtml(b.flight_number)] : null,
+            b.total_price ? ['Price', `${escapeHtml(b.currency || curr)} ${Number(b.total_price).toLocaleString('en-US', { maximumFractionDigits: 2 })}`] : null,
+            b.driver_name ? ['Driver', `${escapeHtml(b.driver_name)}${b.driver_phone ? ` · ${escapeHtml(b.driver_phone)}` : ''}${b.driver_plate ? ` · ${escapeHtml(b.driver_plate)}` : ''}`] : null,
+        ])) : '';
 
         const subject = `✏️ Your Booking Has Been Updated - #${refId}`;
         const html = renderEmail({
@@ -77,8 +84,8 @@ export async function POST(request: NextRequest) {
             greeting: `Dear <strong>${safeName || 'Customer'}</strong>,`,
             blocks: [
                 para(`We have updated the following detail${changes.length > 1 ? 's' : ''} on your booking <strong>#${refId}</strong>:`),
-                card('What Changed', rows(changeRows)),
-                para('New value is shown first; the previous value is crossed out below it.', { muted: true, size: 12 }),
+                card('What Changed', changeRows(changes, curr)),
+                tripCard,
                 para('Questions about this change? Reply to this email or message us on WhatsApp.', { muted: true, size: 14 }),
                 buttons([{ href: whatsappUrl(`Hello, about the update to my booking #${refId}.`), label: '💬 WhatsApp Us', tone: 'whatsapp' }]),
             ],

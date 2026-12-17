@@ -153,6 +153,28 @@ ${body.map((r, ri) => `<tr>${r.map((c, i) => `<td class="tcell" align="${align(i
 export const list = (items: string[]) =>
     `<ul style="margin:0 0 14px;padding-left:20px;font-size:14px;line-height:1.6;color:${BRAND.text};">${items.map(i => `<li style="margin:0 0 4px;">${i}</li>`).join('')}</ul>`;
 
+/** One changed booking field, as sent by the admin page. */
+export interface FieldChange { field: string; oldValue: unknown; newValue: unknown }
+
+/** Friendly text for a changed value: dates, times, prices, yes/no. */
+export function changeValueText(field: string, value: unknown, currency = 'SAR'): string {
+    if (value === null || value === undefined || value === '') return '—';
+    const f = field.toLowerCase();
+    if (f.includes('price')) return `${currency} ${Number(value).toLocaleString('en-US', { maximumFractionDigits: 2 })}`;
+    if (f.includes('time')) return niceTime(String(value)) || esc(value);
+    if (f.includes('date')) return niceDate(String(value)) || esc(value);
+    if (typeof value === 'boolean') return value ? 'Yes' : 'No';
+    return esc(value);
+}
+
+/** "What changed" rows: new value bold, previous value struck through under it. */
+export function changeRows(changes: FieldChange[], currency = 'SAR'): string {
+    return rows(changes.map((c): [string, string] => [
+        c.field,
+        `${changeValueText(c.field, c.newValue, currency)}<br><span style="font-size:12px;font-weight:400;color:#9ca3af;text-decoration:line-through;">${changeValueText(c.field, c.oldValue, currency)}</span>`,
+    ]));
+}
+
 export const divider = () => `<div style="height:1px;line-height:1px;font-size:1px;background:${BRAND.border};margin:6px 0 18px;">&nbsp;</div>`;
 
 export const whatsappUrl = (text?: string) => `https://wa.me/${BRAND.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ''}`;

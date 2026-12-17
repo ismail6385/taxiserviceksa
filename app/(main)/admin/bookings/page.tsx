@@ -392,7 +392,6 @@ export default function BookingsPage() {
     const [waitRatePer15, setWaitRatePer15] = useState(20);
     // Opt-in only — admin ticks this before Save if they want the client
     // emailed about the change. Never sent automatically.
-    const [notifyClientOnSave, setNotifyClientOnSave] = useState(false);
 
     const [newBooking, setNewBooking] = useState<Partial<Booking>>(blankNewBooking);
     const [bookingFieldErrors, setBookingFieldErrors] = useState<Record<string, string>>({});
@@ -853,7 +852,68 @@ export default function BookingsPage() {
         { key: 'return_time', label: 'Return Time' },
         { key: 'return_pickup_location', label: 'Return Pickup Location' },
         { key: 'return_destination', label: 'Return Drop-off Location' },
+        { key: 'passengers', label: 'Passengers' },
     ];
+
+    // '10:00' and '10:00:00' are the same time; '' and null are both empty.
+    const sameClientValue = (key: keyof Booking, a: unknown, b: unknown) => {
+        const norm = (v: unknown) => (v === null || v === undefined ? '' : String(v));
+        if (key === 'pickup_time' || key === 'return_time') return norm(a).slice(0, 5) === norm(b).slice(0, 5);
+        if (key === 'total_price' || key === 'passengers' || key === 'duration_hours') return Number(a || 0) === Number(b || 0);
+        return norm(a).trim() === norm(b).trim();
+    };
+
+    // "Save & Email Client": after an edit, send the client the right email
+    // for where the booking is - an updated quote while it is still a quote,
+    // otherwise a "booking updated" email - with what changed on top.
+    const emailClientAfterSave = async (before: Booking, after: Booking) => {
+        if (!after.customer_email) {
+            alert('Saved ✓\n\nNo email address on this booking, so nothing was sent.');
+            return;
+        }
+        const changes = CLIENT_FACING_FIELDS
+            .filter(f => !sameClientValue(f.key, before[f.key], after[f.key]))
+            .map(f => ({ field: f.label, oldValue: before[f.key] ?? null, newValue: after[f.key] ?? null }));
+        const isQuoteStage = after.status === 'pending' || after.status === 'quote_sent';
+        const hasPrice = !!after.total_price || readVehicleOptions(after.vehicle_options).some(o => o.price > 0);
+
+        try {
+            let res: Response;
+            let what: string;
+            if (isQuoteStage) {
+                if (!hasPrice) {
+                    alert('Saved ✓\n\nNo price on this booking yet, so the quote was not emailed. Add a price (or vehicle options) and use Send Quote Email.');
+                    return;
+                }
+                what = changes.length ? 'Updated quote' : 'Quote';
+                res = await adminFetch('/api/send-quote-email', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ booking: after, currency: after.currency || 'SAR', changes }),
+                });
+            } else if (changes.length) {
+                what = 'Booking update';
+                res = await adminFetch('/api/send-update-email', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ bookingId: after.id, customerEmail: after.customer_email, customerName: after.customer_name, currency: after.currency || 'SAR', changes }),
+                });
+            } else {
+                alert('Saved ✓\n\nNothing the client sees was changed (pickup, date/time, vehicle, price, passengers...), so no email was sent.');
+                return;
+            }
+            if (res.status === 401) throw new Error('Your admin login has expired. Please log in again.');
+            if (!res.ok) {
+                const body = await res.json().catch(() => ({}));
+                throw new Error(body.error || `HTTP ${res.status}`);
+            }
+            alert(`Saved ✓\n\n${what} emailed to ${after.customer_email}${changes.length ? `\nChanged: ${changes.map(c => c.field).join(', ')}` : ''}`);
+        } catch (e) {
+            alert(`Saved ✓, but the email was NOT sent:\n${e instanceof Error ? e.message : e}\n\nThe reason is also in Email Activity.`);
+        } finally {
+            await refreshSelectedBooking(after.id).catch(() => {});
+        }
+    };
 
     // Customer chose one of the quoted vehicles: mark it Selected (others stay
     // for reference) and make it the booking's vehicle and price.
@@ -894,8 +954,9 @@ export default function BookingsPage() {
         }
     };
 
-    const saveDetails = async () => {
+    const saveDetails = async (emailClient = false) => {
         if (!editedBooking) return;
+        const before = selectedBooking;
         const { valid, fieldErrors } = validateRoundTrip(editedBooking, { lenient: true });
         if (!valid) {
             setBookingFieldErrors(fieldErrors);
@@ -939,28 +1000,11 @@ export default function BookingsPage() {
             setSelectedBooking(updated);
             setIsEditing(false);
 
-            // Notify the client by email — ONLY if the admin explicitly
-            // ticked "Also email the client" before saving. Never automatic.
-            if (notifyClientOnSave && selectedBooking && updated.customer_email) {
-                const changes = CLIENT_FACING_FIELDS
-                    .filter(f => (selectedBooking[f.key] ?? '') !== (updated[f.key] ?? ''))
-                    .map(f => ({ field: f.label, oldValue: selectedBooking[f.key], newValue: updated[f.key] }));
-
-                if (changes.length > 0) {
-                    adminFetch('/api/send-update-email', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            bookingId: id,
-                            customerEmail: updated.customer_email,
-                            customerName: updated.customer_name,
-                            currency: updated.currency || 'SAR',
-                            changes
-                        })
-                    }).catch(err => console.error('Failed to send update email:', err));
-                }
+            // Email the client ONLY when the admin pressed "Save & Email
+            // Client". Plain "Save" never emails anyone.
+            if (emailClient && before) {
+                await emailClientAfterSave(before, updated);
             }
-            setNotifyClientOnSave(false);
         } catch (error) {
             console.error('Error updating booking details:', error);
             alert("Failed to update booking details.");
@@ -2365,22 +2409,19 @@ Please let us know if you would like to proceed with the booking. *Taxi Service 
                                 <Button variant="ghost" size="sm" onClick={() => { setIsEditing(false); setEditedBooking(selectedBooking); setBookingFieldErrors({}); }} className="text-gray-500 hover:bg-gray-100">
                                     Cancel
                                 </Button>
-                                <Button size="sm" onClick={saveDetails} className="bg-primary text-black hover:bg-black hover:text-white transition-all font-bold">
+                                <Button variant="outline" size="sm" onClick={() => saveDetails(false)} className="bg-white text-gray-800 border-gray-300 hover:bg-gray-50 font-bold" title="Save only. The client is not emailed.">
                                     <Save className="w-4 h-4 mr-2" /> Save
+                                </Button>
+                                <Button size="sm" onClick={() => saveDetails(true)} className="bg-primary text-black hover:bg-black hover:text-white transition-all font-bold" title="Save, then email the client: an updated quote while it is still a quote, otherwise a booking-updated email, with what changed">
+                                    <Mail className="w-4 h-4 mr-2" /> Save &amp; Email Client
                                 </Button>
                             </div>
                         )}
                     </div>
                     {isEditing && (
-                        <label className="flex items-center gap-2 text-[11px] text-blue-700 bg-blue-50 border border-blue-100 rounded-lg px-3 py-2 mb-4 -mt-2 cursor-pointer select-none">
-                            <input
-                                type="checkbox"
-                                checked={notifyClientOnSave}
-                                onChange={(e) => setNotifyClientOnSave(e.target.checked)}
-                                className="accent-primary"
-                            />
-                            Also email the client if pickup, date/time, vehicle or price changes (unchecked = save silently, no email)
-                        </label>
+                        <p className="text-[11px] text-blue-700 bg-blue-50 border border-blue-100 rounded-lg px-3 py-2 mb-4 -mt-2">
+                            <b>Save</b> = save only. <b>Save &amp; Email Client</b> = save and email the client the change: an <b>updated quote</b> if the booking is still Pending/Quote sent, otherwise a <b>booking updated</b> email with the full trip.
+                        </p>
                     )}
 
                     {selectedBooking && editedBooking && (
