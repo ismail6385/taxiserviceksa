@@ -15,6 +15,19 @@ const PUBLIC_FIELDS = 'id, created_at, pickup_location, destination, pickup_date
 const WITH_OPTIONS = `${PUBLIC_FIELDS}, vehicle_options`;
 const missingColumn = (e: { code?: string } | null) => !!e && (e.code === '42703' || e.code === 'PGRST204');
 
+const maskPhone = (v: unknown) => {
+    const p = String(v || '');
+    const digits = p.replace(/\D/g, '');
+    if (digits.length < 7) return p ? '•••' : p;
+    return `${p.slice(0, 6)}•••••${digits.slice(-3)}`;
+};
+const maskPhones = (b: Record<string, unknown>) => ({
+    ...b,
+    customer_phone: maskPhone(b.customer_phone),
+    driver_phone: b.driver_phone ? maskPhone(b.driver_phone) : b.driver_phone,
+    recipient_phone: b.recipient_phone ? maskPhone(b.recipient_phone) : b.recipient_phone,
+});
+
 export async function POST(request: NextRequest) {
     const ip = getClientIp(request);
     if (!checkRateLimit(`booking-lookup:${ip}`, 10, 60_000)) {
@@ -60,7 +73,10 @@ export async function POST(request: NextRequest) {
             .single();
         let { data, error } = await byEmail(WITH_OPTIONS);
         if (missingColumn(error)) ({ data, error } = await byEmail(PUBLIC_FIELDS));
-        if (data) return NextResponse.json({ booking: data });
+        // Anyone can type an email address, so a lookup by email alone hides
+        // phone numbers; the booking ref (only in the customer's own emails)
+        // still shows everything.
+        if (data) return NextResponse.json({ booking: maskPhones(data as unknown as Record<string, unknown>), masked: true });
     }
 
     return NextResponse.json({ error: 'Booking not found' }, { status: 404 });
