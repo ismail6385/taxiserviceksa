@@ -57,6 +57,7 @@ const faqs = [
     { q: 'How much is a taxi from Riyadh to Doha?', a: `${STD_TEXT} one way for a Standard SUV and ${PRICE_TEXT} for a Premium SUV (GMC Yukon / Denali), subject to booking confirmation and the agreed trip details. The price is for the whole vehicle, not per passenger.` },
     { q: 'How long does Riyadh to Doha by car take?', a: 'The road journey is typically around 6–8 hours of driving, while the total journey can take longer depending on border processing, traffic and stops.' },
     { q: 'How far is Riyadh from Doha by road?', a: 'The road distance is approximately 600 km, depending on the exact pickup and drop-off locations.' },
+    { q: 'Can I go to Doha from Riyadh by land?', a: 'Yes. You can drive from Riyadh to Doha by road, crossing from Saudi Arabia into Qatar at the Salwa / Abu Samra border. The drive is roughly 580–600 km, usually 6–8 hours plus border time. With us it is a private car from your door in Riyadh to your door in Doha.' },
     { q: 'What vehicles are available for Riyadh to Doha?', a: 'Two private SUVs: a Standard mid-size SUV (such as a Toyota Fortuner, Prado or Hyundai Santa Fe) and a Premium full-size GMC Yukon / Denali. Both suit families and passengers with luggage; the GMC has more room.' },
     { q: 'How much is the GMC from Riyadh to Doha?', a: `The Premium GMC Yukon / Denali is ${PRICE_TEXT} one way, for up to 6–7 passengers. The Standard SUV is ${STD_TEXT}.` },
     { q: 'Is Riyadh to Doha a cross-border journey?', a: 'Yes. You leave Saudi Arabia at Salwa and enter Qatar at Abu Samra, and every passenger must meet the immigration and entry requirements that apply to them.' },
@@ -399,7 +400,7 @@ export default function RiyadhDohaRoutePage() {
                     </div>
 
                     <h2 id="vs" className={`${h2} mb-4`}>Riyadh to Doha Taxi vs Flight</h2>
-                    <p className="text-stone-700 leading-relaxed max-w-3xl mb-8">Neither is right for everyone. The flight is quicker in the air; the car removes the airports at both ends.</p>
+                    <p className="text-stone-700 leading-relaxed max-w-3xl mb-8">Neither is right for everyone. The flight time itself is short, but the total trip by air also includes getting to the airport, check-in, security, boarding, landing and a taxi at the other end. By car the whole journey, from your door in Riyadh to your door in Doha, is usually 6–8 hours plus border time, with no airports at either end.</p>
                     <div className="relative overflow-x-auto rounded-2xl border border-[#2a1019]/10">
                         <table className="w-full min-w-[520px] text-left text-sm">
                             <thead>
