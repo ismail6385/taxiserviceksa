@@ -12,16 +12,26 @@ import RouteJourney from '@/components/routes/RouteJourney';
 const PAGE_URL = 'https://taxiserviceksa.com/routes/riyadh-doha/';
 const QUOTE_HREF = '#quote';
 const PHONE = '+966575806733';
-const PRICE = 3000;
-const PRICE_TEXT = '3,000 SAR';
+// Owner-set fares (2026-12-21), per vehicle, one way: Standard SUV 1,500 SAR,
+// Premium SUV (GMC Yukon XL / Denali) 2,500 SAR. Was GMC only at 3,000 SAR.
+const STD_PRICE = 1500;
+const STD_TEXT = '1,500 SAR';
+const PREMIUM_PRICE = 2500;
+const PRICE_TEXT = '2,500 SAR'; // premium (GMC)
+const FROM_TEXT = 'from 1,500 SAR';
 const GMC = 'GMC Yukon XL / Denali'; // booking-system vehicle name (lib/supabase.ts)
-const WHATSAPP_HREF = `https://wa.me/966575806733?text=${encodeURIComponent(`Hello, I want to check GMC availability for Riyadh to Doha (${PRICE_TEXT}). Pickup, Doha drop-off, date, passengers and luggage: `)}`;
+const STD_SUV = 'Mid-size SUV (Toyota Fortuner, Toyota Prado, Hyundai Santa Fe or similar)'; // lib/supabase.ts vehicleClasses
+const WHATSAPP_HREF = `https://wa.me/966575806733?text=${encodeURIComponent(`Hello, I want to book Riyadh to Doha (Standard SUV ${STD_TEXT} / Premium GMC ${PRICE_TEXT}). Pickup, Doha drop-off, date, passengers and luggage: `)}`;
+// Google Maps driving directions embed (final URL of the saddr/daddr embed; www.google.com is allowed by the CSP frame-src).
+const MAP_EMBED = 'https://www.google.com/maps/embed?origin=mfe&pb=!1m6!4m5!3e0!4m1!2sRiyadh,+Saudi+Arabia!4m1!2sDoha,+Qatar';
+const MAP_LINK = 'https://www.google.com/maps/dir/Riyadh,+Saudi+Arabia/Doha,+Qatar/';
 const RUH = 'King Khalid International Airport (RUH)';
 const DOH = 'Hamad International Airport (DOH)';
 const BOOK_GMC = `/booking/?${new URLSearchParams({ from: 'Riyadh', to: 'Doha', vehicle: GMC }).toString()}`;
+const BOOK_STD = `/booking/?${new URLSearchParams({ from: 'Riyadh', to: 'Doha', vehicle: STD_SUV }).toString()}`;
 
-const TITLE = `Riyadh to Doha Taxi | Private GMC Transfer – ${PRICE_TEXT}`;
-const DESCRIPTION = `Book a private Riyadh to Doha GMC SUV transfer for ${PRICE_TEXT}. Door-to-door service, professional chauffeur and Saudi-Qatar border assistance. Book via WhatsApp.`;
+const TITLE = `Riyadh to Doha Taxi | Private SUV Transfer from ${STD_TEXT}`;
+const DESCRIPTION = `Private Riyadh to Doha taxi by SUV: Standard SUV ${STD_TEXT}, Premium GMC ${PRICE_TEXT} one way. Door-to-door, professional chauffeur and Saudi-Qatar border assistance.`;
 
 export const metadata: Metadata = {
     title: TITLE,
@@ -33,7 +43,7 @@ export const metadata: Metadata = {
         url: PAGE_URL,
         siteName: 'Taxi Service KSA',
         type: 'website',
-        images: [{ url: 'https://taxiserviceksa.com/og-image.jpg', width: 1200, height: 630, alt: 'Private GMC SUV from Riyadh to Doha' }],
+        images: [{ url: 'https://taxiserviceksa.com/og-image.jpg', width: 1200, height: 630, alt: 'Private SUV from Riyadh to Doha' }],
     },
     twitter: {
         card: 'summary_large_image',
@@ -44,18 +54,18 @@ export const metadata: Metadata = {
 };
 
 const faqs = [
-    { q: 'How much is a taxi from Riyadh to Doha?', a: `A private GMC SUV transfer from Riyadh to Doha is ${PRICE_TEXT} one way, subject to booking confirmation and the agreed trip details. The price is for the whole vehicle, not per passenger.` },
+    { q: 'How much is a taxi from Riyadh to Doha?', a: `${STD_TEXT} one way for a Standard SUV and ${PRICE_TEXT} for a Premium SUV (GMC Yukon / Denali), subject to booking confirmation and the agreed trip details. The price is for the whole vehicle, not per passenger.` },
     { q: 'How long does Riyadh to Doha by car take?', a: 'The road journey is typically around 6–8 hours of driving, while the total journey can take longer depending on border processing, traffic and stops.' },
     { q: 'How far is Riyadh from Doha by road?', a: 'The road distance is approximately 600 km, depending on the exact pickup and drop-off locations.' },
-    { q: 'What vehicle is available for Riyadh to Doha?', a: 'We currently run this route with a private GMC Yukon / Denali SUV. It suits families, groups and passengers travelling with luggage.' },
-    { q: 'How much is the GMC from Riyadh to Doha?', a: `The private GMC transfer is ${PRICE_TEXT} one way, for up to 6–7 passengers.` },
+    { q: 'What vehicles are available for Riyadh to Doha?', a: 'Two private SUVs: a Standard mid-size SUV (such as a Toyota Fortuner, Prado or Hyundai Santa Fe) and a Premium full-size GMC Yukon / Denali. Both suit families and passengers with luggage; the GMC has more room.' },
+    { q: 'How much is the GMC from Riyadh to Doha?', a: `The Premium GMC Yukon / Denali is ${PRICE_TEXT} one way, for up to 6–7 passengers. The Standard SUV is ${STD_TEXT}.` },
     { q: 'Is Riyadh to Doha a cross-border journey?', a: 'Yes. You leave Saudi Arabia at Salwa and enter Qatar at Abu Samra, and every passenger must meet the immigration and entry requirements that apply to them.' },
     { q: 'What documents do I need?', a: 'A valid passport (or national ID for GCC citizens where accepted), Qatar entry permission where your nationality requires it, and - for Saudi residents - a valid Iqama and exit/re-entry visa. Requirements depend on your nationality and residency and can change.' },
     { q: 'Does the driver assist at the border?', a: 'Yes. The driver assists with vehicle-side border procedures and coordinates the journey, while passengers remain responsible for their own immigration documents and eligibility.' },
-    { q: 'Can I travel with luggage?', a: 'Yes. The GMC has room for about 5 large suitcases with a full load of passengers. Tell us your luggage when booking so we can confirm it fits.' },
+    { q: 'Can I travel with luggage?', a: 'Yes. The Standard SUV takes about 4 large suitcases and the GMC about 5. Tell us your luggage when booking so we can confirm it fits.' },
     { q: 'Can I book a Riyadh to Doha Airport transfer?', a: `Yes. Pickup at ${RUH} and drop-off at ${DOH} can be requested as part of the private transfer, subject to booking confirmation.` },
     { q: 'Can I book a round trip?', a: 'Yes. Tick the return option in the booking form or send your dates on WhatsApp, and we will confirm the return leg with you.' },
-    { q: 'Can I book a different vehicle?', a: 'Other premium vehicles may be available on request. Availability and pricing must be confirmed with us before booking.' },
+    { q: 'Which SUV should I choose?', a: 'The Standard SUV is the better value for up to 4–5 people with normal luggage. Choose the Premium GMC for 6–7 passengers, lots of luggage or more space on the long drive. Other vehicles may be available on request.' },
 ];
 
 const jsonLd = {
@@ -64,13 +74,16 @@ const jsonLd = {
         {
             '@type': 'TaxiService',
             '@id': `${PAGE_URL}#service`,
-            name: 'Riyadh to Doha private GMC SUV transfer',
+            name: 'Riyadh to Doha private SUV transfer',
             url: PAGE_URL,
             serviceType: 'Private cross-border transfer',
-            description: 'Private door-to-door GMC SUV with chauffeur from Riyadh to Doha via the Salwa / Abu Samra border, with vehicle-side border assistance.',
+            description: 'Private door-to-door SUV with chauffeur from Riyadh to Doha via the Salwa / Abu Samra border, with vehicle-side border assistance.',
             provider: { '@id': 'https://taxiserviceksa.com/#organization' },
             areaServed: [{ '@type': 'City', name: 'Riyadh' }, { '@type': 'City', name: 'Doha' }],
-            offers: { '@type': 'Offer', name: 'GMC Yukon / Denali - Riyadh to Doha, one way', price: PRICE, priceCurrency: 'SAR', url: PAGE_URL },
+            offers: [
+                { '@type': 'Offer', name: 'Standard SUV - Riyadh to Doha, one way', price: STD_PRICE, priceCurrency: 'SAR', url: PAGE_URL },
+                { '@type': 'Offer', name: 'Premium SUV (GMC Yukon / Denali) - Riyadh to Doha, one way', price: PREMIUM_PRICE, priceCurrency: 'SAR', url: PAGE_URL },
+            ],
         },
         {
             '@type': 'Organization',
@@ -141,17 +154,23 @@ export default function RiyadhDohaRoutePage() {
                     <div className="text-white lg:pt-6 min-w-0">
                         <p className={`${eyebrow} text-[#f0cf9c] mb-4`}>Private Saudi Arabia–Qatar Transfer</p>
                         <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.05] tracking-tight mb-3">Riyadh to Doha Taxi</h1>
-                        <p className="text-xl sm:text-2xl font-bold text-white/90 mb-4">Private GMC SUV Transfer from Riyadh to Doha</p>
+                        <p className="text-xl sm:text-2xl font-bold text-white/90 mb-4">Private SUV Transfer from Riyadh to Doha</p>
                         <p className="text-base sm:text-lg text-white/75 leading-relaxed mb-7 max-w-xl">
-                            Travel from Riyadh to Doha in a private GMC SUV with a professional chauffeur, door-to-door pickup and assistance with the Saudi–Qatar border journey.
+                            Travel from Riyadh to Doha in a private SUV with a professional chauffeur, door-to-door pickup and assistance with the Saudi–Qatar border journey. Choose a Standard SUV or a Premium GMC.
                         </p>
-                        <div className="inline-flex flex-col rounded-2xl bg-[#f0cf9c] text-[#2a1019] px-6 py-4 mb-7">
-                            <span className="text-4xl font-black leading-none">{PRICE_TEXT}</span>
-                            <span className="text-sm font-semibold mt-1.5">Private GMC SUV · One Way</span>
+                        <div className="flex flex-wrap gap-3 mb-7">
+                            <div className="inline-flex flex-col rounded-2xl bg-[#f0cf9c] text-[#2a1019] px-5 py-3.5">
+                                <span className="text-3xl font-black leading-none">{STD_TEXT}</span>
+                                <span className="text-sm font-semibold mt-1.5">Standard SUV · One Way</span>
+                            </div>
+                            <div className="inline-flex flex-col rounded-2xl bg-white/10 border border-[#f0cf9c]/60 text-white px-5 py-3.5">
+                                <span className="text-3xl font-black leading-none text-[#f0cf9c]">{PRICE_TEXT}</span>
+                                <span className="text-sm font-semibold mt-1.5">Premium SUV (GMC) · One Way</span>
+                            </div>
                         </div>
                         <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 mb-6">
                             <Button asChild size="lg" className="group h-auto py-4 px-7 rounded-xl font-bold text-base bg-white text-[#2a1019] hover:bg-[#f7f2ea]">
-                                <a href={QUOTE_HREF}>Book GMC — {PRICE_TEXT} <ArrowRight className="ml-2 w-5 h-5 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true" /></a>
+                                <a href={QUOTE_HREF}>Book Riyadh → Doha {FROM_TEXT} <ArrowRight className="ml-2 w-5 h-5 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true" /></a>
                             </Button>
                             <Button asChild size="lg" variant="outline" className="h-auto py-4 px-7 rounded-xl font-bold text-base bg-white/10 text-white border-white/40 hover:bg-white/20 hover:text-white">
                                 <a href={WHATSAPP_HREF} target="_blank" rel="nofollow noopener noreferrer"><WhatsAppIcon className="w-5 h-5 mr-2 fill-current" /> WhatsApp for Availability</a>
@@ -165,15 +184,15 @@ export default function RiyadhDohaRoutePage() {
                     </div>
                     <div id="quote" className="scroll-mt-32 min-w-0">
                         <RouteQuoteCard
-                            title="Book your private GMC to Doha"
-                            cta={`Book GMC — ${PRICE_TEXT}`}
+                            title="Book your private SUV to Doha"
+                            cta="Book Riyadh → Doha"
                             fromPlaceholder="Home, hotel, office or airport in Riyadh"
                             toPlaceholder="Hotel, residence, office or airport in Doha"
                             fromChips={['Riyadh city', RUH, 'Riyadh hotel', 'Office address']}
                             toChips={['Doha city', DOH, 'West Bay', 'The Pearl', 'Lusail', 'Doha hotel']}
                             showFlight="auto"
                             returnNote="Return trip Doha to Riyadh also needed - dates to confirm."
-                            vehicleOptions={[{ value: GMC, label: `GMC Yukon / Denali - ${PRICE_TEXT}` }]}
+                            vehicleOptions={[{ value: STD_SUV, label: `Standard SUV - ${STD_TEXT}` }, { value: GMC, label: `Premium SUV, GMC Yukon / Denali - ${PRICE_TEXT}` }]}
                             buttonClass="bg-[#7a2541] hover:bg-[#5f1c32] focus-visible:ring-[#7a2541]"
                         />
                     </div>
@@ -184,9 +203,9 @@ export default function RiyadhDohaRoutePage() {
             <section aria-labelledby="intro" className="bg-white py-16 md:py-20 px-4 sm:px-6 lg:px-8">
                 <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[1.25fr_0.75fr] gap-10">
                     <div className="space-y-5 text-stone-700 leading-relaxed text-[1.05rem]">
-                        <h2 id="intro" className={`${h2} mb-2`}>Riyadh to Doha Private GMC Taxi</h2>
+                        <h2 id="intro" className={`${h2} mb-2`}>Riyadh to Doha Private SUV Taxi</h2>
                         <p>
-                            Riyadh to Doha is an international road journey: you leave Saudi Arabia at the Salwa border post and enter Qatar at Abu Samra. We run it as a private transfer in one vehicle, a GMC Yukon or Denali SUV with a chauffeur, collected at your door in Riyadh and driven to your door in Doha.
+                            Riyadh to Doha is an international road journey: you leave Saudi Arabia at the Salwa border post and enter Qatar at Abu Samra. We run it as a private transfer in one SUV with a chauffeur, collected at your door in Riyadh and driven to your door in Doha. You choose a Standard mid-size SUV or a Premium GMC Yukon / Denali.
                         </p>
                         <p>
                             The road distance is approximately 600 km. Driving time is usually around 6–8 hours before you add the border and any stops. How long the crossing takes depends on queues, immigration checks and the time of day, so the total journey is often longer than the driving alone. Weekends and public holidays are generally busier.
@@ -195,7 +214,7 @@ export default function RiyadhDohaRoutePage() {
                             Pickup can be from your home, hotel or office anywhere in Riyadh, or from {RUH}. In Doha we drop you where you are actually going: a hotel in West Bay, an apartment at The Pearl or Lusail, an office, a family home, or {DOH}.
                         </p>
                         <p>
-                            Why only the GMC? On a 600 km cross-border drive, space and comfort matter more than on a city ride. A full-size SUV gives a family or a group room to sit properly for several hours, with the luggage in the back rather than on laps. It is also the vehicle we can reliably supply for this route, so it is the one we offer.
+                            Why SUVs only? On a 600 km cross-border drive, space and comfort matter more than on a city ride. The Standard SUV suits a couple or a small family with normal luggage at the lower fare. The Premium GMC gives a larger family or a group room to sit properly for several hours, with the luggage in the back rather than on laps.
                         </p>
                         <p>
                             Flying between the two capitals is faster, and if you are travelling alone with a small bag it may well be the better choice. The road makes more sense when several people travel together, when there is a lot of luggage, or when you would rather not deal with two airports, check-in and a taxi at the other end. The car leaves when you are ready, stops for food and prayer when you ask, and nobody else rides with you.
@@ -210,8 +229,8 @@ export default function RiyadhDohaRoutePage() {
                                 ['Distance', 'Approx. 600 km'],
                                 ['Driving time', 'Around 6–8 hours'],
                                 ['Border', 'Salwa (Saudi) / Abu Samra (Qatar)'],
-                                ['Vehicle', 'GMC Yukon / Denali'],
-                                ['Fare', `${PRICE_TEXT}, one way`],
+                                ['Vehicles', 'Standard SUV or Premium GMC'],
+                                ['Fare', `${STD_TEXT} / ${PRICE_TEXT}, one way`],
                             ].map(([k, v]) => (
                                 <div key={k} className="flex justify-between gap-4 border-b border-white/10 pb-3 last:border-0 last:pb-0">
                                     <dt className="text-white/60">{k}</dt>
@@ -227,30 +246,35 @@ export default function RiyadhDohaRoutePage() {
             <section aria-labelledby="price" className="py-16 md:py-20 px-4 sm:px-6 lg:px-8">
                 <div className="max-w-6xl mx-auto">
                     <h2 id="price" className={`${h2} mb-8`}>Riyadh to Doha Taxi Price</h2>
-                    <div className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-5">
-                        <article className="rounded-3xl bg-[#2a1019] text-white overflow-hidden flex flex-col">
-                            <div className="relative aspect-[16/9]">
-                                <Image src="/fleet/gmc-yukon-xl-premium-chauffeur-saudi.webp" alt="GMC Yukon private taxi from Riyadh to Doha" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
-                            </div>
-                            <div className="p-7 flex flex-col flex-1">
-                                <h3 className="text-white">GMC Yukon / Denali</h3>
-                                <p className="text-5xl font-black text-[#f0cf9c] mt-2">{PRICE.toLocaleString('en-US')} <span className="text-lg font-semibold text-white/70">SAR</span></p>
-                                <p className="text-sm text-white/70 mt-1 mb-5">Private one-way transfer · Up to 6–7 passengers</p>
-                                <ul className="flex flex-wrap gap-2 mb-6 text-sm">
-                                    {['Professional Chauffeur', 'Door-to-Door Service', 'Private Vehicle'].map((x) => <li key={x} className="rounded-full bg-white/10 px-3 py-1.5">{x}</li>)}
-                                </ul>
-                                <Link href={BOOK_GMC} className="group mt-auto inline-flex items-center justify-center gap-2 rounded-xl bg-[#f0cf9c] px-6 py-3.5 font-bold text-[#2a1019] hover:bg-[#f6ddb6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">Book GMC — {PRICE_TEXT} <Arrow /></Link>
-                            </div>
-                        </article>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
+                        {[
+                            { name: 'Standard SUV', model: 'Toyota Fortuner, Prado, Hyundai Santa Fe or similar', img: '/fleet/toyota-rav4-hybrid-2025.webp', price: STD_PRICE, text: STD_TEXT, seats: 'Up to 4–5 passengers · about 4 large bags', href: BOOK_STD, dark: false },
+                            { name: 'Premium SUV', model: 'GMC Yukon XL / Denali', img: '/fleet/gmc-yukon-xl-premium-chauffeur-saudi.webp', price: PREMIUM_PRICE, text: PRICE_TEXT, seats: 'Up to 6–7 passengers · about 5 large bags', href: BOOK_GMC, dark: true },
+                        ].map((v) => (
+                            <article key={v.name} className={`rounded-3xl overflow-hidden flex flex-col ${v.dark ? 'bg-[#2a1019] text-white' : 'bg-white border border-[#2a1019]/10 text-[#2a1019]'}`}>
+                                <div className="relative aspect-[16/9]">
+                                    <Image src={v.img} alt={`${v.name} (${v.model}) for a private Riyadh to Doha transfer`} fill sizes="(min-width: 768px) 45vw, 100vw" className="object-cover" />
+                                </div>
+                                <div className="p-7 flex flex-col flex-1">
+                                    <h3 className={v.dark ? 'text-white' : 'text-[#2a1019]'}>{v.name}</h3>
+                                    <p className={`text-sm ${v.dark ? 'text-white/70' : 'text-stone-500'}`}>{v.model}</p>
+                                    <p className={`text-5xl font-black mt-3 ${v.dark ? 'text-[#f0cf9c]' : 'text-[#7a2541]'}`}>{v.price.toLocaleString('en-US')} <span className={`text-lg font-semibold ${v.dark ? 'text-white/70' : 'text-stone-500'}`}>SAR</span></p>
+                                    <p className={`text-sm mt-1 mb-6 ${v.dark ? 'text-white/70' : 'text-stone-600'}`}>Private one-way transfer · {v.seats}</p>
+                                    <Link href={v.href} className={`group mt-auto inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 font-bold focus-visible:outline-none focus-visible:ring-2 ${v.dark ? 'bg-[#f0cf9c] text-[#2a1019] hover:bg-[#f6ddb6] focus-visible:ring-white' : 'bg-[#7a2541] text-white hover:bg-[#5f1c32] focus-visible:ring-[#7a2541]'}`}>Book {v.name} — {v.text} <Arrow /></Link>
+                                </div>
+                            </article>
+                        ))}
+                    </div>
+                    <div className="grid grid-cols-1 gap-5">
                         <div className="rounded-3xl bg-white border border-[#2a1019]/10 p-7 md:p-9">
                             <h2 className="text-2xl md:text-3xl font-extrabold text-[#2a1019] mb-5">What&apos;s Included in the Riyadh to Doha Transfer?</h2>
                             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-3 text-sm text-stone-700 mb-6">
-                                {['Private GMC SUV for your group only', 'Professional driver for the whole trip', 'Pickup at your Riyadh address', 'Drop-off at your Doha address', 'Fuel and road tolls', 'Qatar insurance for the vehicle', 'Vehicle-side border assistance', 'Luggage space for the group', 'Route coordination and stops on the way', 'Booking support before the trip'].map((x) => (
+                                {['Private SUV for your group only', 'Professional driver for the whole trip', 'Pickup at your Riyadh address', 'Drop-off at your Doha address', 'Fuel and road tolls', 'Qatar insurance for the vehicle', 'Vehicle-side border assistance', 'Luggage space for the group', 'Route coordination and stops on the way', 'Booking support before the trip'].map((x) => (
                                     <li key={x} className="flex gap-2.5"><Check className="w-4 h-4 mt-0.5 text-[#7a2541] shrink-0" aria-hidden="true" />{x}</li>
                                 ))}
                             </ul>
                             <p className="text-sm text-stone-600 mb-4"><span className="font-semibold text-[#2a1019]">Not included:</span> passenger visas or entry fees, meals and personal expenses, and detours or long waits not agreed when booking.</p>
-                            <p className="flex gap-3 rounded-xl bg-[#f7f2ea] p-4 text-sm text-stone-700"><Info className="w-4 h-4 mt-0.5 text-[#7a2541] shrink-0" aria-hidden="true" />Other premium vehicles may be available on request. Contact us for availability and pricing.</p>
+                            <p className="flex gap-3 rounded-xl bg-[#f7f2ea] p-4 text-sm text-stone-700"><Info className="w-4 h-4 mt-0.5 text-[#7a2541] shrink-0" aria-hidden="true" />Both prices are per vehicle, one way. Other vehicles may be available on request; contact us for availability and pricing.</p>
                         </div>
                     </div>
                 </div>
@@ -281,6 +305,20 @@ export default function RiyadhDohaRoutePage() {
                             ]}
                         />
                     </div>
+                </div>
+                <div className="max-w-6xl mx-auto mt-12">
+                    <h3 className="text-[#2a1019] text-xl font-extrabold mb-3">Riyadh to Doha route map</h3>
+                    <div className="relative w-full aspect-[4/3] sm:aspect-[16/9] overflow-hidden rounded-3xl border border-[#2a1019]/10 bg-[#f7f2ea]">
+                        <iframe
+                            src={MAP_EMBED}
+                            title="Google Map of the driving route from Riyadh to Doha"
+                            className="absolute inset-0 h-full w-full border-0"
+                            loading="lazy"
+                            referrerPolicy="no-referrer-when-downgrade"
+                            allowFullScreen
+                        />
+                    </div>
+                    <p className="text-sm text-stone-600 mt-3 flex flex-wrap gap-x-2">Route shown by Google Maps; the actual route and time can differ with traffic and the border. <a href={MAP_LINK} target="_blank" rel="noopener noreferrer" className={link}>Open in Google Maps</a></p>
                 </div>
             </section>
 
@@ -338,13 +376,13 @@ export default function RiyadhDohaRoutePage() {
                 <div className="max-w-6xl mx-auto">
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center mb-16">
                         <div>
-                            <h2 id="why" className={`${h2} mb-6`}>Why Book a Private GMC from Riyadh to Doha?</h2>
+                            <h2 id="why" className={`${h2} mb-6`}>Why Book a Private SUV from Riyadh to Doha?</h2>
                             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 {[
                                     ['Private vehicle', 'No shared passengers'],
                                     ['Door-to-door', 'Your address to your address'],
                                     ['Luggage space', 'Room for a family’s bags'],
-                                    ['Long-trip comfort', 'Three rows of proper seats'],
+                                    ['Long-trip comfort', 'SUV space for a long drive'],
                                     ['Families and groups', 'Up to 6–7 passengers'],
                                     ['Flexible pickup', 'You choose the time'],
                                 ].map(([k, v]) => (
@@ -356,7 +394,7 @@ export default function RiyadhDohaRoutePage() {
                             </ul>
                         </div>
                         <div className="relative aspect-[4/3] rounded-3xl overflow-hidden">
-                            <Image src="/gmc-yukon.webp" alt="Private GMC SUV for a Saudi Arabia to Qatar transfer" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+                            <Image src="/gmc-yukon.webp" alt="Private SUV for a Saudi Arabia to Qatar transfer" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
                         </div>
                     </div>
 
@@ -367,7 +405,7 @@ export default function RiyadhDohaRoutePage() {
                             <thead>
                                 <tr className="bg-[#2a1019] text-white">
                                     <th scope="col" className="px-4 py-3.5 font-bold"><span className="sr-only">Compare</span></th>
-                                    <th scope="col" className="px-4 py-3.5 font-bold">Private GMC</th>
+                                    <th scope="col" className="px-4 py-3.5 font-bold">Private SUV</th>
                                     <th scope="col" className="px-4 py-3.5 font-bold">Flight</th>
                                 </tr>
                             </thead>
@@ -421,15 +459,16 @@ export default function RiyadhDohaRoutePage() {
                 <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-5">
                     <div className="rounded-3xl border border-[#2a1019]/10 p-8">
                         <Car className="w-7 h-7 text-[#7a2541] mb-4" aria-hidden="true" />
-                        <h2 id="vehicle" className="text-2xl md:text-3xl font-extrabold text-[#2a1019] mb-2">The Vehicle: GMC Yukon XL / Denali</h2>
-                        <p className="text-3xl font-black text-[#7a2541] mb-5">{PRICE_TEXT} <span className="text-base font-semibold text-stone-500">one way</span></p>
+                        <h2 id="vehicle" className="text-2xl md:text-3xl font-extrabold text-[#2a1019] mb-2">The Vehicles: Standard SUV and GMC Yukon XL / Denali</h2>
+                        <p className="text-lg font-bold text-[#2a1019] mb-1">Standard SUV <span className="text-[#7a2541] font-black">{STD_TEXT}</span> · Premium GMC <span className="text-[#7a2541] font-black">{PRICE_TEXT}</span></p>
+                        <p className="text-sm text-stone-500 mb-5">One way, per vehicle</p>
                         <ul className="grid grid-cols-2 gap-2 text-sm mb-6">
-                            {['Up to 6–7 passengers', 'Large luggage capacity', 'Professional chauffeur', 'Executive SUV', 'Comfortable interior', 'Private cross-border transfer'].map((x) => (
+                            {['Standard: up to 4–5 passengers', 'GMC: up to 6–7 passengers', 'Professional chauffeur', 'Room for luggage', 'Comfortable interior', 'Private cross-border transfer'].map((x) => (
                                 <li key={x} className="flex gap-2 rounded-lg bg-[#f7f2ea] px-3 py-2.5 text-[#2a1019]"><Check className="w-4 h-4 mt-0.5 text-[#7a2541] shrink-0" aria-hidden="true" />{x}</li>
                             ))}
                         </ul>
-                        <Link href={BOOK_GMC} className={primary}>Book GMC <Arrow /></Link>
-                        <p className="text-sm text-stone-600 mt-5">Other premium vehicles may be available on request - ask us before booking. <Link href="/fleet/gmc-yukon/" className={link}>More about the GMC Yukon</Link>.</p>
+                        <span className="flex flex-wrap gap-3"><Link href={BOOK_STD} className={primary}>Book Standard SUV <Arrow /></Link><Link href={BOOK_GMC} className={ghost}>Book Premium GMC</Link></span>
+                        <p className="text-sm text-stone-600 mt-5">Other vehicles may be available on request - ask us before booking. <Link href="/fleet/gmc-yukon/" className={link}>More about the GMC Yukon</Link>.</p>
                     </div>
                     <div className="rounded-3xl bg-[#2a1019] text-white p-8">
                         <Plane className="w-7 h-7 text-[#f0cf9c] mb-4" aria-hidden="true" />
@@ -449,12 +488,12 @@ export default function RiyadhDohaRoutePage() {
             {/* ================= HOW TO BOOK ================= */}
             <section aria-labelledby="book" className="py-16 md:py-20 px-4 sm:px-6 lg:px-8">
                 <div className="max-w-6xl mx-auto">
-                    <h2 id="book" className={`${h2} mb-8`}>How to Book a Riyadh to Doha GMC</h2>
+                    <h2 id="book" className={`${h2} mb-8`}>How to Book a Riyadh to Doha SUV</h2>
                     <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
                         {[
                             ['Send pickup and date', 'Your Riyadh address, Doha destination and travel date.'],
-                            ['Confirm passengers and luggage', 'So we can check everyone and everything fits the GMC.'],
-                            [`Confirm at ${PRICE_TEXT}`, 'Your GMC booking is confirmed at the one-way price.'],
+                            ['Confirm passengers and luggage', 'So we can suggest the Standard SUV or the GMC.'],
+                            ['Confirm your vehicle and price', `Standard SUV ${STD_TEXT} or Premium GMC ${PRICE_TEXT}, one way.`],
                             ['Receive trip details', 'Driver and trip details are shared before the journey.'],
                         ].map(([t, d], i) => (
                             <li key={t} className="rounded-2xl bg-white border border-[#2a1019]/10 p-6">
@@ -465,7 +504,7 @@ export default function RiyadhDohaRoutePage() {
                         ))}
                     </ol>
                     <div className="flex flex-col sm:flex-row gap-3">
-                        <a href={QUOTE_HREF} className={primary}>Book Riyadh to Doha GMC <Arrow /></a>
+                        <a href={QUOTE_HREF} className={primary}>Book Riyadh to Doha SUV <Arrow /></a>
                         <a href={WHATSAPP_HREF} target="_blank" rel="nofollow noopener noreferrer" className={ghost}><WhatsAppIcon className="w-4 h-4 fill-current" /> WhatsApp for Riyadh → Doha</a>
                     </div>
                     <p className="text-sm text-stone-600 mt-5">Taxi Service KSA · Saudi Arabia · <a href={`tel:${PHONE}`} className={link}>+966 57 580 6733</a> (call or WhatsApp)</p>
