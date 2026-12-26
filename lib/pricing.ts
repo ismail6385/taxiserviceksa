@@ -45,12 +45,12 @@ export const PRICING_RULES: { [route: string]: RoutePricing } = {
     },
     // Makkah <-> Madinah
     'makkah-madinah': {
-        // Owner-confirmed 2026-10-23 (Makkah->Madinah) and 2026-12-26 (reverse same; old GMC 1,000 was wrong).
-        // Starex and Coaster prices were never confirmed, so they are quoted on request.
-        'Toyota Camry': { price: 400 },
-        'GMC Yukon XL / Denali': { price: 600 },
-        'Hyundai Staria VIP': { price: 550 },
-        'Toyota Hiace': { price: 800 },
+        'Toyota Camry': { price: 550 },
+        'GMC Yukon XL / Denali': { price: 1000 },
+        'Hyundai Staria VIP': { price: 750 },
+        'Hyundai Starex': { price: 650 },
+        'Toyota Hiace': { price: 850 },
+        'Toyota Coaster': { price: 1400 },
     },
     // Taif <-> Makkah
     'makkah-taif': {
