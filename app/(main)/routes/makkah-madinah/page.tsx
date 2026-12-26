@@ -18,7 +18,7 @@ const WHATSAPP_HREF = `https://wa.me/966575806733?text=${encodeURIComponent('Hel
 const FARES = [
     { vehicle: 'Toyota Camry', name: 'Toyota Camry sedan', price: 400, seats: 'Up to 3 adults', bags: 'About 2 large suitcases', image: '/toyota-camry.webp', alt: 'Toyota Camry sedan for a Makkah to Madinah transfer' },
     { vehicle: 'Hyundai Staria VIP', name: 'Hyundai Staria VIP', price: 550, seats: 'Up to 7 passengers', bags: 'About 4 large suitcases', image: '/hyundai-staria.webp', alt: 'Hyundai Staria VIP van for a family travelling from Makkah to Madinah' },
-    { vehicle: 'GMC Yukon XL / Denali', name: 'GMC Yukon XL', price: 600, seats: 'Up to 7 passengers', bags: 'About 5 large suitcases', image: '/fleet/gmc-yukon-xl-premium-chauffeur-saudi.webp', alt: 'GMC Yukon XL SUV for the Makkah to Madinah road' },
+    { vehicle: 'GMC Yukon XL / Denali', name: 'GMC Yukon XL', price: 1000, seats: 'Up to 7 passengers', bags: 'About 5 large suitcases', image: '/fleet/gmc-yukon-xl-premium-chauffeur-saudi.webp', alt: 'GMC Yukon XL SUV for the Makkah to Madinah road' },
     { vehicle: 'Toyota Hiace', name: 'Toyota Hiace', price: 800, seats: 'Up to 11 passengers', bags: 'Group luggage; send your bag count', image: '/toyota-hiace.webp', alt: 'Toyota Hiace van for an Umrah group from Makkah to Madinah' },
 ];
 const sar = (n: number) => `${n.toLocaleString('en-US')} SAR`;
@@ -27,7 +27,7 @@ const KM = 'About 450 km';
 const DRIVE = 'Around 4.5–5 hours';
 
 const TITLE = 'Makkah to Madinah Private Car | Route, Prices & Travel Guide';
-const DESCRIPTION = `Private car from your Makkah hotel to your Madinah hotel. One way per vehicle: sedan from ${sar(400)}, Staria ${sar(550)}, GMC ${sar(600)}, Hiace ${sar(800)}. Fuel and a rest stop included. Book on WhatsApp.`;
+const DESCRIPTION = `Private car from your Makkah hotel to your Madinah hotel. One way per vehicle: sedan from ${sar(400)}, Staria ${sar(550)}, GMC ${sar(1000)}, Hiace ${sar(800)}. Fuel and a rest stop included. Book on WhatsApp.`;
 
 export const metadata: Metadata = {
     title: TITLE,
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
 };
 
 const faqs = [
-    { q: 'How much is a private car from Makkah to Madinah?', a: `One way, per vehicle, Makkah hotel to Madinah hotel: Toyota Camry from ${sar(400)}, Hyundai Staria VIP ${sar(550)}, GMC Yukon XL ${sar(600)}, Toyota Hiace ${sar(800)}. Extra pickups, long waits or a return are quoted on top and agreed before you book.` },
+    { q: 'How much is a private car from Makkah to Madinah?', a: `One way, per vehicle, Makkah hotel to Madinah hotel: Toyota Camry from ${sar(400)}, Hyundai Staria VIP ${sar(550)}, GMC Yukon XL ${sar(1000)}, Toyota Hiace ${sar(800)}. Extra pickups, long waits or a return are quoted on top and agreed before you book.` },
     { q: 'Is the price per person or per car?', a: 'Per car. Everyone in the vehicle is covered by the one fare.' },
     { q: 'What is included?', a: 'The car and driver, fuel, pickup at your Makkah hotel and drop-off at your Madinah hotel (as close as the traffic rules allow), a short wait while you check out, and a rest stop on the way for prayer and food.' },
     { q: 'How far is it and how long does it take?', a: `${KM} by road, depending on your two hotels. Allow ${DRIVE.toLowerCase()} of driving, plus the rest stop. That is an estimate, not a guaranteed arrival time.` },

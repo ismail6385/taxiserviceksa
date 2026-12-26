@@ -40,7 +40,7 @@ const faqs = [
     { q: 'Is it fine to travel at night?', a: 'Night travel on this road is common and it is cooler. A long drive at night needs a rested driver, so book ahead and avoid last-minute late pickups.' },
     { q: 'Can a car drop me at my hotel near the Prophet’s Mosque?', a: 'As close as the traffic rules allow. Some roads in the central area close at prayer times and in busy seasons, so the last part may be a short walk.' },
     { q: 'Can I carry Zamzam?', a: 'In a car, yes; tell us how many containers so the car has room. On the train, check the operator’s current baggage rules.' },
-    { q: 'Where are the prices?', a: 'On the Makkah to Madinah booking page: one way per car, from 400 SAR for a sedan up to 800 SAR for a Hiace.' },
+    { q: 'Where are the prices?', a: 'On the Makkah to Madinah booking page: one way per car, from 400 SAR for a sedan up to 1,000 SAR for a GMC Yukon.' },
 ];
 
 const jsonLd = {
@@ -207,7 +207,7 @@ export default function MakkahToMadinahGuidePage() {
                 <div className="rounded-3xl bg-[#172554] text-white p-8">
                     <h2 id="choose" className="text-2xl md:text-3xl font-extrabold mb-5">If You Decide on a Car</h2>
                     <ul className="space-y-2 text-sm text-white/85 mb-6">
-                        {['One fare for the whole car, one way: from 400 SAR (sedan) to 800 SAR (Hiace)', 'Fuel, hotel pickup and drop-off and a rest stop included', 'Badr, extra hotels or long waits quoted on top'].map((x) => (
+                        {['One fare for the whole car, one way: from 400 SAR (sedan) to 1,000 SAR (GMC Yukon)', 'Fuel, hotel pickup and drop-off and a rest stop included', 'Badr, extra hotels or long waits quoted on top'].map((x) => (
                             <li key={x} className="flex gap-2.5"><Check className="w-4 h-4 mt-0.5 text-[#fcd34d] shrink-0" aria-hidden="true" />{x}</li>
                         ))}
                     </ul>

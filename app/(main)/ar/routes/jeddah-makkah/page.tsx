@@ -51,7 +51,7 @@ export default function JeddahMakkahRoutePageArabic() {
 
     const pricingRows = [
         { vehicle: 'Standard Sedan', description: 'Toyota Camry or similar. Perfect for solo or couples.', price: '300', capacity: '3 Pax', isPopular: false },
-        { vehicle: 'GMC Yukon XL', description: 'The ultimate experience for families.', price: '600', capacity: '7 Pax', isPopular: true },
+        { vehicle: 'GMC Yukon XL', description: 'The ultimate experience for families.', price: '1000', capacity: '7 Pax', isPopular: true },
         { vehicle: 'Hyundai Staria VIP', description: 'Modern luxury van with captain seats.', price: '350', capacity: '7 Pax', isPopular: false },
         { vehicle: 'Toyota Hiace', description: 'For large groups and heavy luggage.', price: '500', capacity: '11 Pax', isPopular: false },
     ];

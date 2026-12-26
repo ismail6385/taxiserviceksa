@@ -48,7 +48,7 @@ export default function MakkahMadinahRoutePageArabic() {
 
     const pricingRows = [
         { vehicle: 'Standard Sedan', description: 'Toyota Camry or similar. Comfortable for long trips.', price: '400', capacity: '3 Pax', isPopular: false },
-        { vehicle: 'GMC Yukon XL', description: 'Maximum stability and comfort for the Hijrah Road.', price: '600', capacity: '7 Pax', isPopular: true },
+        { vehicle: 'GMC Yukon XL', description: 'Maximum stability and comfort for the Hijrah Road.', price: '1000', capacity: '7 Pax', isPopular: true },
         { vehicle: 'Hyundai Staria VIP', description: 'Premium van with captain seats and dual AC.', price: '550', capacity: '7 Pax', isPopular: false },
         { vehicle: 'Toyota Hiace', description: 'Large capacity for Umrah groups and luggage.', price: '800', capacity: '11 Pax', isPopular: false },
     ];

@@ -37,7 +37,7 @@ export default function JeddahMakkahRoutePage() {
 
     const pricingRows = [
         { vehicle: 'Standard Sedan', description: 'Toyota Camry or similar — up to 3 passengers.', price: '300', capacity: '3 Pax', isPopular: false },
-        { vehicle: 'GMC Yukon XL', description: 'Full-size SUV for families and groups.', price: '600', capacity: '7 Pax', isPopular: true },
+        { vehicle: 'GMC Yukon XL', description: 'Full-size SUV for families and groups.', price: '1000', capacity: '7 Pax', isPopular: true },
         { vehicle: 'Hyundai Staria VIP', description: 'Van with captain seats and dual AC.', price: '350', capacity: '7 Pax', isPopular: false },
         { vehicle: 'Toyota Hiace', description: 'Larger van for bigger groups and luggage.', price: '500', capacity: '11 Pax', isPopular: false },
     ];
@@ -46,7 +46,7 @@ export default function JeddahMakkahRoutePage() {
         { name: 'Toyota Camry', best: 'Best for 1-3 passengers', price: '300 SAR', icon: Car },
         { name: 'Hyundai Staria VIP', best: 'Best for families', price: '350 SAR', icon: Users },
         { name: 'Toyota Hiace', best: 'Best for large groups & luggage', price: '500 SAR', icon: Luggage },
-        { name: 'GMC Yukon XL', best: 'Best for premium groups', price: '600 SAR', icon: Car },
+        { name: 'GMC Yukon XL', best: 'Best for premium groups', price: '1,000 SAR', icon: Car },
     ];
 
     const whyPrivateTaxi = [
@@ -59,14 +59,14 @@ export default function JeddahMakkahRoutePage() {
     ];
 
     const faqs = [
-        { question: "How much is a taxi from Jeddah to Makkah?", shortAnswer: "From 300 SAR", detailedAnswer: "Rates start from 300 SAR for a standard sedan (Toyota Camry). A Hyundai Staria VIP is 350 SAR, a Toyota Hiace is 500 SAR, and a GMC Yukon XL is 600 SAR. All prices are per vehicle, not per person.", perspectives: [] },
+        { question: "How much is a taxi from Jeddah to Makkah?", shortAnswer: "From 300 SAR", detailedAnswer: "Rates start from 300 SAR for a standard sedan (Toyota Camry). A Hyundai Staria VIP is 350 SAR, a Toyota Hiace is 500 SAR, and a GMC Yukon XL is 1,000 SAR. All prices are per vehicle, not per person.", perspectives: [] },
         { question: "How long does Jeddah to Makkah take?", shortAnswer: "Typically 60-80 minutes", detailedAnswer: "In normal traffic the drive takes around 60-80 minutes. Allow extra time during Friday traffic, Ramadan, Hajj and other peak Umrah periods.", perspectives: [] },
         { question: "How far is Jeddah from Makkah?", shortAnswer: "Approx. 85-95 km", detailedAnswer: "The distance is approximately 85-95 km by road, depending on your exact pickup point in Jeddah and your hotel's location in Makkah.", perspectives: [] },
         { question: "Is the fare per passenger or per vehicle?", shortAnswer: "Per vehicle", detailedAnswer: "This is a private vehicle service — the quoted price is for the whole vehicle, not per seat. A family of 6 in a Staria VIP still pays 350 SAR total, not per person.", perspectives: [] },
         { question: "Can I book from Jeddah Airport?", shortAnswer: "Yes", detailedAnswer: "Yes, pickup from King Abdulaziz International Airport (JED) is available. Your driver will send you the exact meeting point, vehicle details and contact information before your arrival.", perspectives: [] },
         { question: "Can I book from a Jeddah hotel?", shortAnswer: "Yes", detailedAnswer: "Yes, we can pick you up from any hotel, residence or business address in Jeddah.", perspectives: [] },
         { question: "Can you drop me at a specific Makkah hotel?", shortAnswer: "Yes", detailedAnswer: "Yes, we offer direct drop-off at your Makkah hotel entrance, including hotels near the Haram and Clock Tower area. See our hotel transfer directory below.", perspectives: [] },
-        { question: "Which vehicle is best for a family?", shortAnswer: "Hyundai Staria VIP or GMC Yukon XL", detailedAnswer: "For families of 5-7 with luggage, a Hyundai Staria VIP (350 SAR) or GMC Yukon XL (600 SAR) is recommended.", perspectives: [] },
+        { question: "Which vehicle is best for a family?", shortAnswer: "Hyundai Staria VIP or GMC Yukon XL", detailedAnswer: "For families of 5-7 with luggage, a Hyundai Staria VIP (350 SAR) or GMC Yukon XL (1,000 SAR) is recommended.", perspectives: [] },
         { question: "Is the Haramain train cheaper than a taxi?", shortAnswer: "Depends on group size", detailedAnswer: "For a solo traveller, the train can be cheaper. For families or groups, a fixed-price private taxi often works out more practical once you add up multiple train tickets plus onward transport from the station.", perspectives: [] },
         { question: "Is the taxi available 24/7?", shortAnswer: "Yes", detailedAnswer: "Yes, bookings are available 24/7, including for late-night or early-morning flight arrivals.", perspectives: [] },
         { question: "Can I book a return trip?", shortAnswer: "Yes", detailedAnswer: "Yes, you can book a one-way transfer or a return trip — either the same day or a different date. Let us know your return date and time when booking and we'll confirm return pricing with you.", perspectives: [] },

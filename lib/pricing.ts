@@ -28,7 +28,7 @@ export const PRICING_RULES: { [route: string]: RoutePricing } = {
     // Jeddah <-> Makkah
     'jeddah-makkah': {
         'Toyota Camry': { price: 300 },
-        'GMC Yukon XL / Denali': { price: 600 },
+        'GMC Yukon XL / Denali': { price: 1000 }, // owner 2026-12-26 (season)
         'Hyundai Staria VIP': { price: 350 },
         'Hyundai Starex': { price: 300 },
         'Toyota Hiace': { price: 450 },
