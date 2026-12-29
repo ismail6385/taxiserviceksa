@@ -18,6 +18,7 @@ import { Badge } from '@/components/ui/badge';
 import { TEAM_DRIVERS } from '@/lib/team-drivers';
 import LocationText from '@/components/admin/LocationText';
 import { ksaToday } from '@/lib/ksa-time';
+import { returnLegs, legKey, RETURN_LEG_COLUMNS } from '@/lib/trip-legs';
 
 interface Booking {
     id: string;
@@ -34,6 +35,12 @@ interface Booking {
     total_price?: number;
     currency?: string;
     deleted_at?: string | null;
+    has_return_trip?: boolean | null;
+    return_date?: string | null;
+    return_time?: string | null;
+    return_pickup_location?: string | null;
+    return_destination?: string | null;
+    _leg?: 'return';
 }
 
 const STATUS_COLORS: Record<string, string> = {
@@ -90,7 +97,7 @@ export default function AdminDashboard() {
 
     const fetchData = useCallback(async () => {
         const [{ data: bData }, { count: sCount }] = await Promise.all([
-            fetchAll((from, to) => supabase.from('bookings').select('id,created_at,status,pickup_location,destination,pickup_date,pickup_time,vehicle_type,customer_name,customer_phone,driver_name,total_price,currency').is('deleted_at', null).order('created_at', { ascending: false }).order('id').range(from, to)),
+            fetchAll((from, to) => supabase.from('bookings').select(`id,created_at,status,pickup_location,destination,pickup_date,pickup_time,vehicle_type,customer_name,customer_phone,driver_name,total_price,currency,${RETURN_LEG_COLUMNS}`).is('deleted_at', null).order('created_at', { ascending: false }).order('id').range(from, to)),
             supabase
                 .from('support_inquiries')
                 .select('id', { count: 'exact', head: true })
@@ -147,7 +154,9 @@ export default function AdminDashboard() {
     };
 
     const needsAction    = bookings.filter(b => b.status === 'pending' || b.status === 'quote_sent');
-    const todaysTrips    = bookings.filter(b => b.pickup_date === today && b.status !== 'cancelled');
+    // Return legs of round trips, each on its own return date.
+    const returns        = returnLegs(bookings);
+    const todaysTrips    = [...bookings, ...returns].filter(b => b.pickup_date === today && b.status !== 'cancelled');
     const confirmedToday = bookings.filter(b => b.pickup_date === today && b.status === 'confirmed');
     const inProgress     = bookings.filter(b => b.status === 'in_progress');
     // Group by currency — mixing SAR, KWD, AED etc. into one sum under a
@@ -160,8 +169,11 @@ export default function AdminDashboard() {
             return acc;
         }, {} as Record<string, number>);
 
-    const scheduleFor = (date: string) => bookings
-        .filter(b => b.pickup_date === date && !['cancelled', 'completed'].includes(b.status))
+    // A return leg still shows when the outbound trip is already completed.
+    const scheduleFor = (date: string) => [
+        ...bookings.filter(b => b.pickup_date === date && !['cancelled', 'completed'].includes(b.status)),
+        ...returns.filter(b => b.pickup_date === date),
+    ]
         .sort((a, b) => (a.pickup_time || '').localeCompare(b.pickup_time || ''));
     // Next 7 days, one separate list per Saudi date so trips of one day never
     // run into the next.
@@ -242,7 +254,7 @@ export default function AdminDashboard() {
                                             <div
                                                 role="link"
                                                 tabIndex={0}
-                                                key={b.id}
+                                                key={legKey(b)}
                                                 onClick={() => router.push(`/admin/bookings/?openId=${b.id}`)}
                                                 onKeyDown={(e) => { if (e.key === 'Enter') router.push(`/admin/bookings/?openId=${b.id}`); }}
                                                 className="w-full text-left flex items-start gap-4 px-5 py-3.5 hover:bg-neutral-700/30 transition-colors cursor-pointer"
@@ -255,10 +267,10 @@ export default function AdminDashboard() {
                                                         {b.customer_name}
                                                         {b.customer_phone && <span className="font-normal text-neutral-400"> · {b.customer_phone}</span>}
                                                     </p>
-                                                    <p className="text-xs text-neutral-300"><LocationText value={b.pickup_location} /> → <LocationText value={b.destination} /></p>
+                                                    <p className="text-xs text-neutral-300">{b._leg && <span className="mr-1.5 rounded bg-fuchsia-500/20 px-1.5 py-0.5 text-[10px] font-black uppercase tracking-wide text-fuchsia-300">↩ Return trip</span>}<LocationText value={b.pickup_location} /> → <LocationText value={b.destination} /></p>
                                                     <div className="text-xs text-neutral-500 flex flex-wrap items-center gap-x-1.5 gap-y-1">
                                                         <span>{b.vehicle_type} ·</span>
-                                                        {assigning === b.id ? (
+                                                        {assigning === legKey(b) ? (
                                                             <select
                                                                 autoFocus
                                                                 value={b.driver_name || ''}
@@ -275,7 +287,7 @@ export default function AdminDashboard() {
                                                         ) : (
                                                             <button
                                                                 type="button"
-                                                                onClick={(e) => { e.stopPropagation(); setAssigning(b.id); }}
+                                                                onClick={(e) => { e.stopPropagation(); setAssigning(legKey(b)); }}
                                                                 className={b.driver_name
                                                                     ? 'text-emerald-400 hover:underline'
                                                                     : 'rounded-md bg-red-500/15 px-2 py-0.5 font-semibold text-red-300 hover:bg-red-500/25'}
@@ -309,7 +321,7 @@ export default function AdminDashboard() {
                                     { label: "Today's Pickups",    value: todaysTrips.length,    color: 'text-white' },
                                     { label: 'En Route Now',        value: inProgress.length,     color: 'text-purple-400' },
                                     { label: 'Needs Attention',     value: needsAction.length,    color: needsAction.length > 0 ? 'text-amber-400' : 'text-white' },
-                                    { label: "Tomorrow's Pickups",  value: bookings.filter(b => b.pickup_date === tomorrowStr && b.status !== 'cancelled').length, color: 'text-white' },
+                                    { label: "Tomorrow's Pickups",  value: [...bookings, ...returns].filter(b => b.pickup_date === tomorrowStr && b.status !== 'cancelled').length, color: 'text-white' },
                                 ].map(({ label, value, color }) => (
                                     <div key={label} className="flex items-center justify-between border-t border-neutral-800 py-3 first:border-0">
                                         <span className="text-xs text-neutral-400">{label}</span>

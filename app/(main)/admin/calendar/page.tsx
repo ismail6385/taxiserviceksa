@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase';
 import { fetchAll } from '@/lib/fetch-all';
+import { returnLegs, legKey, RETURN_LEG_COLUMNS } from '@/lib/trip-legs';
 import { ksaToday } from '@/lib/ksa-time';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
@@ -19,6 +20,12 @@ interface Booking {
     vehicle_type: string;
     passengers: number;
     status: string;
+    has_return_trip?: boolean | null;
+    return_date?: string | null;
+    return_time?: string | null;
+    return_pickup_location?: string | null;
+    return_destination?: string | null;
+    _leg?: 'return';
 }
 
 const STATUS_COLORS: Record<string, string> = {
@@ -56,7 +63,7 @@ export default function AdminCalendarPage() {
 
     const fetchBookings = async () => {
         try {
-            const { data, error } = await fetchAll((from, to) => supabase.from('bookings').select('id, pickup_date, pickup_time, customer_name, pickup_location, destination, vehicle_type, passengers, status').order('pickup_date', { ascending: true }).order('id').range(from, to));
+            const { data, error } = await fetchAll((from, to) => supabase.from('bookings').select(`id, pickup_date, pickup_time, customer_name, pickup_location, destination, vehicle_type, passengers, status,${RETURN_LEG_COLUMNS}`).order('pickup_date', { ascending: true }).order('id').range(from, to));
             if (error) throw error;
             setBookings(data || []);
         } catch (e) {
@@ -77,7 +84,8 @@ export default function AdminCalendarPage() {
     const today = ksaToday();
 
     const bookingsByDate: Record<string, Booking[]> = {};
-    bookings.forEach(b => {
+    // Round trips also appear on their return date.
+    [...bookings, ...returnLegs(bookings)].forEach(b => {
         if (!bookingsByDate[b.pickup_date]) bookingsByDate[b.pickup_date] = [];
         bookingsByDate[b.pickup_date].push(b);
     });
@@ -161,8 +169,8 @@ export default function AdminCalendarPage() {
                                     </div>
                                     <div className="space-y-0.5">
                                         {dayBookings.slice(0, 3).map(b => (
-                                            <div key={b.id} className={`text-[9px] font-bold px-1 py-0.5 rounded truncate border ${STATUS_COLORS[b.status] || STATUS_COLORS.pending}`}>
-                                                {b.pickup_time} {b.customer_name.split(' ')[0]}
+                                            <div key={legKey(b)} className={`text-[9px] font-bold px-1 py-0.5 rounded truncate border ${b._leg ? 'bg-fuchsia-100 text-fuchsia-800 border-fuchsia-300' : STATUS_COLORS[b.status] || STATUS_COLORS.pending}`}>
+                                                {b._leg ? '↩ ' : ''}{b.pickup_time} {b.customer_name.split(' ')[0]}
                                             </div>
                                         ))}
                                         {dayBookings.length > 3 && (
@@ -220,10 +228,10 @@ export default function AdminCalendarPage() {
                                     selectedBookings
                                         .sort((a, b) => (a.pickup_time || '').localeCompare(b.pickup_time || ''))
                                         .map(b => (
-                                        <div key={b.id} className="p-3 hover:bg-gray-50 transition-colors">
+                                        <div key={legKey(b)} className="p-3 hover:bg-gray-50 transition-colors">
                                             <div className="flex items-start justify-between gap-2 mb-2">
                                                 <div>
-                                                    <p className="font-bold text-sm text-gray-900">{b.customer_name}</p>
+                                                    <p className="font-bold text-sm text-gray-900">{b.customer_name}{b._leg && <span className="ml-1.5 rounded bg-fuchsia-100 px-1.5 py-0.5 text-[10px] font-black uppercase text-fuchsia-700">↩ Return trip</span>}</p>
                                                     <p className="text-xs text-gray-500 flex items-center gap-1"><Clock className="w-3 h-3" /> {b.pickup_time}</p>
                                                 </div>
                                                 <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border capitalize ${STATUS_COLORS[b.status] || STATUS_COLORS.pending}`}>

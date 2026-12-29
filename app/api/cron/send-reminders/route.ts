@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { ksaToday } from '@/lib/ksa-time';
 import { supabaseAdmin } from '@/lib/supabase-admin';
 import { sendMail } from '@/lib/mail-server';
+import { sendLogged } from '@/lib/email-log';
+import { returnLegs } from '@/lib/trip-legs';
 import { renderEmail, para, card, rows, highlight, notice, buttons, esc, niceDate } from '@/lib/email-layout';
 
 export const dynamic = 'force-dynamic';
@@ -47,31 +49,49 @@ export async function GET(request: NextRequest) {
         return NextResponse.json({ error: 'DB error' }, { status: 500 });
     }
 
-    if (!bookings || bookings.length === 0) {
+    // Return legs of round trips whose return date is tomorrow. The outbound
+    // trip may already be completed, so confirmed and completed both count.
+    // reminder_sent belongs to the outbound trip; a sent return reminder is
+    // recorded in the booking's email log (internal_notes) instead.
+    const RETURN_LABEL = 'Return trip reminder';
+    const { data: roundTrips, error: returnError } = await supabaseAdmin
+        .from('bookings')
+        .select('*')
+        .eq('return_date', tomorrowStr)
+        .in('status', ['confirmed', 'completed', 'in_progress'])
+        .is('deleted_at', null);
+    if (returnError) console.error('Return reminder query error:', returnError);
+    const returns = returnLegs(roundTrips || []).filter((b) => !String(b.internal_notes || '').includes(`✅ ${RETURN_LABEL} sent`));
+
+    const all = [...(bookings || []), ...returns];
+    if (all.length === 0) {
         return NextResponse.json({ message: 'No reminders to send', date: tomorrowStr });
     }
 
     let sent = 0;
-    for (const booking of bookings) {
+    for (const booking of all) {
+        const isReturn = booking._leg === 'return';
         if (!booking.customer_email) continue;
 
         const refId = `#${String(booking.id).slice(0, 8).toUpperCase()}`;
         const pickupTimeDisplay = formatTime12h(booking.pickup_time);
         const whatsappMsg = encodeURIComponent(
-            `Hello, I have a booking tomorrow.\n\n*Ref:* ${refId}\n*Route:* ${booking.pickup_location} → ${booking.destination}\n*Time:* ${pickupTimeDisplay}\n*Vehicle:* ${booking.vehicle_type}`
+            `Hello, I have a ${isReturn ? 'return trip' : 'booking'} tomorrow.\n\n*Ref:* ${refId}\n*Route:* ${booking.pickup_location} → ${booking.destination}\n*Time:* ${pickupTimeDisplay}\n*Vehicle:* ${booking.vehicle_type}`
         );
 
         try {
-            await sendMail({
+            const mail = {
                 to: booking.customer_email,
-                subject: `⏰ Reminder: Your Trip Tomorrow — ${pickupTimeDisplay}`,
+                subject: `⏰ Reminder: Your ${isReturn ? 'Return ' : ''}Trip Tomorrow — ${pickupTimeDisplay}`,
                 html: renderEmail({
-                    preheader: `Reminder: your trip ${booking.pickup_location || ''} → ${booking.destination || ''} is tomorrow${booking.pickup_time ? ` at ${pickupTimeDisplay}` : ''}.`,
-                    title: 'Your Trip is Tomorrow',
+                    preheader: `Reminder: your ${isReturn ? 'return ' : ''}trip ${booking.pickup_location || ''} → ${booking.destination || ''} is tomorrow${booking.pickup_time ? ` at ${pickupTimeDisplay}` : ''}.`,
+                    title: isReturn ? 'Your Return Trip is Tomorrow' : 'Your Trip is Tomorrow',
                     subtitle: `Booking ${refId}`,
                     greeting: `Dear <strong>${esc(booking.customer_name) || 'Customer'}</strong>,`,
                     blocks: [
-                        para('This is a friendly reminder that your transfer with <strong>Taxi Service KSA</strong> is scheduled for <strong>tomorrow</strong>.'),
+                        para(isReturn
+                            ? 'This is a friendly reminder that the <strong>return trip</strong> of your round-trip booking with <strong>Taxi Service KSA</strong> is scheduled for <strong>tomorrow</strong>. If your return time or pickup point has changed, please let us know on WhatsApp.'
+                            : 'This is a friendly reminder that your transfer with <strong>Taxi Service KSA</strong> is scheduled for <strong>tomorrow</strong>.'),
                         highlight({ label: 'Pickup Time', big: booking.pickup_time ? esc(pickupTimeDisplay) : 'To be confirmed', sub: niceDate(booking.pickup_date) }),
                         card('Trip Details', rows([
                             ['Booking Ref', refId],
@@ -79,14 +99,22 @@ export async function GET(request: NextRequest) {
                             ['Destination', esc(booking.destination)],
                             ['Vehicle', esc(booking.vehicle_type)],
                             ['Passengers', `${booking.passengers ?? '—'}`],
-                            booking.flight_number ? ['Flight', esc(booking.flight_number)] : null,
+                            !isReturn && booking.flight_number ? ['Flight', esc(booking.flight_number)] : null,
                             booking.driver_name ? ['Driver', `${esc(booking.driver_name)}${booking.driver_phone ? ` · <a href="tel:${esc(booking.driver_phone)}">${esc(booking.driver_phone)}</a>` : ''}`] : null,
                         ])),
                         notice('💡 <strong>Please be ready 10 minutes before pickup.</strong> Your driver will contact you on arrival.', 'warning'),
                         buttons([{ href: `https://wa.me/966575806733?text=${whatsappMsg}`, label: '💬 Contact Us on WhatsApp', tone: 'whatsapp' }]),
                     ],
                 }),
-            });
+            };
+            if (isReturn) {
+                // Logged as "✅ Return trip reminder sent to ..." in Email Activity;
+                // that line is what stops a second reminder.
+                await sendLogged(booking.id, RETURN_LABEL, mail, `return ${booking.pickup_date}`);
+                sent++;
+                continue;
+            }
+            await sendMail(mail);
             sent++;
             // Mark reminder as sent to prevent duplicate emails
             const { error: markError } = await supabaseAdmin
