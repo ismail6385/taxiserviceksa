@@ -19,6 +19,7 @@ import HomeNewsletter from '@/components/HomeNewsletter';
 import Script from 'next/script';
 
 import JsonLdFAQ from '@/components/JsonLdFAQ';
+import BusinessTravellersStrip from '@/components/BusinessTravellersStrip';
 import { Blog } from '@/lib/blogService';
 
 interface HomeClientProps {
@@ -130,6 +131,9 @@ export default function HomeClient({ latestBlogs = [] }: HomeClientProps) {
 
             {/* Trust Bar */}
             <HomeTrustBar />
+
+            {/* Employers of past travellers (text only, no logos) */}
+            <BusinessTravellersStrip className="bg-white" />
 
             {/* Quick Service Links */}
             <ServiceQuickLinks />

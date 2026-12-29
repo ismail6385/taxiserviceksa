@@ -11,6 +11,7 @@ import ReviewForm from '@/components/seo/ReviewForm';
 import ReviewsDisplay from '@/components/ReviewsDisplay';
 import AuthorCard from '@/components/AuthorCard';
 import JsonLdFAQ from '@/components/JsonLdFAQ';
+import BusinessTravellersStrip from '@/components/BusinessTravellersStrip';
 
 export const metadata: Metadata = {
     title: 'Business Chauffeur Service in Saudi Arabia | Taxi Service KSA',
@@ -329,6 +330,8 @@ export default function BusinessPage() {
                     </div>
                 </div>
             </section>
+
+            <BusinessTravellersStrip className="bg-white border-t border-gray-100" showLink={false} />
 
             {/* Why choose us - specific, not adjectives */}
             <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50">
