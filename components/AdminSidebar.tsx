@@ -34,6 +34,7 @@ import {
     Wallet,
     Map,
     Clock,
+    Layers,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useState, useEffect } from 'react';
@@ -44,6 +45,7 @@ const menuItems = [
     { name: 'New Requests',    href: '/admin/requests',            icon: Inbox },
     { name: 'Bookings',        href: '/admin/bookings',            icon: CalendarDays },
     { name: 'Hourly Jobs',     href: '/admin/hourly-jobs',         icon: Clock },
+    { name: 'Group Bookings',  href: '/admin/groups',              icon: Layers },
     { name: 'Contracts',       href: '/admin/contracts',           icon: Repeat },
     { name: 'Calendar',        href: '/admin/calendar',            icon: Calendar },
     { name: 'Customers',       href: '/admin/customers',           icon: Users },

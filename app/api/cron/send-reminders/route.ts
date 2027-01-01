@@ -2,9 +2,10 @@ import { NextRequest, NextResponse } from 'next/server';
 import { ksaToday } from '@/lib/ksa-time';
 import { supabaseAdmin } from '@/lib/supabase-admin';
 import { sendMail } from '@/lib/mail-server';
-import { sendLogged } from '@/lib/email-log';
+import { sendLogged, appendBookingLog } from '@/lib/email-log';
+import { time12 } from '@/lib/booking-groups';
 import { returnLegs } from '@/lib/trip-legs';
-import { renderEmail, para, card, rows, highlight, notice, buttons, esc, niceDate } from '@/lib/email-layout';
+import { renderEmail, para, card, rows, highlight, notice, buttons, esc, niceDate, dataTable } from '@/lib/email-layout';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -63,12 +64,66 @@ export async function GET(request: NextRequest) {
     if (returnError) console.error('Return reminder query error:', returnError);
     const returns = returnLegs(roundTrips || []).filter((b) => !String(b.internal_notes || '').includes(`✅ ${RETURN_LABEL} sent`));
 
-    const all = [...(bookings || []), ...returns];
-    if (all.length === 0) {
+    // Transfers of a group booking (add_booking_groups.sql) get ONE email per
+    // group listing all of tomorrow's transfers, sent to the group contact.
+    const grouped = (bookings || []).filter((b) => b.group_id);
+    const all = [...(bookings || []).filter((b) => !b.group_id), ...returns];
+    if (all.length === 0 && grouped.length === 0) {
         return NextResponse.json({ message: 'No reminders to send', date: tomorrowStr });
     }
 
     let sent = 0;
+    const groupIds = Array.from(new Set(grouped.map((b) => String(b.group_id))));
+    if (groupIds.length) {
+        const { data: groups, error: gErr } = await supabaseAdmin.from('booking_groups').select('*').in('id', groupIds);
+        if (gErr) console.error('Group reminder query error:', gErr);
+        for (const grp of groups || []) {
+            if (grp.status === 'cancelled') continue;
+            const list = grouped.filter((b) => b.group_id === grp.id)
+                .sort((a, b) => (a.pickup_time || '99').localeCompare(b.pickup_time || '99'));
+            const to = grp.customer_email || list.find((b) => b.customer_email)?.customer_email;
+            if (!to || !list.length) continue;
+            const cc = String(grp.cc_emails || '').split(/[,;\s]+/).map((e: string) => e.trim()).filter((e: string) => /@/.test(e) && e.toLowerCase() !== String(to).toLowerCase());
+            const tbc = list.filter((b) => !b.pickup_time).length;
+            const table = dataTable(['Time', 'Service', 'Vehicle', 'Driver'], list.map((b) => [
+                esc(time12(b.pickup_time)),
+                b.trip_type === 'hourly'
+                    ? `Car with driver${b.duration_hours ? ` (${b.duration_hours} h)` : ''}${b.pickup_location ? `, from ${esc(b.pickup_location)}` : ''}${b.special_requests ? `<br><span style="color:#64748b;font-size:12px">${esc(b.special_requests)}</span>` : ''}`
+                    : `${esc(b.pickup_location)} → ${esc(b.destination)}${b.flight_number ? ` (flight ${esc(b.flight_number)})` : ''}${b.passengers ? `<br><span style="color:#64748b;font-size:12px">${b.passengers} pax${b.special_requests ? ` · ${esc(b.special_requests)}` : ''}</span>` : ''}`,
+                esc(b.vehicle_type),
+                b.driver_name ? `${esc(b.driver_name)}${b.driver_phone ? `<br><a href="tel:${esc(b.driver_phone)}">${esc(b.driver_phone)}</a>` : ''}` : 'To be assigned',
+            ]));
+            const label = `Group reminder (${list.length} transfers)`;
+            try {
+                await sendMail({
+                    to, cc,
+                    subject: `⏰ Tomorrow: ${list.length} transfer${list.length === 1 ? '' : 's'} — ${grp.name}`,
+                    html: renderEmail({
+                        preheader: `Your ${list.length} transfer(s) for ${grp.name} tomorrow, ${niceDate(tomorrowStr)}.`,
+                        title: `Your Transfers Tomorrow`,
+                        subtitle: esc(grp.name),
+                        greeting: `Dear <strong>${esc(grp.customer_name || grp.company || 'Customer')}</strong>,`,
+                        blocks: [
+                            para(`This is a reminder of your <strong>${list.length}</strong> transfer${list.length === 1 ? '' : 's'} with <strong>Taxi Service KSA</strong> tomorrow, <strong>${niceDate(tomorrowStr)}</strong>.`),
+                            table,
+                            tbc ? notice(`⏰ <strong>${tbc} transfer${tbc === 1 ? ' has' : 's have'} no pickup time yet.</strong> Please send us the time on WhatsApp so the driver is ready.`, 'warning') : '',
+                            para('If a time, pickup point or number of passengers has changed, just reply to this email or message us on WhatsApp.'),
+                            buttons([{ href: `https://wa.me/966575806733?text=${encodeURIComponent(`Hello, about our transfers tomorrow (${grp.name}):\n`)}`, label: '💬 WhatsApp Us', tone: 'whatsapp' }]),
+                        ],
+                    }),
+                });
+                sent++;
+                for (const b of list) {
+                    await supabaseAdmin.from('bookings').update({ reminder_sent: true }).eq('id', b.id);
+                    await appendBookingLog(b.id, `📧 [${new Date().toLocaleString('en-GB', { timeZone: 'Asia/Riyadh', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })}] ✅ ${label} sent to ${[to, ...cc].join(', ')}`);
+                }
+            } catch (err) {
+                console.error(`Group reminder failed for group ${grp.id}:`, err);
+                for (const b of list) await appendBookingLog(b.id, `📧 ❌ ${label} FAILED to ${to} — ${String((err as Error)?.message || err).slice(0, 160)}`);
+            }
+        }
+    }
+
     for (const booking of all) {
         const isReturn = booking._leg === 'return';
         if (!booking.customer_email) continue;
