@@ -188,11 +188,11 @@ export default function Navbar() {
                     <div className="flex justify-between h-14 sm:h-16 items-center gap-2 sm:gap-4">
                         {/* Logo - Refined Branding */}
                         <Link href="/" className="flex items-center gap-2 sm:gap-3 group shrink-0">
-                            <div className="bg-primary p-1.5 sm:p-2 rounded-xl shadow-lg shadow-primary/20">
+                            <div className="max-[359px]:hidden bg-primary p-1.5 sm:p-2 rounded-xl shadow-lg shadow-primary/20">
                                 <Car className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
                             </div>
                             <div className="flex flex-col">
-                                <span className="text-[15px] sm:text-xl font-black tracking-tight leading-none text-white uppercase whitespace-nowrap">
+                                <span className="text-[15px] max-[399px]:text-[13px] sm:text-xl font-black tracking-tight leading-none text-white uppercase whitespace-nowrap">
                                     Taxi Service <span className="text-primary">KSA</span>
                                 </span>
                                 <span className="hidden sm:block text-[10px] font-semibold text-gray-400 uppercase tracking-widest mt-1">Private Chauffeur Service</span>
@@ -212,7 +212,7 @@ export default function Navbar() {
                                     >
                                         <Link
                                             href={link.href}
-                                            className={`flex items-center px-5 py-2.5 rounded-xl text-sm font-bold transition-all duration-300 relative ${isActive
+                                            className={`flex items-center px-4 py-2.5 rounded-xl text-sm font-bold transition-all duration-300 relative ${isActive
                                                 ? 'text-white bg-white/10'
                                                 : 'text-gray-300 hover:text-white hover:bg-white/5'
                                                 }`}
@@ -269,28 +269,41 @@ export default function Navbar() {
                                 );
                             })}
 
-                            <div className="ml-6 flex items-center gap-3">
+                            <div className="ml-4 flex items-center gap-2">
                                 <Link
-                                    href="https://wa.me/966575806733"
-                                    target="_blank" rel="noopener noreferrer"
-                                    className="bg-emerald-500 hover:bg-emerald-600 text-white font-black px-6 py-3 rounded-xl text-sm shadow-lg shadow-emerald-500/20 transition-all hover:scale-105 active:scale-95 flex items-center justify-center gap-2"
+                                    href="/booking/"
+                                    className="bg-primary hover:bg-primary/90 text-white font-black px-4 py-3 rounded-xl text-sm shadow-lg shadow-primary/20 transition-all hover:scale-105 active:scale-95 flex items-center justify-center whitespace-nowrap"
                                 >
-                                    <WhatsAppIcon className="w-4 h-4 fill-current" />
                                     Book Now
                                 </Link>
+                                <a
+                                    href="https://wa.me/966575806733"
+                                    target="_blank" rel="noopener noreferrer"
+                                    className="bg-emerald-500 hover:bg-emerald-600 text-white font-black px-4 py-3 rounded-xl text-sm shadow-lg shadow-emerald-500/20 transition-all hover:scale-105 active:scale-95 flex items-center justify-center gap-2 whitespace-nowrap"
+                                >
+                                    <WhatsAppIcon className="w-4 h-4 fill-current" />
+                                    WhatsApp
+                                </a>
                             </div>
                         </nav>
 
                         {/* Mobile Toggle */}
                         <div className="xl:hidden flex items-center gap-1.5 sm:gap-2 shrink-0">
                             <Link
+                                href="/booking/"
+                                className="h-10 sm:h-11 bg-primary text-white font-black rounded-xl px-2.5 sm:px-5 text-xs sm:text-sm shadow-lg shadow-primary/20 active:scale-95 transition-all flex items-center whitespace-nowrap"
+                            >
+                                Book<span className="hidden sm:inline">&nbsp;Now</span>
+                            </Link>
+                            <a
                                 href="https://wa.me/966575806733"
                                 target="_blank" rel="noopener noreferrer"
-                                className="bg-emerald-500 text-white font-black rounded-xl px-2.5 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm shadow-lg shadow-emerald-500/20 active:scale-95 transition-all flex items-center gap-1 sm:gap-1.5 whitespace-nowrap"
+                                aria-label="Chat on WhatsApp"
+                                className="h-10 w-10 sm:h-11 sm:w-auto sm:px-4 bg-emerald-500 text-white font-black rounded-xl text-sm shadow-lg shadow-emerald-500/20 active:scale-95 transition-all flex items-center justify-center gap-1.5 whitespace-nowrap"
                             >
-                                <WhatsAppIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current shrink-0" />
-                                Book
-                            </Link>
+                                <WhatsAppIcon className="w-5 h-5 sm:w-4 sm:h-4 fill-current shrink-0" />
+                                <span className="hidden sm:inline">WhatsApp</span>
+                            </a>
                             <button
                                 onClick={() => setIsOpen(!isOpen)}
                                 className="h-10 w-10 sm:h-11 sm:w-11 flex items-center justify-center bg-white/10 rounded-xl text-white active:scale-95 transition-all shrink-0"
@@ -382,7 +395,7 @@ export default function Navbar() {
 
                     <div className="p-4 bg-gray-50 border-t grid grid-cols-2 gap-2 shrink-0">
                         <Link href="/booking/" onClick={() => setIsOpen(false)} className="h-12 rounded-xl bg-gray-900 text-white font-bold flex items-center justify-center active:scale-95 transition-all">
-                            Get a Quote
+                            Book Now
                         </Link>
                         <a href="https://wa.me/966575806733" target="_blank" rel="noopener noreferrer" onClick={() => setIsOpen(false)} className="h-12 rounded-xl bg-emerald-600 text-white font-bold flex items-center justify-center gap-2 active:scale-95 transition-all">
                             <WhatsAppIcon className="w-4 h-4 fill-current" /> WhatsApp
