@@ -125,12 +125,12 @@ export default function TabukRiyadhRoutePage() {
                 location="12-13 Hours | Private Car | Door-to-Door"
             >
                 <div className="flex flex-col sm:flex-row gap-4 justify-center mt-8">
-                    <a href="https://wa.me/966575806733?text=Hello%2C%20I%20want%20to%20book%20a%20taxi%20from%20Tabuk%20to%20Riyadh" target="_blank" rel="noopener noreferrer">
+                    <Link href="/booking/?from=Tabuk&to=Riyadh">
                         <Button size="lg" className="bg-white text-black hover:bg-gray-200 font-bold text-lg px-10 py-7 rounded-2xl shadow-xl hover:shadow-2xl transition-all transform hover:scale-105 group w-full sm:w-auto">
-                            <WhatsAppIcon className="w-5 h-5 mr-2 fill-current" /> Request Your Fare
+                            Request Your Fare
                             <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
                         </Button>
-                    </a>
+                    </Link>
                 </div>
             </Hero>
 
@@ -167,11 +167,11 @@ export default function TabukRiyadhRoutePage() {
                     <p className="text-gray-300 leading-relaxed mb-8">
                         The fare depends on the vehicle, passenger count, luggage, and whether the booking is one-way or round trip. Contact us on WhatsApp with your travel date and passenger details for a fixed quote before booking.
                     </p>
-                    <a href="https://wa.me/966575806733?text=Hello%2C%20I%20want%20a%20quote%20for%20a%20taxi%20from%20Tabuk%20to%20Riyadh" target="_blank" rel="noopener noreferrer">
+                    <Link href="/booking/?from=Tabuk&to=Riyadh">
                         <Button size="lg" className="bg-primary text-black hover:bg-white font-bold">
                             Get a Quote <ArrowRight className="ml-2 w-5 h-5" />
                         </Button>
-                    </a>
+                    </Link>
                 </div>
             </section>
 

@@ -10,7 +10,7 @@ import RouteQuoteCard from '@/components/routes/RouteQuoteCard';
 import RouteJourney from '@/components/routes/RouteJourney';
 
 const PAGE_URL = 'https://taxiserviceksa.com/routes/riyadh-doha/';
-const QUOTE_HREF = '#quote';
+const QUOTE_HREF = '/booking/?from=Riyadh&to=Doha%2C+Qatar';
 const PHONE = '+966575806733';
 // Owner-set fares (2026-12-21), per vehicle, one way: Standard SUV 1,500 SAR,
 // Premium SUV (GMC Yukon XL / Denali) 2,500 SAR. Was GMC only at 3,000 SAR.

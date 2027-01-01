@@ -10,7 +10,7 @@ import RouteQuoteCard from '@/components/routes/RouteQuoteCard';
 import RouteJourney from '@/components/routes/RouteJourney';
 
 const PAGE_URL = 'https://taxiserviceksa.com/routes/riyadh-dubai/';
-const QUOTE_HREF = '#quote';
+const QUOTE_HREF = '/booking/?from=Riyadh&to=Dubai';
 const PHONE = '+966575806733';
 const WHATSAPP_HREF = `https://wa.me/966575806733?text=${encodeURIComponent('Hello, I would like to book Riyadh to Dubai. Pickup address, Dubai drop-off, date, passengers, luggage and vehicle: ')}`;
 const BORDER_WA_HREF = `https://wa.me/966575806733?text=${encodeURIComponent('Hello, I want to check availability for a Riyadh to Dubai transfer via the Al Batha / Al Ghuwaifat border. My date and number of passengers: ')}`;

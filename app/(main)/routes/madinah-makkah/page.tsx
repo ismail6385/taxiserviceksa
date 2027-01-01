@@ -15,7 +15,7 @@ import { PRICING_RULES } from '@/lib/pricing';
 import { getDistanceRoute } from '@/data/distanceRoutes';
 
 const PAGE_URL = 'https://taxiserviceksa.com/routes/madinah-makkah/';
-const QUOTE_HREF = '#quote';
+const QUOTE_HREF = '/booking/?from=Madinah&to=Makkah';
 const WHATSAPP_HREF = `https://wa.me/966575806733?text=${encodeURIComponent('Hello, I would like a quote from Madinah to Makkah. Pickup hotel, date and passengers: ')}`;
 
 // Distance/time figures come from the route's distance page data so both pages agree.

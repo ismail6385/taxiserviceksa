@@ -16,7 +16,7 @@ import TripTypeFinder from '@/components/dammam/TripTypeFinder';
 import DammamVehicleSelector from '@/components/dammam/DammamVehicleSelector';
 
 const PAGE_URL = 'https://taxiserviceksa.com/locations/dammam/';
-const QUOTE_HREF = '#quote';
+const QUOTE_HREF = '/booking/';
 const WHATSAPP_HREF = `https://wa.me/966575806733?text=${encodeURIComponent('Hello, I would like a quote for a transfer in the Eastern Province. Pickup, destination, date and passengers: ')}`;
 
 export const metadata: Metadata = {

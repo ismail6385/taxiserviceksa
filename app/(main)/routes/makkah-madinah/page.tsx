@@ -10,7 +10,7 @@ import RouteQuoteCard from '@/components/routes/RouteQuoteCard';
 import RouteJourney from '@/components/routes/RouteJourney';
 
 const PAGE_URL = 'https://taxiserviceksa.com/routes/makkah-madinah/';
-const QUOTE_HREF = '#quote';
+const QUOTE_HREF = '/booking/?from=Makkah&to=Madinah';
 const PHONE = '+966575806733';
 const WHATSAPP_HREF = `https://wa.me/966575806733?text=${encodeURIComponent('Hello, I need a private car from Makkah to Madinah. Makkah hotel, Madinah hotel, date and pickup time, passengers, suitcases and preferred vehicle: ')}`;
 

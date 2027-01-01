@@ -6,7 +6,7 @@ import { Check, ArrowRight } from 'lucide-react';
 const DEFAULT_ITEMS = ['Flight number', 'Arrival date', 'Arrival time', 'Hotel or destination', 'Passenger count', 'Number of suitcases', 'Vehicle preference'];
 
 // Tick-off list of what to have ready before requesting a quote (airport items by default).
-export default function BookingChecklist({ quoteHref = '#quote', items = DEFAULT_ITEMS, cta = 'Get My Quote' }: { quoteHref?: string; items?: string[]; cta?: string }) {
+export default function BookingChecklist({ quoteHref = '/booking/', items = DEFAULT_ITEMS, cta = 'Get My Quote' }: { quoteHref?: string; items?: string[]; cta?: string }) {
     const ITEMS = items;
     const [done, setDone] = useState<string[]>([]);
     const toggle = (i: string) => setDone((d) => (d.includes(i) ? d.filter((x) => x !== i) : [...d, i]));

@@ -62,11 +62,11 @@ export default function MakkahJeddahRoutePage() {
                             <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
                         </Button>
                     </Link>
-                    <a href="mailto:info@taxiserviceksa.com">
+                    <Link href="/booking/?from=Makkah&to=Jeddah">
                         <Button size="lg" variant="outline" className="bg-white/10 backdrop-blur-sm text-white border-2 border-white/30 hover:bg-white/20 font-bold text-lg px-10 py-7 rounded-2xl w-full sm:w-auto">
                             Get Custom Quote
                         </Button>
-                    </a>
+                    </Link>
                 </div>
             </Hero>
 

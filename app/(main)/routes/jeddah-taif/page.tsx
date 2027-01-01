@@ -15,7 +15,7 @@ import { JEDDAH_TAIF as R, JEDDAH_TAIF_TIME_NOTE } from '@/data/jeddahTaifRoute'
 import { vehicles } from '@/lib/supabase';
 
 const PAGE_URL = 'https://taxiserviceksa.com/routes/jeddah-taif/';
-const QUOTE_HREF = '#quote';
+const QUOTE_HREF = '/booking/?from=Jeddah&to=Taif';
 const WHATSAPP_HREF = `https://wa.me/966575806733?text=${encodeURIComponent('Hello, I would like a quote for Jeddah to Taif. Pickup, destination (Taif city / Al Hada / Al Shafa), date, time, passengers and luggage: ')}`;
 const JED = 'King Abdulaziz International Airport (JED)';
 const q = (p: Record<string, string>) => `/booking/?${new URLSearchParams(p).toString()}`;

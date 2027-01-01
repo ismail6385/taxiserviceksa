@@ -14,7 +14,7 @@ import VehicleSelector from '@/components/madinah/VehicleSelector';
 import BookingChecklist from '@/components/madinah/BookingChecklist';
 
 const PAGE_URL = 'https://taxiserviceksa.com/locations/madinah/quba/';
-const QUOTE_HREF = '#quote';
+const QUOTE_HREF = '/booking/';
 const WHATSAPP_HREF = `https://wa.me/966575806733?text=${encodeURIComponent('Hello, I would like a quote for a ride to Masjid Quba. Hotel, date and whether I need a return: ')}`;
 
 export const metadata: Metadata = {

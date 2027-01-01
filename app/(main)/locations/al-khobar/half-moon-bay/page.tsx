@@ -166,11 +166,11 @@ export default function HalfMoonBayPage() {
                     <p className="text-gray-600 text-sm leading-relaxed mb-6">
                         For resort bookings, it's best to send the resort or villa name, pickup location, date, time and number of passengers when contacting us. This allows the vehicle to be matched to your trip requirements.
                     </p>
-                    <a href="https://wa.me/966575806733?text=Hello%2C%20I%20want%20to%20get%20a%20taxi%20quote%20for%20Half%20Moon%20Bay" target="_blank" rel="noopener noreferrer">
+                    <Link href="/booking/">
                         <Button className="bg-primary text-black hover:bg-primary/90 font-bold">
                             Request a Half Moon Bay Quote <ArrowRight className="ml-2 w-4 h-4" />
                         </Button>
-                    </a>
+                    </Link>
                 </div>
             </section>
 
@@ -296,9 +296,9 @@ export default function HalfMoonBayPage() {
                     <h2 className="text-3xl md:text-4xl font-bold mb-6">Book Your Half Moon Bay Transfer</h2>
                     <p className="text-gray-400 mb-10 text-lg">Whether you're heading to the coast for a day trip or staying at a resort for several nights, booking your private transportation in advance can make the journey much easier.</p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                        <a href="https://wa.me/966575806733?text=Hello%2C%20I%20want%20to%20get%20a%20taxi%20quote%20for%20Half%20Moon%20Bay" target="_blank" rel="noopener noreferrer">
-                            <Button size="lg" className="bg-primary text-black hover:bg-white font-black text-lg px-10 py-7 h-auto rounded-2xl shadow-2xl transition-all transform hover:-translate-y-1"><WhatsAppIcon className="w-4 h-4 mr-2 fill-current" /> Get a Quote for Half Moon Bay</Button>
-                        </a>
+                        <Link href="/booking/">
+                            <Button size="lg" className="bg-primary text-black hover:bg-white font-black text-lg px-10 py-7 h-auto rounded-2xl shadow-2xl transition-all transform hover:-translate-y-1">Get a Quote for Half Moon Bay</Button>
+                        </Link>
                         <Link href="/booking/?pickup=Khobar%20City&dropoff=Half%20Moon%20Bay">
                             <Button size="lg" variant="outline" className="bg-white/10 border-white/20 text-white hover:bg-white/20 font-bold text-lg px-10 py-7 h-auto rounded-2xl">
                                 Book Your Beach Transfer

@@ -67,11 +67,11 @@ export default function JeddahMadinahRoutePage() {
                             <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
                         </Button>
                     </Link>
-                    <a href="mailto:info@taxiserviceksa.com">
+                    <Link href="/booking/?from=Jeddah&to=Madinah">
                         <Button size="lg" variant="outline" className="bg-white/10 backdrop-blur-sm text-white border-2 border-white/30 hover:bg-white/20 font-bold text-lg px-10 py-7 rounded-2xl w-full sm:w-auto">
                             Get Custom Quote
                         </Button>
-                    </a>
+                    </Link>
                 </div>
             </Hero>
 
@@ -244,7 +244,7 @@ export default function JeddahMadinahRoutePage() {
                     <h2 className="text-3xl md:text-6xl font-black text-white mb-8 leading-tight">Your Direct Path to Madinah</h2>
                     <p className="text-emerald-100/60 text-lg mb-10 max-w-2xl mx-auto">WhatsApp Booking for the most reliable Jeddah to Madinah taxi service. Travel in 2026 model vehicles with professional chauffeurs.</p>
                     <Link href="/booking/?route=jeddah-madinah">
-                        <Button size="lg" className="bg-emerald-500 hover:bg-emerald-400 text-white font-black px-16 py-10 text-2xl rounded-3xl h-auto shadow-2xl shadow-emerald-500/30"><WhatsAppIcon className="w-4 h-4 mr-2 fill-current" /> WhatsApp Booking</Button>
+                        <Button size="lg" className="bg-emerald-500 hover:bg-emerald-400 text-white font-black px-16 py-10 text-2xl rounded-3xl h-auto shadow-2xl shadow-emerald-500/30">WhatsApp Booking</Button>
                     </Link>
                 </div>
             </div>

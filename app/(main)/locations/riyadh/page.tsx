@@ -16,7 +16,7 @@ import { vehicles } from '@/lib/supabase';
 import { getDistanceRoute } from '@/data/distanceRoutes';
 
 const PAGE_URL = 'https://taxiserviceksa.com/locations/riyadh/';
-const QUOTE_HREF = '#quote';
+const QUOTE_HREF = '/booking/';
 const WHATSAPP_HREF = `https://wa.me/966575806733?text=${encodeURIComponent('Hello, I would like a quote in Riyadh. Pickup, destination, date, time and passengers: ')}`;
 
 export const metadata: Metadata = {

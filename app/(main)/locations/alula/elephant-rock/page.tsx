@@ -13,7 +13,7 @@ import AlUlaLinkStrip from '@/components/alula/AlUlaLinkStrip';
 import Reveal from '@/components/alula/Reveal';
 
 const PAGE_URL = 'https://taxiserviceksa.com/locations/alula/elephant-rock/';
-const QUOTE_HREF = '#quote';
+const QUOTE_HREF = '/booking/';
 const WHATSAPP_HREF = `https://wa.me/966575806733?text=${encodeURIComponent('Hello, I would like a quote for a transfer to Elephant Rock. Date, pickup and return plan: ')}`;
 const OFFICIAL_URL = 'https://www.experiencealula.com/en/places-to-go/elephant-rock';
 

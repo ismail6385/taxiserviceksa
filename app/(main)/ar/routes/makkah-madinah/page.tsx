@@ -81,11 +81,11 @@ export default function MakkahMadinahRoutePageArabic() {
                             <ArrowRight className="mr-2 w-5 h-5 rotate-180 group-hover:-translate-x-1 transition-transform" />
                         </Button>
                     </Link>
-                    <a href="mailto:info@taxiserviceksa.com">
+                    <Link href="/booking/?from=Makkah&to=Madinah">
                         <Button size="lg" variant="outline" className="bg-white/10 backdrop-blur-sm text-white border-2 border-white/30 hover:bg-white/20 font-bold text-lg px-10 py-7 rounded-2xl w-full sm:w-auto">
                             عرض سعر مخصص
                         </Button>
-                    </a>
+                    </Link>
                 </div>
                 <p className="text-white/60 text-xs mt-6 font-bold tracking-widest">آخر تحديث: أبريل ٢٠٢٦ • أسعار ٢٠٢٦ موثقة</p>
             </Hero>
@@ -150,7 +150,7 @@ export default function MakkahMadinahRoutePageArabic() {
                                         </div>
                                     </div>
                                     <Link href="/booking/?route=makkah-madinah">
-                                        <Button size="sm" variant="ghost" className="text-emerald-600 font-bold group-hover:bg-emerald-50"><WhatsAppIcon className="w-4 h-4 ml-2 fill-current" /> واتساب</Button>
+                                        <Button size="sm" variant="ghost" className="text-emerald-600 font-bold group-hover:bg-emerald-50">واتساب</Button>
                                     </Link>
                                 </div>
                             ))}

@@ -9,7 +9,7 @@ import WhatsAppIcon from '@/components/WhatsAppIcon';
 import RouteQuoteCard from '@/components/routes/RouteQuoteCard';
 
 const PAGE_URL = 'https://taxiserviceksa.com/routes/riyadh-to-jeddah-airport/';
-const QUOTE_HREF = '#quote';
+const QUOTE_HREF = '/booking/?from=Riyadh&to=King+Abdulaziz+International+Airport+%28JED%29';
 const PHONE = '+966575806733';
 const JED = 'King Abdulaziz International Airport (JED)';
 const WHATSAPP_HREF = `https://wa.me/966575806733?text=${encodeURIComponent('Hello, I need a car from Riyadh to Jeddah Airport (JED). Pickup address, date, flight time, passengers and luggage: ')}`;

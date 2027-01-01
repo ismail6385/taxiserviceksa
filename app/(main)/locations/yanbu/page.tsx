@@ -15,7 +15,7 @@ import YanbuFleet from '@/components/yanbu/YanbuFleet';
 import YanbuHourly from '@/components/yanbu/YanbuHourly';
 
 const PAGE_URL = 'https://taxiserviceksa.com/locations/yanbu/';
-const QUOTE_HREF = '#quote';
+const QUOTE_HREF = '/booking/';
 const WHATSAPP_HREF = `https://wa.me/966575806733?text=${encodeURIComponent('Hello, I would like a quote for a transfer in Yanbu. Pickup, destination, date and passengers: ')}`;
 
 export const metadata: Metadata = {

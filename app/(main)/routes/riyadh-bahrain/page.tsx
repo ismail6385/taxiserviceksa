@@ -10,7 +10,7 @@ import RouteQuoteCard from '@/components/routes/RouteQuoteCard';
 import RouteJourney from '@/components/routes/RouteJourney';
 
 const PAGE_URL = 'https://taxiserviceksa.com/routes/riyadh-bahrain/';
-const QUOTE_HREF = '#quote';
+const QUOTE_HREF = '/booking/?from=Riyadh&to=Bahrain';
 const PHONE = '+966575806733';
 const PRICE = 2000;
 const PRICE_TEXT = '2,000 SAR';

@@ -10,7 +10,7 @@ import RelatedLocations from '@/components/seo/RelatedLocations';
 import ApprovedDriversForLocation from '@/components/ApprovedDriversForLocation';
 
 const PAGE_URL = 'https://taxiserviceksa.com/locations/al-qassim/';
-const QUOTE_HREF = '#quote';
+const QUOTE_HREF = '/booking/';
 const PHONE = '+966575806733';
 const ELQ = 'Prince Naif bin Abdulaziz International Airport (ELQ)';
 const WHATSAPP_HREF = `https://wa.me/966575806733?text=${encodeURIComponent('Hello, I need a private car in Al-Qassim. Pickup (Buraidah / Unaizah / Ar-Rass / other, or flight number), destination, date and time, passengers and luggage: ')}`;

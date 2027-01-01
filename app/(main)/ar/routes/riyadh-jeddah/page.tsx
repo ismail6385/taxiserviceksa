@@ -72,11 +72,11 @@ export default function RiyadhJeddahRoutePageArabic() {
                             <ArrowRight className="mr-2 w-5 h-5 rotate-180 group-hover:-translate-x-1 transition-transform" />
                         </Button>
                     </Link>
-                    <a href="mailto:info@taxiserviceksa.com">
+                    <Link href="/booking/?from=Riyadh&to=Jeddah">
                         <Button size="lg" variant="outline" className="bg-white/10 backdrop-blur-sm text-white border-2 border-white/30 hover:bg-white/20 font-bold text-lg px-10 py-7 rounded-2xl w-full sm:w-auto">
                             احصل على عرض سعر مخصص
                         </Button>
-                    </a>
+                    </Link>
                 </div>
             </Hero>
 
@@ -221,7 +221,7 @@ export default function RiyadhJeddahRoutePageArabic() {
                     <h2 className="text-3xl md:text-6xl font-black text-white mb-8 leading-tight">أتقن رحلتك من <br/> الرياض إلى جدة</h2>
                     <p className="text-emerald-100/60 text-lg mb-10 max-w-2xl mx-auto">سافر عبر المملكة بأقصى درجات الفخامة. احصل على عرض سعر لسيارتك الخاصة عبر المملكة اليوم.</p>
                     <Link href="/booking/?route=riyadh-jeddah">
-                        <Button size="lg" className="bg-white hover:bg-emerald-50 text-emerald-900 font-black px-16 py-10 text-2xl rounded-3xl h-auto shadow-2xl transition-transform hover:scale-110"><WhatsAppIcon className="w-4 h-4 ml-2 fill-current" /> الحجز عبر واتساب</Button>
+                        <Button size="lg" className="bg-white hover:bg-emerald-50 text-emerald-900 font-black px-16 py-10 text-2xl rounded-3xl h-auto shadow-2xl transition-transform hover:scale-110">الحجز عبر واتساب</Button>
                     </Link>
                 </div>
             </div>

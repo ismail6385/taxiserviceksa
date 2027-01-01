@@ -10,7 +10,7 @@ import RouteQuoteCard from '@/components/routes/RouteQuoteCard';
 import RouteJourney from '@/components/routes/RouteJourney';
 
 const PAGE_URL = 'https://taxiserviceksa.com/routes/dammam-jeddah/';
-const QUOTE_HREF = '#quote';
+const QUOTE_HREF = '/booking/?from=Dammam&to=Jeddah';
 const PHONE = '+966575806733';
 const DMM = 'King Fahd International Airport (DMM)';
 const JED = 'King Abdulaziz International Airport (JED)';

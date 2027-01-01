@@ -17,7 +17,7 @@ import { vehicles } from '@/lib/supabase';
 
 const PAGE_URL = mountUhud.pageUrl;
 const L = mountUhud.links;
-const QUOTE_HREF = '#quote';
+const QUOTE_HREF = '/booking/';
 const WHATSAPP_HREF = `https://wa.me/966575806733?text=${encodeURIComponent('Hello, I would like a quote for a Mount Uhud visit from my Madinah hotel. Date, passengers and return: ')}`;
 
 export const metadata: Metadata = {

@@ -9,7 +9,7 @@ import WhatsAppIcon from '@/components/WhatsAppIcon';
 import RouteQuoteCard from '@/components/routes/RouteQuoteCard';
 
 const PAGE_URL = 'https://taxiserviceksa.com/routes/madinah-jeddah/';
-const QUOTE_HREF = '#quote';
+const QUOTE_HREF = '/booking/?from=Madinah&to=Jeddah';
 const PHONE = '+966575806733';
 const JED = 'King Abdulaziz International Airport (JED)';
 const WHATSAPP_HREF = `https://wa.me/966575806733?text=${encodeURIComponent('Hello, I need a private car from Madinah to Jeddah. Madinah hotel, Jeddah destination (hotel, address or airport + flight time), date, passengers, suitcases and preferred vehicle: ')}`;

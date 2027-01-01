@@ -10,7 +10,7 @@ import RelatedLocations from '@/components/seo/RelatedLocations';
 import ApprovedDriversForLocation from '@/components/ApprovedDriversForLocation';
 
 const PAGE_URL = 'https://taxiserviceksa.com/locations/al-majma-ah/';
-const QUOTE_HREF = '#quote';
+const QUOTE_HREF = '/booking/';
 const PHONE = '+966575806733';
 const RUH = 'King Khalid International Airport (RUH)';
 const ELQ = 'Qassim Airport (ELQ)';

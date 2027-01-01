@@ -26,7 +26,7 @@ import AlUlaReviews from '@/components/alula/AlUlaReviews';
 import Reveal from '@/components/alula/Reveal';
 
 const PAGE_URL = 'https://taxiserviceksa.com/locations/alula/airport/';
-const QUOTE_HREF = '#quote';
+const QUOTE_HREF = '/booking/';
 const WHATSAPP_HREF = `https://wa.me/966575806733?text=${encodeURIComponent('Hello, I would like a quote for an AlUla Airport (ULH) transfer. My flight number is: ')}`;
 
 export const metadata: Metadata = {

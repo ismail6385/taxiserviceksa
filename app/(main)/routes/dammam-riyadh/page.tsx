@@ -9,10 +9,9 @@ import RouteQuoteCard from '@/components/routes/RouteQuoteCard';
 import QuotePrefillButton from '@/components/routes/QuotePrefillButton';
 
 const PAGE_URL = 'https://taxiserviceksa.com/routes/dammam-riyadh/';
-const QUOTE_HREF = '#quote';
+const QUOTE_HREF = '/booking/?from=Dammam&to=Riyadh';
 const wa = (text: string) => `https://wa.me/966575806733?text=${encodeURIComponent(text)}`;
 const WHATSAPP_HREF = wa('Hello, I would like a quote for a private car from Dammam to Riyadh. Pickup address, Riyadh destination, date, time, passengers and bags: ');
-const CORPORATE_WA = wa('Hello, I would like a corporate quote for Dammam to Riyadh transfers. Company, travel dates, number of travellers and pickup/drop-off addresses: ');
 
 const TITLE = 'Dammam to Riyadh Taxi | Private Car Transfer';
 const DESCRIPTION = 'Book a private Dammam to Riyadh taxi with a professional driver. Door-to-door transfers, sedan and SUV options, and confirmed fares. Get your quote.';
@@ -406,7 +405,7 @@ export default function DammamRiyadhRoutePage() {
                         <p className="text-white/80 leading-relaxed mb-6">We handle single bookings for individual travellers as well as recurring requirements, with a custom quote for regular weekly or monthly travel between the two cities.</p>
                         <div className="flex flex-col sm:flex-row gap-3">
                             <Button asChild size="lg" className="h-auto py-3.5 px-6 rounded-lg font-bold bg-[#b8892e] text-[#0a1a3a] hover:bg-[#cfa148]">
-                                <a href={CORPORATE_WA} target="_blank" rel="nofollow noopener noreferrer">Request a corporate quote</a>
+                                <Link href="/booking/?from=Dammam&to=Riyadh">Request a corporate quote</Link>
                             </Button>
                             <Link href="/services/corporate-travel/" className="inline-flex items-center gap-2 text-sm font-semibold text-[#e0b867] underline underline-offset-2 self-center">Corporate travel services</Link>
                         </div>

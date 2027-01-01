@@ -10,7 +10,7 @@ import RelatedLocations from '@/components/seo/RelatedLocations';
 import ApprovedDriversForLocation from '@/components/ApprovedDriversForLocation';
 
 const PAGE_URL = 'https://taxiserviceksa.com/locations/dariya/';
-const QUOTE_HREF = '#quote';
+const QUOTE_HREF = '/booking/';
 const PHONE = '+966575806733';
 const RUH = 'King Khalid International Airport (RUH)';
 const WHATSAPP_HREF = `https://wa.me/966575806733?text=${encodeURIComponent('Hello, I need a private car from Diriyah (Dariya). Pickup address or hotel, destination, date and time, passengers and luggage: ')}`;

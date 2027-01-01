@@ -15,7 +15,7 @@ import { DUBA, DUBA_ROUTES, dubaRoute, TUU } from '@/data/dubaRoutes';
 import { vehicles } from '@/lib/supabase';
 
 const PAGE_URL = DUBA.pageUrl;
-const QUOTE_HREF = '#quote';
+const QUOTE_HREF = '/booking/';
 const WHATSAPP_HREF = `https://wa.me/966575806733?text=${encodeURIComponent('Hello, I would like a quote for a journey from Duba. Pickup, destination, date, passengers and luggage: ')}`;
 
 export const metadata: Metadata = {

@@ -14,7 +14,7 @@ import KhobarVehiclePicker from '@/components/khobar/KhobarVehiclePicker';
 import KhobarHourly from '@/components/khobar/KhobarHourly';
 
 const PAGE_URL = 'https://taxiserviceksa.com/locations/al-khobar/';
-const QUOTE_HREF = '#quote';
+const QUOTE_HREF = '/booking/';
 const WHATSAPP_HREF = `https://wa.me/966575806733?text=${encodeURIComponent('Hello, I would like a quote for a transfer from Al Khobar. Pickup, destination, date and passengers: ')}`;
 
 export const metadata: Metadata = {

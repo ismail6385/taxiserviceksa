@@ -10,7 +10,7 @@ import RouteQuoteCard from '@/components/routes/RouteQuoteCard';
 import RouteJourney from '@/components/routes/RouteJourney';
 
 const PAGE_URL = 'https://taxiserviceksa.com/routes/doha-riyadh/';
-const QUOTE_HREF = '#quote';
+const QUOTE_HREF = '/booking/?from=Doha%2C+Qatar&to=Riyadh';
 const PHONE = '+966575806733';
 const PRICE = 3000;
 const PRICE_TEXT = '3,000 SAR';

@@ -8,7 +8,7 @@ import WhatsAppIcon from '@/components/WhatsAppIcon';
 import RouteQuoteCard from '@/components/routes/RouteQuoteCard';
 
 const PAGE_URL = 'https://taxiserviceksa.com/border-crossings/taxi-salwa-border-crossing/';
-const QUOTE_HREF = '#quote';
+const QUOTE_HREF = '/booking/';
 const PHONE = '+966575806733';
 const WHATSAPP_HREF = `https://wa.me/966575806733?text=${encodeURIComponent('Hello, I need a car for the Salwa border. Direction (Qatar to Saudi or Saudi to Qatar), through-trip from Doha or pickup at Salwa, expected time at the border, destination, passengers and luggage: ')}`;
 

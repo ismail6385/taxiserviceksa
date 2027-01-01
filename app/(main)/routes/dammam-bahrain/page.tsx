@@ -11,7 +11,7 @@ import BahrainDestinationPicker from '@/components/bahrain/BahrainDestinationPic
 import BahrainFleet from '@/components/bahrain/BahrainFleet';
 
 const PAGE_URL = 'https://taxiserviceksa.com/routes/dammam-bahrain/';
-const QUOTE_HREF = '#quote';
+const QUOTE_HREF = '/booking/?from=Dammam&to=Bahrain';
 const WHATSAPP_HREF = `https://wa.me/966575806733?text=${encodeURIComponent('Hello, I would like a quote from Dammam to Bahrain. Pickup, Bahrain destination, date, passengers and bags: ')}`;
 
 export const metadata: Metadata = {

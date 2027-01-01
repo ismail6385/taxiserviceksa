@@ -9,7 +9,7 @@ import RouteQuoteCard from '@/components/routes/RouteQuoteCard';
 import QuotePrefillButton from '@/components/routes/QuotePrefillButton';
 
 const PAGE_URL = 'https://taxiserviceksa.com/locations/hofuf/';
-const QUOTE_HREF = '#quote';
+const QUOTE_HREF = '/booking/';
 const wa = (text: string) => `https://wa.me/966575806733?text=${encodeURIComponent(text)}`;
 const WHATSAPP_HREF = wa('Hello, I would like a quote for a private transfer from Hofuf. Pickup, destination, date, time, passengers and bags: ');
 

@@ -12,7 +12,7 @@ import QatarFleet from '@/components/qatar/QatarFleet';
 import QuoteFactors from '@/components/qatar/QuoteFactors';
 
 const PAGE_URL = 'https://taxiserviceksa.com/routes/khobar-to-qatar-taxi/';
-const QUOTE_HREF = '#quote';
+const QUOTE_HREF = '/booking/?from=Al+Khobar&to=Doha%2C+Qatar';
 const WHATSAPP_HREF = `https://wa.me/966575806733?text=${encodeURIComponent('Hello, I would like a quote from Al Khobar to Qatar. Pickup, Qatar destination, date, passengers and bags: ')}`;
 
 export const metadata: Metadata = {

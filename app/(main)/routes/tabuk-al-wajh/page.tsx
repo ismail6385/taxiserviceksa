@@ -152,11 +152,11 @@ export default function TabukAlWajhRoutePage() {
                             <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
                         </Button>
                     </a>
-                    <a href="https://wa.me/966575806733?text=Hello%2C%20I%20want%20a%20quote%20for%20a%20taxi%20from%20Tabuk%20to%20Al%20Wajh" target="_blank" rel="noopener noreferrer">
+                    <Link href="/booking/?from=Tabuk&to=Al+Wajh">
                         <Button size="lg" variant="outline" className="bg-white/10 backdrop-blur-sm text-white border-2 border-white/30 hover:bg-white/20 font-bold text-lg px-10 py-7 rounded-2xl w-full sm:w-auto">
                             Get a Fixed Quote
                         </Button>
-                    </a>
+                    </Link>
                 </div>
                 <p className="text-white/50 text-xs uppercase tracking-widest font-bold mt-6 text-center">Private Vehicle • Professional Driver • One-Way & Return Trips</p>
             </Hero>
@@ -284,11 +284,11 @@ export default function TabukAlWajhRoutePage() {
                         </div>
                     </div>
                     <div className="text-center mt-8">
-                        <a href="https://wa.me/966575806733?text=Hello%2C%20I%20want%20a%20quote%20for%20a%20taxi%20from%20Tabuk%20to%20Al%20Wajh" target="_blank" rel="noopener noreferrer">
+                        <Link href="/booking/?from=Tabuk&to=Al+Wajh">
                             <Button size="lg" className="bg-primary text-black hover:bg-primary/90 font-bold">
                                 Get Your Route Quote <ArrowRight className="ml-2 w-5 h-5" />
                             </Button>
-                        </a>
+                        </Link>
                     </div>
                 </div>
             </section>

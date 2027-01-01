@@ -305,11 +305,11 @@ export default function KhafjiBorderPage() {
                     <p className="text-gray-600 leading-relaxed mb-6">
                         Prices depend on your destination, vehicle type, passenger count and pickup requirements. Contact us with your crossing time and destination for a fixed quote before you travel.
                     </p>
-                    <a href="https://wa.me/966575806733?text=Hello%2C%20I%20want%20a%20quote%20for%20a%20taxi%20from%20Khafji%20Border%20Crossing" target="_blank" rel="noopener noreferrer">
+                    <Link href="/booking/">
                         <Button size="lg" className="bg-primary text-black hover:bg-primary/90 font-bold">
                             Get a Quote <ArrowRight className="ml-2 w-5 h-5" />
                         </Button>
-                    </a>
+                    </Link>
                 </div>
             </section>
 

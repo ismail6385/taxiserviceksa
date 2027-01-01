@@ -10,7 +10,7 @@ import RouteQuoteCard from '@/components/routes/RouteQuoteCard';
 import RouteJourney from '@/components/routes/RouteJourney';
 
 const PAGE_URL = 'https://taxiserviceksa.com/routes/doha-makkah/';
-const QUOTE_HREF = '#quote';
+const QUOTE_HREF = '/booking/?from=Doha%2C+Qatar&to=Makkah';
 const PHONE = '+966575806733';
 const SUV = 'GMC Yukon XL / Denali'; // booking-system vehicle name (lib/supabase.ts)
 const WHATSAPP_HREF = `https://wa.me/966575806733?text=${encodeURIComponent('Assalamu alaikum, I want a private car from Doha to Makkah for Umrah. Doha pickup, Makkah hotel, date, passengers, luggage, and one long drive or a night in Riyadh: ')}`;

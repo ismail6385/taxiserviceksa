@@ -70,11 +70,11 @@ export default function JeddahAbhaRoutePage() {
                             <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
                         </Button>
                     </Link>
-                    <a href="mailto:info@taxiserviceksa.com">
+                    <Link href="/booking/?from=Jeddah&to=Abha">
                         <Button size="lg" variant="outline" className="bg-white/10 backdrop-blur-sm text-white border-2 border-white/30 hover:bg-white/20 font-bold text-lg px-10 py-7 rounded-2xl w-full sm:w-auto">
                             Get Custom Quote
                         </Button>
-                    </a>
+                    </Link>
                 </div>
             </Hero>
 
@@ -223,7 +223,7 @@ export default function JeddahAbhaRoutePage() {
                     <p className="text-gray-400 text-lg mb-10 max-w-2xl mx-auto">Experience a safe, comfortable long-distance ride with our Jeddah to Abha taxi service.</p>
                     <Link href="/booking/?route=jeddah-abha">
                         <Button size="lg" className="bg-emerald-500 hover:bg-emerald-600 text-white font-black px-12 py-8 text-xl rounded-2xl h-auto shadow-2xl transition-all hover:scale-105">
-                            <WhatsAppIcon className="w-4 h-4 mr-2 fill-current" /> Get a Quote for Your Abha Ride
+                            Get a Quote for Your Abha Ride
                         </Button>
                     </Link>
                 </div>

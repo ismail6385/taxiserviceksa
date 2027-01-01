@@ -17,7 +17,7 @@ import NeighborhoodExplorer from '@/components/makkah/NeighborhoodExplorer';
 import { PRICING_RULES } from '@/lib/pricing';
 
 const PAGE_URL = 'https://taxiserviceksa.com/locations/makkah/';
-const QUOTE_HREF = '#quote';
+const QUOTE_HREF = '/booking/';
 const WHATSAPP_HREF = `https://wa.me/966575806733?text=${encodeURIComponent('Hello, I would like a quote for transport in Makkah. Pickup, destination and date: ')}`;
 
 export const metadata: Metadata = {

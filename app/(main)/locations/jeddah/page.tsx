@@ -18,7 +18,7 @@ import { jeddahHotels } from '@/data/jeddahHotels';
 import { JEDDAH_TAIF } from '@/data/jeddahTaifRoute';
 
 const PAGE_URL = 'https://taxiserviceksa.com/locations/jeddah/';
-const QUOTE_HREF = '#quote';
+const QUOTE_HREF = '/booking/';
 const PHONE = '+966575806733';
 const KAIA = 'King Abdulaziz International Airport (KAIA)';
 const WHATSAPP_HREF = `https://wa.me/966575806733?text=${encodeURIComponent('Hello, I need a private car in Jeddah. Pickup (or flight number), destination, date and time, passengers and luggage: ')}`;

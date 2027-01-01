@@ -10,7 +10,7 @@ import RouteQuoteCard from '@/components/routes/RouteQuoteCard';
 import RouteJourney from '@/components/routes/RouteJourney';
 
 const PAGE_URL = 'https://taxiserviceksa.com/routes/abu-dhabi-riyadh/';
-const QUOTE_HREF = '#quote';
+const QUOTE_HREF = '/booking/?from=Abu+Dhabi&to=Riyadh';
 const PHONE = '+966575806733';
 const WHATSAPP_HREF = `https://wa.me/966575806733?text=${encodeURIComponent('Hello, I would like to book Abu Dhabi to Riyadh. Pickup address in Abu Dhabi, Riyadh drop-off, date, passengers, luggage and vehicle: ')}`;
 const BORDER_WA_HREF = `https://wa.me/966575806733?text=${encodeURIComponent('Hello, I want to check availability for an Abu Dhabi to Riyadh transfer via the Al Ghuwaifat / Al Batha border. My date and number of passengers: ')}`;

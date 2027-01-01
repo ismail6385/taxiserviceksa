@@ -12,7 +12,7 @@ import NeomRegionExplorer from '@/components/neom/NeomRegionExplorer';
 import NeomFleet from '@/components/neom/NeomFleet';
 
 const PAGE_URL = 'https://taxiserviceksa.com/locations/neom/';
-const QUOTE_HREF = '#quote';
+const QUOTE_HREF = '/booking/';
 const WHATSAPP_HREF = `https://wa.me/966575806733?text=${encodeURIComponent('Hello, I would like a quote for a NEOM transfer. Pickup, exact destination / site, date and passengers: ')}`;
 
 export const metadata: Metadata = {

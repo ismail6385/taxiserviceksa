@@ -12,7 +12,7 @@ import AlUlaLinkStrip from '@/components/alula/AlUlaLinkStrip';
 import Reveal from '@/components/alula/Reveal';
 
 const PAGE_URL = 'https://taxiserviceksa.com/locations/alula/hegra/';
-const QUOTE_HREF = '#quote';
+const QUOTE_HREF = '/booking/';
 const WHATSAPP_HREF = `https://wa.me/966575806733?text=${encodeURIComponent('Hello, I would like a quote for transport to Hegra. My visit date and time are: ')}`;
 const OFFICIAL_CENTRES = 'https://www.experiencealula.com/en/plan-your-trip/alula-visitor-centres';
 

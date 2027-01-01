@@ -10,7 +10,7 @@ import RelatedLocations from '@/components/seo/RelatedLocations';
 import ApprovedDriversForLocation from '@/components/ApprovedDriversForLocation';
 
 const PAGE_URL = 'https://taxiserviceksa.com/locations/jubail/';
-const QUOTE_HREF = '#quote';
+const QUOTE_HREF = '/booking/';
 const PHONE = '+966575806733';
 const DMM = 'King Fahd International Airport (DMM)';
 const WHATSAPP_HREF = `https://wa.me/966575806733?text=${encodeURIComponent('Hello, I need a private car in Jubail. Pickup (or flight number), destination / site name and gate, date and time, passengers and luggage: ')}`;

@@ -9,7 +9,7 @@ import RouteQuoteCard from '@/components/routes/RouteQuoteCard';
 import RouteJourney from '@/components/routes/RouteJourney';
 
 const PAGE_URL = 'https://taxiserviceksa.com/routes/jeddah-alula/';
-const QUOTE_HREF = '#quote';
+const QUOTE_HREF = '/booking/?from=Jeddah&to=AlUla';
 const PHONE = '+966575806733';
 const JED = 'King Abdulaziz International Airport (JED)';
 const WHATSAPP_HREF = `https://wa.me/966575806733?text=${encodeURIComponent('Hello, I need a private car from Jeddah to AlUla. Jeddah pickup (hotel, address or flight), AlUla hotel or resort, date and time, passengers, suitcases, preferred vehicle, and whether I need a driver in AlUla: ')}`;

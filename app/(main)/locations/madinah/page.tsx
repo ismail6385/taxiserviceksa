@@ -14,7 +14,7 @@ import Reveal from '@/components/alula/Reveal';
 import { PRICING_RULES } from '@/lib/pricing';
 
 const PAGE_URL = 'https://taxiserviceksa.com/locations/madinah/';
-const QUOTE_HREF = '#quote';
+const QUOTE_HREF = '/booking/';
 const WHATSAPP_HREF = `https://wa.me/966575806733?text=${encodeURIComponent('Hello, I would like a quote for transport in Madinah. Pickup, destination and date: ')}`;
 
 export const metadata: Metadata = {

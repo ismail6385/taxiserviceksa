@@ -10,7 +10,7 @@ import RouteQuoteCard from '@/components/routes/RouteQuoteCard';
 import RouteJourney from '@/components/routes/RouteJourney';
 
 const PAGE_URL = 'https://taxiserviceksa.com/routes/riyadh-jeddah/';
-const QUOTE_HREF = '#quote';
+const QUOTE_HREF = '/booking/?from=Riyadh&to=Jeddah';
 const PHONE = '+966575806733';
 const RUH = 'King Khalid International Airport (RUH)';
 const JED = 'King Abdulaziz International Airport (JED)';

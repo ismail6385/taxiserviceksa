@@ -14,7 +14,7 @@ import RabighVehicleFit, { type RabighVehicle } from '@/components/rabigh/Rabigh
 import { vehicles } from '@/lib/supabase';
 
 const PAGE_URL = 'https://taxiserviceksa.com/locations/rabigh/';
-const QUOTE_HREF = '#quote';
+const QUOTE_HREF = '/booking/';
 const WHATSAPP_HREF = `https://wa.me/966575806733?text=${encodeURIComponent('Hello, I would like a quote for a journey in or from Rabigh. Pickup, destination, date, time, passengers and luggage: ')}`;
 const JED = 'King Abdulaziz International Airport (JED)';
 const MED = 'Prince Mohammad bin Abdulaziz Airport (MED)';

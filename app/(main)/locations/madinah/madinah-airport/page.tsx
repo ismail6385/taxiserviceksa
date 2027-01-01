@@ -14,7 +14,7 @@ import BookingChecklist from '@/components/madinah/BookingChecklist';
 
 const PAGE_URL = 'https://taxiserviceksa.com/locations/madinah/madinah-airport/';
 const MED = 'Prince Mohammad bin Abdulaziz International Airport (MED)';
-const QUOTE_HREF = '#quote';
+const QUOTE_HREF = '/booking/';
 const WHATSAPP_HREF = `https://wa.me/966575806733?text=${encodeURIComponent('Hello, I would like a quote for a Madinah Airport (MED) transfer. Flight number and hotel: ')}`;
 
 export const metadata: Metadata = {

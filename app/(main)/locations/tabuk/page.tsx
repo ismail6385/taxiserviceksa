@@ -15,7 +15,7 @@ import { TABUK_ROUTES, TUU, tabukRoute } from '@/data/tabukRoutes';
 import { vehicles } from '@/lib/supabase';
 
 const PAGE_URL = 'https://taxiserviceksa.com/locations/tabuk/';
-const QUOTE_HREF = '#quote';
+const QUOTE_HREF = '/booking/';
 const WHATSAPP_HREF = `https://wa.me/966575806733?text=${encodeURIComponent('Hello, I would like a quote for a journey in or from Tabuk. Pickup, destination, date, time, passengers and luggage: ')}`;
 const NEOM_ACCESS = 'NEOM access and project-site entry depend on the destination and current authorization requirements.';
 

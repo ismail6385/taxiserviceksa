@@ -9,7 +9,7 @@ import BahrainFleet from '@/components/bahrain/BahrainFleet';
 import BahrainDestinationGrid, { type BahrainDestination } from '@/components/bahrain/BahrainDestinationGrid';
 
 const PAGE_URL = 'https://taxiserviceksa.com/routes/khobar-bahrain/';
-const QUOTE_HREF = '#quote';
+const QUOTE_HREF = '/booking/?from=Al+Khobar&to=Bahrain';
 const WHATSAPP_HREF = `https://wa.me/966575806733?text=${encodeURIComponent('Hello, I would like a quote for a private car from Al Khobar to Bahrain. Pickup address, Bahrain destination, date, time, passengers and bags: ')}`;
 
 const TITLE = 'Al Khobar to Bahrain Taxi | Private Transfers';

@@ -9,7 +9,7 @@ import WhatsAppIcon from '@/components/WhatsAppIcon';
 import RouteQuoteCard from '@/components/routes/RouteQuoteCard';
 
 const PAGE_URL = 'https://taxiserviceksa.com/routes/riyadh-to-dammam-airport/';
-const QUOTE_HREF = '#quote';
+const QUOTE_HREF = '/booking/?from=Riyadh&to=King+Fahd+International+Airport+%28DMM%29';
 const PHONE = '+966575806733';
 const DMM = 'King Fahd International Airport (DMM)';
 const RUH = 'King Khalid International Airport (RUH)';

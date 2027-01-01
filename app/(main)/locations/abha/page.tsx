@@ -14,7 +14,7 @@ import AbhaTripMode from '@/components/abha/AbhaTripMode';
 import AbhaLuggage from '@/components/abha/AbhaLuggage';
 
 const PAGE_URL = 'https://taxiserviceksa.com/locations/abha/';
-const QUOTE_HREF = '#quote';
+const QUOTE_HREF = '/booking/';
 const WHATSAPP_HREF = `https://wa.me/966575806733?text=${encodeURIComponent('Hello, I would like a quote for a transfer in Abha. Pickup, destination, date and passengers: ')}`;
 
 export const metadata: Metadata = {

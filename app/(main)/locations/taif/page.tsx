@@ -16,7 +16,7 @@ import { PRICING_RULES } from '@/lib/pricing';
 import { getDistanceRoute } from '@/data/distanceRoutes';
 
 const PAGE_URL = 'https://taxiserviceksa.com/locations/taif/';
-const QUOTE_HREF = '#quote';
+const QUOTE_HREF = '/booking/';
 const WHATSAPP_HREF = `https://wa.me/966575806733?text=${encodeURIComponent('Hello, I would like a quote for a transfer in Taif. Pickup, destination, date and passengers: ')}`;
 
 export const metadata: Metadata = {

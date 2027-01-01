@@ -10,7 +10,7 @@ import RouteQuoteCard from '@/components/routes/RouteQuoteCard';
 import RouteJourney from '@/components/routes/RouteJourney';
 
 const PAGE_URL = 'https://taxiserviceksa.com/routes/makkah-kuwait/';
-const QUOTE_HREF = '#quote';
+const QUOTE_HREF = '/booking/?from=Makkah&to=Kuwait';
 const PHONE = '+966575806733';
 const WHATSAPP_HREF = `https://wa.me/966575806733?text=${encodeURIComponent('Hello, I need a private GMC from Makkah to Kuwait. Makkah hotel, Kuwait destination (area or address), date and start time, passengers, suitcases, nationalities/residency of the passengers: ')}`;
 

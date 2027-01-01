@@ -17,7 +17,7 @@ import { SAUDI_START, BAHRAIN_START } from '@/data/causewayRoutes';
 import { vehicles } from '@/lib/supabase';
 
 const PAGE_URL = 'https://taxiserviceksa.com/border-crossings/taxi-king-fahd-causeway-border-crossing/';
-const QUOTE_HREF = '#quote';
+const QUOTE_HREF = '/booking/';
 const WHATSAPP_HREF = `https://wa.me/966575806733?text=${encodeURIComponent('Hello, I would like a quote to cross King Fahd Causeway. Direction, pickup, destination, date, time, passengers and luggage: ')}`;
 
 // Official sources passengers should check before travelling.

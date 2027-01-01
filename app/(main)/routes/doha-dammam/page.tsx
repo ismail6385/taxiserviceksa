@@ -10,7 +10,7 @@ import RouteQuoteCard from '@/components/routes/RouteQuoteCard';
 import RouteJourney from '@/components/routes/RouteJourney';
 
 const PAGE_URL = 'https://taxiserviceksa.com/routes/doha-dammam/';
-const QUOTE_HREF = '#quote';
+const QUOTE_HREF = '/booking/?from=Doha%2C+Qatar&to=Dammam';
 const PHONE = '+966575806733';
 const PRICE = 2500;
 const PRICE_TEXT = '2,500 SAR';

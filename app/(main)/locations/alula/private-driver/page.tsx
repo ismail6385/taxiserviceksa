@@ -12,7 +12,7 @@ import AlUlaLinkStrip from '@/components/alula/AlUlaLinkStrip';
 import Reveal from '@/components/alula/Reveal';
 
 const PAGE_URL = 'https://taxiserviceksa.com/locations/alula/private-driver/';
-const QUOTE_HREF = '#quote';
+const QUOTE_HREF = '/booking/';
 const WHATSAPP_HREF = `https://wa.me/966575806733?text=${encodeURIComponent('Hello, I would like a quote for a private driver in AlUla. Date, hours and places I want to visit: ')}`;
 
 export const metadata: Metadata = {
