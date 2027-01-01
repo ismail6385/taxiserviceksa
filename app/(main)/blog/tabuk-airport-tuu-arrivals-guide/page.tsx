@@ -200,8 +200,8 @@ export default function TabukAirportArrivalsPage() {
                             </thead>
                             <tbody>
                                 {[
-                                    { dest: 'Tabuk City Centre', dist: '14 km', time: '15–20 min', price: 'SAR 60–100' },
-                                    { dest: 'Tabuk Hotels', dist: '12–18 km', time: '15–25 min', price: 'SAR 70–120' },
+                                    { dest: 'Tabuk City Centre', dist: '14 km', time: '15–20 min', price: 'SAR 150 / SUV 250' },
+                                    { dest: 'Tabuk Hotels', dist: '12–18 km', time: '15–25 min', price: 'SAR 150 / SUV 250' },
                                     { dest: 'NEOM Region', dist: '190 km', time: '2–2.5 hrs', price: 'SAR 450–600' },
                                     { dest: 'AlUla', dist: '345 km', time: '3.5–4 hrs', price: 'SAR 700–900' },
                                     { dest: 'Haql', dist: '290 km', time: '3 hrs', price: 'SAR 550–700' },

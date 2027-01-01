@@ -98,7 +98,7 @@ export default function DammamAirportTaxiPage() {
         },
         {
             question: 'How much does a taxi from Dammam Airport cost?',
-            answer: 'A private transfer from Dammam Airport to Dammam city centre or Al Khobar costs approximately SAR 120–180 in a Toyota Camry. Transfers to Dhahran or Aramco cost SAR 130–170. Dammam Airport to Bahrain (full journey including causeway) costs SAR 300–500 depending on vehicle and wait time at the border. All prices are fixed — agreed before your flight lands. Contact us via WhatsApp for a precise quote.',
+            answer: 'A private transfer from Dammam Airport to Dammam city centre costs SAR 150 in a sedan or SAR 250 in an SUV, one way. Transfers to Al Khobar, Dhahran or Aramco cost SAR 130–170. Dammam Airport to Bahrain (full journey including causeway) costs SAR 300–500 depending on vehicle and wait time at the border. All prices are fixed — agreed before your flight lands. Contact us via WhatsApp for a precise quote.',
         },
         {
             question: 'Can I get a transfer from Dammam Airport to Aramco (Dhahran)?',

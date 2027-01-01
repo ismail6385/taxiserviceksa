@@ -264,7 +264,7 @@ export default function IhramRulesBlogPage() {
                                     {[
                                         { car: 'Toyota Camry / Sedan', luggage: '2 Bags', pax: '4 Passengers', price: 'SAR 300 / $80 USD' },
                                         { car: 'Hyundai H1 / Staria Van', luggage: '6 Bags', pax: '7 Passengers', price: 'SAR 350 / $93 USD' },
-                                        { car: 'GMC Yukon XL / Luxury SUV', luggage: '6 Bags', pax: '7 Passengers', price: 'SAR 1,000 / $267 USD' },
+                                        { car: 'GMC Yukon XL / Luxury SUV', luggage: '6 Bags', pax: '7 Passengers', price: 'SAR 600 / $160 USD' },
                                         { car: 'Toyota Hiace (Large Group)', luggage: '10 Bags', pax: '12 Passengers', price: 'SAR 500 / $133 USD' },
                                     ].map((row, i) => (
                                         <tr key={i} className={i % 2 === 0 ? 'bg-white' : 'bg-gray-50/50'}>

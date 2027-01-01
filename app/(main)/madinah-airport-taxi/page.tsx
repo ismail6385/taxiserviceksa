@@ -14,7 +14,7 @@ import DriverMeetGreet from '@/components/DriverMeetGreet';
 
 export const metadata: Metadata = {
     title: 'Madinah Airport Taxi | Prince Mohammad Airport (MED) Transfer',
-    description: 'Reliable taxi from Madinah Airport to Masjid Nabawi hotels. 24/7 pickup reliability. Fixed rates starting from 50 SAR. Professional drivers.',
+    description: 'Reliable taxi from Madinah Airport to Masjid Nabawi hotels. 24/7 pickup reliability. Fixed rates from 150 SAR. Professional drivers.',
     keywords: ['Madinah airport taxi', 'Prince Mohammad airport transfer', 'MED airport taxi', 'Taxi Madinah airport to Haram', 'Madinah airport pickup'],
     // Same intent as /locations/madinah/madinah-airport/, which is the maintained
     // page for MED transfers. Kept live for existing links; canonical consolidates signals.
@@ -36,7 +36,7 @@ export default function MadinahAirportTaxiPage() {
                         "name": "Madinah Airport Transfer",
 
                         "areaServed": { "@type": "City", "name": "Madinah" },
-                        "offers": { "@type": "Offer", "price": "100", "priceCurrency": "SAR", "priceValidUntil": "2026-12-31" }
+                        "offers": { "@type": "Offer", "price": "150", "priceCurrency": "SAR", "priceValidUntil": "2026-12-31" }
                     })
                 }}
             />
@@ -152,8 +152,8 @@ export default function MadinahAirportTaxiPage() {
                         faqs={[
                             {
                                 question: "How much is a taxi from Madinah Airport to Haram?",
-                                shortAnswer: "Approx 80-120 SAR.",
-                                detailedAnswer: "While metered taxis are available, our fixed-rate private transfer ensures a premium car (Camry/Ford) for around 100-150 SAR depending on the season, with zero waiting time.",
+                                shortAnswer: "150 SAR sedan, 250 SAR SUV.",
+                                detailedAnswer: "While metered taxis are available, our fixed-rate private transfer ensures a premium car (Camry/Ford) for 150 SAR, or an SUV for 250 SAR, with zero waiting time.",
                                 perspectives: [
                                     {
                                         role: "Value",

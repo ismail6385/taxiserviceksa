@@ -56,7 +56,7 @@ const faqJsonLd = {
             name: 'How much does a taxi from Dammam Airport to the city cost?',
             acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'A private transfer from Dammam Airport to Dammam city centre or Al Khobar costs approximately SAR 120–180 in a Toyota Camry. Transfers to Dhahran/Aramco cost SAR 130–170. All prices are fixed — agreed before the flight lands. Contact us via WhatsApp for a precise quote.',
+                text: 'A private transfer from Dammam Airport to Dammam city centre costs SAR 150 in a sedan or SAR 250 in an SUV. Transfers to Al Khobar and Dhahran/Aramco cost SAR 130–170. All prices are fixed — agreed before the flight lands. Contact us via WhatsApp for a precise quote.',
             },
         },
         {
@@ -119,7 +119,7 @@ export default function HowToGetFromDammamAirportToCityPage() {
     ];
 
     const destinations = [
-        { dest: 'Dammam City Centre', dist: '35 km', time: '30–40 min', price: 'SAR 120–160' },
+        { dest: 'Dammam City Centre', dist: '35 km', time: '30–40 min', price: 'SAR 150 / SUV 250' },
         { dest: 'Al Khobar City', dist: '40 km', time: '35–45 min', price: 'SAR 130–170' },
         { dest: 'Dhahran / Aramco HQ', dist: '30 km', time: '25–35 min', price: 'SAR 130–170' },
         { dest: 'King Fahd Causeway (Bahrain border)', dist: '60 km', time: '50–60 min', price: 'SAR 300–450' },
@@ -146,7 +146,7 @@ export default function HowToGetFromDammamAirportToCityPage() {
                     <p className="font-semibold text-sm uppercase tracking-wide mb-2">TL;DR — Key Facts</p>
                     <ul className="space-y-1 text-sm">
                         <li>🛬 <strong>Airport (DMM):</strong> King Fahd International Airport, 35 km northwest of Dammam</li>
-                        <li>🏙️ <strong>Dammam city:</strong> 30–40 min, approx SAR 120–160</li>
+                        <li>🏙️ <strong>Dammam city:</strong> 30–40 min, SAR 150 (SUV 250)</li>
                         <li>🏙️ <strong>Al Khobar:</strong> 35–45 min, approx SAR 130–170</li>
                         <li>🏭 <strong>Dhahran / Aramco:</strong> 25–35 min, approx SAR 130–170</li>
                         <li>🇧🇭 <strong>Bahrain Causeway:</strong> 50–60 min, approx SAR 300–450 (private car only)</li>
@@ -256,7 +256,7 @@ export default function HowToGetFromDammamAirportToCityPage() {
                             },
                             {
                                 q: 'How much does a taxi from Dammam Airport to the city cost?',
-                                a: 'A private transfer from Dammam Airport to Dammam city centre or Al Khobar costs approximately SAR 120–180 in a Toyota Camry. Transfers to Dhahran/Aramco cost SAR 130–170. All prices are fixed — agreed before the flight lands.',
+                                a: 'A private transfer from Dammam Airport to Dammam city centre costs SAR 150 in a sedan or SAR 250 in an SUV. Transfers to Al Khobar and Dhahran/Aramco cost SAR 130–170. All prices are fixed — agreed before the flight lands.',
                             },
                             {
                                 q: 'Is there Uber at Dammam Airport?',

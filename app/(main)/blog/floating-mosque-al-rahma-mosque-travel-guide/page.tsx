@@ -242,7 +242,7 @@ export default function FloatingMosqueGuidePage() {
                                 </thead>
                                 <tbody className="divide-y divide-gray-100">
                                     {[
-                                        { from: 'Jeddah Airport (JED)', dist: '18 km', time: '20–25 min', price: 'SAR 80 / SAR 150' },
+                                        { from: 'Jeddah Airport (JED)', dist: '18 km', time: '20–25 min', price: 'SAR 150 / SUV SAR 250' },
                                         { from: 'Al Hamra Corniche Hotels', dist: '14 km', time: '20 min', price: 'SAR 60 / SAR 100' },
                                         { from: 'Al Balad (Historic Old Town)', dist: '20 km', time: '25–30 min', price: 'SAR 70 / SAR 130' },
                                         { from: 'Makkah Al Haram Hotels', dist: '95 km', time: '70 min', price: 'SAR 300 / SAR 600' },

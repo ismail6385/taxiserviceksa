@@ -46,7 +46,7 @@ const faqs = [
     },
     {
         question: 'كم سعر توصيل المطار إلى فندق على الكورنيش؟',
-        answer: 'تبدأ أسعار التوصيل الثابتة من مطار الملك عبدالعزيز الدولي (JED) إلى فنادق كورنيش جدة من ٨٠ إلى ١٢٠ ريالاً سعودياً حسب فئة السيارة. جميع الأسعار متفق عليها قبل السفر بدون رسوم إضافية لتأخير الرحلات.',
+        answer: 'أسعار التوصيل الثابتة من مطار الملك عبدالعزيز الدولي (JED) إلى فنادق كورنيش جدة هي ١٥٠ ريال للسيدان و٢٥٠ ريال للدفع الرباعي، لاتجاه واحد. جميع الأسعار متفق عليها قبل السفر بدون رسوم إضافية لتأخير الرحلات.',
     },
     {
         question: 'هل تقدمون تأجير شوفير ليوم كامل من فنادق الكورنيش؟',
@@ -62,7 +62,7 @@ const serviceSchema = {
     provider: { '@type': 'Organization', name: 'Taxi Service KSA', url: 'https://taxiserviceksa.com', telephone: '+966575806733' },
     areaServed: { '@type': 'City', name: 'جدة' },
     description: 'خدمة تاكسي وشوفير فاخرة لفنادق كورنيش جدة لضيوف الفنادق المميزة.',
-    offers: { '@type': 'Offer', priceCurrency: 'SAR', price: '80', availability: 'https://schema.org/InStock' },
+    offers: { '@type': 'Offer', priceCurrency: 'SAR', price: '150', availability: 'https://schema.org/InStock' },
 };
 
 export default function JeddahCornicheHotelTaxiPageArabic() {

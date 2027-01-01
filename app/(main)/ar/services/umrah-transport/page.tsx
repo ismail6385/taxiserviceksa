@@ -123,7 +123,7 @@ export default function UmrahTransportPage() {
         },
         {
             question: "How much does complete Umrah transport cost (Jeddah to Makkah to Madinah)?",
-            answer: "Complete Umrah transport package: Jeddah Airport to Makkah (SAR 300-1,000 depending on vehicle), Makkah to Madinah (SAR 550-1,400), plus local transport in each city (SAR 30-50 per trip). Total cost depends on group size and vehicle type. Advance booking for full package is recommended."
+            answer: "Complete Umrah transport package: Jeddah Airport to Makkah (SAR 300-600 depending on vehicle), Makkah to Madinah (SAR 550-1,400), plus local transport in each city (SAR 30-50 per trip). Total cost depends on group size and vehicle type. Advance booking for full package is recommended."
         },
         {
             question: "Can the driver wait during Umrah or prayers?",

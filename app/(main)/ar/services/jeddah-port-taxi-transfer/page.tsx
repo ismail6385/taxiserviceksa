@@ -112,7 +112,7 @@ export default function JeddahPortTaxiTransferPageArabic() {
                     <div className="grid md:grid-cols-3 gap-6">
                         {[
                             { to: 'الحرم المكي', price: 'من ٣٠٠ ريال', note: 'توصيل مباشر للمعتمرين. رحلة ساعة واحدة بالسيارة.' },
-                            { to: 'مطار جدة (JED)', price: 'من ١٢٠ ريال', note: 'توصيل لربط الرحلات في مطار الملك عبدالعزيز. ٣٥ دقيقة.' },
+                            { to: 'مطار جدة (JED)', price: 'من ١٥٠ ريال', note: 'توصيل لربط الرحلات في مطار الملك عبدالعزيز. ٣٥ دقيقة.' },
                             { to: 'فنادق مدينة جدة', price: 'من ١٠٠ ريال', note: 'توصيل لفنادق الكورنيش ووسط المدينة. ٢٠ دقيقة.' },
                         ].map((r, i) => (
                             <div key={i} className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:border-blue-300 transition-all">

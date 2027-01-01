@@ -45,7 +45,7 @@ export default function AirportTransfersPage() {
             code: 'JED',
             description: 'Largest airport in Saudi Arabia. Main gateway for Umrah pilgrims arriving to Makkah.',
             routes: ['Jeddah → Makkah (80km)', 'Jeddah → Taif (90km)', 'Jeddah City Hotels'],
-            price: 'From SAR 100',
+            price: 'Sedan SAR 150 · SUV SAR 250',
             link: '/locations/jeddah',
             isHub: true
         },
@@ -55,7 +55,7 @@ export default function AirportTransfersPage() {
             code: 'RUH',
             description: 'Capital city airport. Business travel hub with connections to major Saudi cities.',
             routes: ['RUH → Riyadh Hotels', 'RUH → Business Districts', 'RUH → Diplomatic Quarter'],
-            price: 'From SAR 80',
+            price: 'Sedan SAR 150 · SUV SAR 250',
             link: '/locations/riyadh',
             isHub: true
         },
@@ -65,7 +65,7 @@ export default function AirportTransfersPage() {
             code: 'MED',
             description: 'Pilgrimage airport serving Madinah. Direct access to Prophet\'s Mosque area.',
             routes: ['MED → Madinah Hotels', 'MED → Prophet\'s Mosque', 'MED → Quba Mosque'],
-            price: 'From SAR 50',
+            price: 'Sedan SAR 150 · SUV SAR 250',
             link: '/locations/madinah'
         },
         {
@@ -74,7 +74,7 @@ export default function AirportTransfersPage() {
             code: 'ULH',
             description: 'Tourism airport for UNESCO heritage sites. Gateway to Hegra and Dadan.',
             routes: ['ULH → AlUla Hotels', 'ULH → Hegra Site', 'ULH → Khaybar (150km)'],
-            price: 'From SAR 60',
+            price: 'Sedan SAR 150 · SUV SAR 250',
             link: '/locations/alula'
         },
         {
@@ -83,7 +83,7 @@ export default function AirportTransfersPage() {
             code: 'YNB',
             description: 'Industrial city airport. Serves port workers and Red Sea coastal access.',
             routes: ['YNB → Yanbu Hotels', 'YNB → Industrial City', 'YNB → Madinah (220km)'],
-            price: 'From SAR 50',
+            price: 'Sedan SAR 150 · SUV SAR 250',
             link: '/locations/yanbu'
         },
         {
@@ -92,7 +92,7 @@ export default function AirportTransfersPage() {
             code: 'TIF',
             description: 'Mountain resort airport. Summer destination with cooler climate.',
             routes: ['TIF → Taif Hotels', 'TIF → Mountain Resorts', 'TIF → Jeddah (90km)'],
-            price: 'From SAR 40',
+            price: 'Sedan SAR 150 · SUV SAR 250',
             link: '/locations/taif'
         },
     ];
@@ -201,7 +201,7 @@ export default function AirportTransfersPage() {
         "offers": {
             "@type": "AggregateOffer",
             "priceCurrency": "SAR",
-            "lowPrice": "40",
+            "lowPrice": "150",
             "highPrice": "400",
             "priceValidUntil": "2026-12-31"
         }

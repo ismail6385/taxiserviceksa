@@ -31,7 +31,7 @@ const AIRPORTS = [
     {
         code: 'DOH', name: 'Doha', airport: 'Hamad International Airport', country: 'Qatar',
         distance: 'About 600 km', drive: 'Around 6–8 hours', border: 'Salwa / Abu Samra',
-        fares: 'SUV 1,500 · GMC 2,500 SAR', href: '/routes/riyadh-doha/',
+        fares: 'GMC 3,000 SAR', href: '/routes/riyadh-doha/',
         note: 'A large hub with many onward connections. Qatar entry permission is needed for every passenger.',
     },
     {
@@ -80,7 +80,7 @@ const faqs = [
     { q: 'Which alternative airport needs no visa?', a: 'Dammam (DMM) and Jeddah (JED) are inside Saudi Arabia. Bahrain, Doha and Dubai are international road crossings, so every passenger needs permission to enter that country, and Saudi residents need a valid exit/re-entry visa.' },
     { q: 'How much is a taxi from Riyadh to Dubai Airport?', a: 'Sedan 3,500 SAR, Toyota Fortuner 3,800 SAR, GMC Yukon/Tahoe 4,500 SAR, one way per vehicle.' },
     { q: 'How much is a taxi from Riyadh to Bahrain Airport?', a: 'The private SUV is 2,000 SAR one way, including fuel and the King Fahd Causeway toll.' },
-    { q: 'How much is a taxi from Riyadh to Doha Airport?', a: 'We run this route with a Standard SUV at 1,500 SAR or a GMC Yukon at 2,500 SAR, one way per vehicle.' },
+    { q: 'How much is a taxi from Riyadh to Doha Airport?', a: 'We run this route with a private GMC SUV at 3,000 SAR one way.' },
     { q: 'How much is a taxi from Riyadh to Jeddah Airport?', a: 'Sedan 1,500 SAR, Hyundai Staria VIP 1,700 SAR, GMC Yukon XL 2,500 SAR, one way per vehicle.' },
     { q: 'How much is a taxi from Riyadh to Dammam Airport?', a: 'Sedan 1,000 SAR, SUV 1,500 SAR, one way per vehicle.' },
     { q: 'Can you leave at short notice?', a: 'Often, yes, but it depends on vehicle availability for that day. Message us on WhatsApp with the airport and flight time and we will tell you straight away what we can do.' },

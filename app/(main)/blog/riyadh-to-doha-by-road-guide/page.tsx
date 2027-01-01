@@ -18,7 +18,7 @@ const faqs = [
     { q: 'How far is Riyadh from Doha by road?', a: 'About 600 km, depending on where in Riyadh you start and where in Doha you are going.' },
     { q: 'How long does Riyadh to Doha take by car?', a: 'Around 6–8 hours of driving, plus the border at Salwa / Abu Samra and any stops.' },
     { q: 'Which border do you cross from Riyadh to Qatar?', a: 'You leave Saudi Arabia at Salwa and enter Qatar at Abu Samra. It is the only land border between the two countries.' },
-    { q: 'How much is a private car from Riyadh to Doha?', a: 'We run this route with a Standard SUV at 1,500 SAR or a GMC Yukon / Denali (up to 6–7 passengers) at 2,500 SAR, one way per vehicle.' },
+    { q: 'How much is a private car from Riyadh to Doha?', a: 'We run this route with a private GMC Yukon / Denali at 3,000 SAR one way, for up to 6–7 passengers.' },
     { q: 'Can you drop me at Hamad International Airport?', a: 'Yes. Drop-off at Hamad International Airport (DOH) can be booked; send your flight time so the pickup leaves enough margin for the border.' },
 ];
 
@@ -28,7 +28,7 @@ export default function Page() {
             slug="riyadh-to-doha-by-road-guide"
             eyebrow="Saudi Arabia → Qatar"
             lead="Doha is the closest Gulf capital to Riyadh by road. This guide covers the route, the Salwa border, how long it takes, what you need to carry, and what a private car costs."
-            facts={[['Distance', '≈ 600 km'], ['Driving', '≈ 6–8 hours'], ['Border', 'Salwa / Abu Samra'], ['Private SUV', 'From 1,500 SAR']]}
+            facts={[['Distance', '≈ 600 km'], ['Driving', '≈ 6–8 hours'], ['Border', 'Salwa / Abu Samra'], ['Private GMC', '3,000 SAR']]}
             faqs={faqs}
         >
             <h2>Why travellers are driving to Doha</h2>
@@ -65,7 +65,7 @@ export default function Page() {
 
             <h2>What it costs</h2>
             <p>
-                We run Riyadh to Doha with a Standard SUV at <strong>1,500 SAR one way</strong>, or a private GMC Yukon / Denali at <strong>2,500 SAR one way</strong> for up to 6–7 passengers with room for about 5 large suitcases. The price is for the whole vehicle, not per person. Fuel, tolls and the car&apos;s Qatar insurance are included. Details and booking are on the <Link href="/routes/riyadh-doha/">Riyadh to Doha taxi page</Link>.
+                We run Riyadh to Doha with a private GMC Yukon / Denali SUV at <strong>3,000 SAR one way</strong>, for up to 6–7 passengers with room for about 5 large suitcases. The price is for the whole vehicle, not per person. Fuel, tolls and the car&apos;s Qatar insurance are included. Details and booking are on the <Link href="/routes/riyadh-doha/">Riyadh to Doha taxi page</Link>.
             </p>
 
             <h2>Dropping off at Hamad International Airport</h2>

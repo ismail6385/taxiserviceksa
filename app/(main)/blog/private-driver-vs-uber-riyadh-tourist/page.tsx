@@ -76,7 +76,7 @@ export default function PrivateDriverVsUberRiyadhPage() {
 
     const comparison = [
         { factor: 'Price (city trip)', uber: 'SAR 25–55 (can surge 2–3×)', driver: 'Fixed rate, agreed in advance' },
-        { factor: 'Price (airport, 35 km)', uber: 'SAR 80–300+ (surge varies)', driver: 'SAR 120–180 fixed' },
+        { factor: 'Price (airport, 35 km)', uber: 'SAR 80–300+ (surge varies)', driver: 'SAR 150 fixed (SUV 250)' },
         { factor: 'Booking', uber: 'On-demand via app', driver: 'WhatsApp, 30 min confirmation' },
         { factor: 'Wait time', uber: '5–25 min at airport/peak', driver: 'Driver waiting before you arrive' },
         { factor: 'English speaking', uber: 'Inconsistent', driver: 'Confirmed in advance' },

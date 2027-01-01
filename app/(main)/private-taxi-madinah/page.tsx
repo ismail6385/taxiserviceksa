@@ -50,7 +50,7 @@ const faqs = [
     },
     {
         question: 'Is there a taxi from Madinah Airport to Masjid Nabawi?',
-        answer: 'Yes. We provide airport transfers from Prince Mohammad Bin Abdulaziz Airport (MED) to all hotels near Masjid Nabawi. The distance is approximately 15 km (15–25 minutes). Fixed rate starting from SAR 70. Meet-and-greet available at arrivals.',
+        answer: 'Yes. We provide airport transfers from Prince Mohammad Bin Abdulaziz Airport (MED) to all hotels near Masjid Nabawi. The distance is approximately 15 km (15–25 minutes). Fixed rate: SAR 150 in a sedan or SAR 250 in an SUV. Meet-and-greet available at arrivals.',
     },
     {
         question: 'Can I book a daily driver for my entire stay in Madinah?',
@@ -77,7 +77,7 @@ const serviceSchema = {
     provider: { '@type': 'Organization', name: 'Taxi Service KSA', url: 'https://taxiserviceksa.com', telephone: '+966575806733' },
     areaServed: { '@type': 'City', name: 'Madinah' },
     description: 'Private taxi and chauffeur in Madinah. Ziyarat tours, airport transfers, Makkah connections. Fixed rates, Muslim-certified drivers.',
-    offers: { '@type': 'Offer', priceCurrency: 'SAR', price: '70', availability: 'https://schema.org/InStock' },
+    offers: { '@type': 'Offer', priceCurrency: 'SAR', price: '150', availability: 'https://schema.org/InStock' },
 };
 
 export default function PrivateTaxiMadinahPage() {
@@ -126,7 +126,7 @@ export default function PrivateTaxiMadinahPage() {
                     <h2 className="text-3xl font-black text-gray-900 mb-8">Madinah Taxi Services & Prices</h2>
                     <div className="grid md:grid-cols-2 gap-4">
                         {[
-                            { title: '✈️ Airport Transfer (MED)', desc: 'MED Airport to Masjid Nabawi hotels', price: 'From SAR 70', time: '15–25 min' },
+                            { title: '✈️ Airport Transfer (MED)', desc: 'MED Airport to Masjid Nabawi hotels', price: 'Sedan SAR 150 · SUV SAR 250', time: '15–25 min' },
                             { title: '🕌 Ziyarat Tour (Half Day)', desc: '3.5 hours — Nabawi, Quba, Uhud, Al-Baqi', price: 'From SAR 250', time: '3.5 hours' },
                             { title: '🌟 Ziyarat Tour (Full Day)', desc: '8 hours — all major sites', price: 'From SAR 800', time: '8 hours' },
                             { title: '🚌 Madinah to Makkah', desc: 'Direct transfer via Highway 15', price: 'From SAR 550', time: '4–5 hours' },

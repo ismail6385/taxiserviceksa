@@ -142,7 +142,7 @@ export default async function UmrahTransportPage() {
         },
         {
             question: "How much does Umrah transport cost in Saudi Arabia?",
-            answer: "Price depends on the route, vehicle, and passenger count. Jeddah Airport to Makkah starts from 300 SAR (sedan) up to 1,000 SAR (GMC Yukon). Makkah to Madinah starts from 400 SAR (sedan) up to 1,000 SAR (GMC Yukon). WhatsApp us your route, date, and passenger count for a fixed quote."
+            answer: "Price depends on the route, vehicle, and passenger count. Jeddah Airport to Makkah starts from 300 SAR (sedan) up to 600 SAR (GMC Yukon). Makkah to Madinah starts from 400 SAR (sedan) up to 800 SAR (Toyota Hiace). WhatsApp us your route, date, and passenger count for a fixed quote."
         },
         {
             question: "How much is a Toyota Hiace for Makkah to Madinah?",

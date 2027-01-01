@@ -269,7 +269,7 @@ export default function WhyVisitAlBaladPage() {
                             </thead>
                             <tbody className="divide-y divide-gray-100">
                                 {[
-                                    { from: 'Jeddah Airport (JED) Terminal 1', dist: '28 km', time: '35–45 min', price: 'SAR 80 / SAR 150' },
+                                    { from: 'Jeddah Airport (JED) Terminal 1', dist: '28 km', time: '35–45 min', price: 'SAR 150 / SUV SAR 250' },
                                     { from: 'Jeddah Corniche (Central Hotel Strip)', dist: '8 km', time: '15–20 min', price: 'SAR 40 / SAR 80' },
                                     { from: 'Jeddah Islamic Port', dist: '3 km', time: '10 min', price: 'SAR 30 / SAR 60' },
                                     { from: 'Makkah Al Haram Hotels', dist: '85 km', time: '55 min', price: 'SAR 300 / SAR 600' },

@@ -56,7 +56,7 @@ const faqJsonLd = {
             name: 'How much is a taxi from Tabuk Airport to city centre?',
             acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'A pre-booked private transfer from Tabuk Airport to the city centre costs SAR 60–100 depending on the vehicle. Uber or Careem rides, when available, cost SAR 35–60. There are no metered taxis at TUU.',
+                text: 'A pre-booked private transfer from Tabuk Airport to the city centre costs SAR 150 in a sedan or SAR 250 in an SUV. Uber or Careem rides, when available, cost SAR 35–60. There are no metered taxis at TUU.',
             },
         },
         {
@@ -79,11 +79,11 @@ const faqJsonLd = {
 };
 
 const hotels = [
-    { name: 'Shaza Tabuk', area: 'City centre', dist: '13 km', time: '15 min', price: 'SAR 70–100' },
-    { name: 'Radisson Blu Tabuk', area: 'City centre', dist: '14 km', time: '18 min', price: 'SAR 75–105' },
-    { name: 'Movenpick Tabuk', area: 'North Tabuk', dist: '16 km', time: '20 min', price: 'SAR 80–110' },
-    { name: 'Tabuk Park Hotel', area: 'City centre', dist: '13 km', time: '15 min', price: 'SAR 65–90' },
-    { name: 'Al Marwa Hotel', area: 'South Tabuk', dist: '18 km', time: '22 min', price: 'SAR 85–115' },
+    { name: 'Shaza Tabuk', area: 'City centre', dist: '13 km', time: '15 min', price: 'SAR 150 / SUV 250' },
+    { name: 'Radisson Blu Tabuk', area: 'City centre', dist: '14 km', time: '18 min', price: 'SAR 150 / SUV 250' },
+    { name: 'Movenpick Tabuk', area: 'North Tabuk', dist: '16 km', time: '20 min', price: 'SAR 150 / SUV 250' },
+    { name: 'Tabuk Park Hotel', area: 'City centre', dist: '13 km', time: '15 min', price: 'SAR 150 / SUV 250' },
+    { name: 'Al Marwa Hotel', area: 'South Tabuk', dist: '18 km', time: '22 min', price: 'SAR 150 / SUV 250' },
 ];
 
 export default function TabukAirportToCityPage() {
@@ -107,7 +107,7 @@ export default function TabukAirportToCityPage() {
                     <ul className="space-y-1 text-sm">
                         <li>📍 <strong>Distance:</strong> 14 km from TUU to city centre</li>
                         <li>⏱ <strong>Travel time:</strong> 15–20 minutes</li>
-                        <li>💰 <strong>Pre-booked transfer:</strong> SAR 60–100</li>
+                        <li>💰 <strong>Pre-booked transfer:</strong> SAR 150 / SUV 250</li>
                         <li>📱 <strong>Uber/Careem:</strong> Available but inconsistent at airport</li>
                         <li>🚌 <strong>Public bus:</strong> Does not exist on this route</li>
                     </ul>
@@ -119,7 +119,7 @@ export default function TabukAirportToCityPage() {
                         {[
                             { value: '14 km', label: 'Airport to city' },
                             { value: '15–20 min', label: 'Drive time' },
-                            { value: 'SAR 60–100', label: 'Transfer price' },
+                            { value: 'SAR 150 / SUV 250', label: 'Transfer price' },
                         ].map((s) => (
                             <div key={s.label} className="bg-muted rounded-lg p-4 text-center">
                                 <div className="text-lg font-bold text-primary">{s.value}</div>
@@ -145,7 +145,7 @@ export default function TabukAirportToCityPage() {
                             <tbody>
                                 <tr className="bg-green-50">
                                     <td className="border px-3 py-2 font-medium">Pre-booked private transfer</td>
-                                    <td className="border px-3 py-2">SAR 60–100</td>
+                                    <td className="border px-3 py-2">SAR 150 / SUV 250</td>
                                     <td className="border px-3 py-2">0 min (driver waiting)</td>
                                     <td className="border px-3 py-2 text-green-700 font-medium">Excellent</td>
                                 </tr>
@@ -251,7 +251,7 @@ export default function TabukAirportToCityPage() {
                             },
                             {
                                 q: 'How much is a taxi from Tabuk Airport to city centre?',
-                                a: 'A pre-booked private transfer from Tabuk Airport to the city centre costs SAR 60–100 depending on the vehicle. Uber or Careem rides, when available, cost SAR 35–60. There are no metered taxis at TUU.',
+                                a: 'A pre-booked private transfer from Tabuk Airport to the city centre costs SAR 150 in a sedan or SAR 250 in an SUV. Uber or Careem rides, when available, cost SAR 35–60. There are no metered taxis at TUU.',
                             },
                             {
                                 q: 'Is there a bus from Tabuk Airport to the city?',

@@ -73,7 +73,7 @@ const faqSchema = {
             name: 'How do I get to the Jeddah Corniche from the airport?',
             acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'King Abdulaziz International Airport (JED) is approximately 25–30 km north of the Central Corniche. A pre-booked private taxi costs SAR 80–120 and takes 30–40 minutes. Uber and Careem also operate the route. Ask to be dropped at "Al-Hamra Corniche" or "Jeddah Corniche, King Fahd Fountain area" for the best starting point.',
+                text: 'King Abdulaziz International Airport (JED) is approximately 25–30 km north of the Central Corniche. A pre-booked private taxi costs SAR 150 in a sedan or SAR 250 in an SUV and takes 30–40 minutes. Uber and Careem also operate the route. Ask to be dropped at "Al-Hamra Corniche" or "Jeddah Corniche, King Fahd Fountain area" for the best starting point.',
             },
         },
     ],
@@ -521,7 +521,7 @@ export default function JeddahCornicheGuidePage() {
                             {
                                 title: '✅ Private Taxi / Chauffeur (Best Option)',
                                 highlight: true,
-                                content: 'The most comfortable and reliable option. Tell your driver to drop you at "Al-Hamra Corniche" (for the central section near the King Fahd Fountain) or "Jeddah Waterfront" (for the northern luxury section). Fixed-rate transfers from KAIA Airport to the Corniche cost SAR 80–120. Book via WhatsApp for a confirmed rate.',
+                                content: 'The most comfortable and reliable option. Tell your driver to drop you at "Al-Hamra Corniche" (for the central section near the King Fahd Fountain) or "Jeddah Waterfront" (for the northern luxury section). Fixed-rate transfers from KAIA Airport to the Corniche cost SAR 150 in a sedan or SAR 250 in an SUV. Book via WhatsApp for a confirmed rate.',
                             },
                             {
                                 title: '📱 Uber & Careem',
@@ -564,7 +564,7 @@ export default function JeddahCornicheGuidePage() {
                                 </thead>
                                 <tbody className="divide-y divide-gray-100">
                                     {[
-                                        { from: 'KAIA Airport (JED)', dist: '25–30 km', time: '30–40 min', price: 'SAR 80–120' },
+                                        { from: 'KAIA Airport (JED)', dist: '25–30 km', time: '30–40 min', price: 'SAR 150 / SUV 250' },
                                         { from: 'Al Balad (Historic Jeddah)', dist: '3–5 km', time: '10–15 min', price: 'SAR 25–40' },
                                         { from: 'Mall of Arabia', dist: '8–12 km', time: '15–25 min', price: 'SAR 35–55' },
                                         { from: 'Jeddah Islamic Port', dist: '5 km', time: '15 min', price: 'SAR 30–45' },

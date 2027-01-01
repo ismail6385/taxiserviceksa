@@ -81,7 +81,7 @@ export default function AlUlaPage() {
         },
         {
             question: "How much does a taxi cost from AlUla Airport to hotels?",
-            answer: "Taxi rates from AlUla Airport to AlUla city hotels start from SAR 100. Pricing depends on vehicle type (sedan, 4x4 SUV) and resort location. Fares are fixed with no surge charges."
+            answer: "Taxi rates from AlUla Airport to AlUla city hotels are SAR 150 in a sedan or SAR 250 in an SUV, one way. Fares are fixed with no surge charges."
         },
         {
             question: "Can I Request a quote for a taxi from AlUla to Khaybar Fort for historical tours?",

@@ -88,7 +88,7 @@ export default function JeddahAirportToMakkahPageUr() {
                             {
                                 question: "ٹیکسی کا کرایہ کتنا ہے؟",
                                 shortAnswer: "300 ریال سے۔",
-                                detailedAnswer: "سیڈان کار کا فکسڈ ریٹ 300 ریال سے شروع ہوتا ہے۔ بڑی فیملی کار (GMC) 1,000 ریال سے ہے۔ اس میں انتظار اور فیول شامل ہے۔",
+                                detailedAnswer: "سیڈان کار کا فکسڈ ریٹ 300 ریال سے شروع ہوتا ہے۔ بڑی فیملی کار (GMC) 600 ریال سے ہے۔ اس میں انتظار اور فیول شامل ہے۔",
                                 perspectives: [
                                     {
                                         role: "موازنہ",

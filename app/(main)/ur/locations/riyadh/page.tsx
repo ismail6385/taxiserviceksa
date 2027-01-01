@@ -370,7 +370,7 @@ export default function RiyadhPageUrdu() {
                             faqs={[
                                 {
                                     question: "کنگ خالد ایئرپورٹ سے اولایا کا سفر کتنا مہنگا ہے؟",
-                                    shortAnswer: "120 - 180 ریال (فکسڈ)",
+                                    shortAnswer: "سیڈان 150 ریال، ایس یو وی 250 ریال (فکسڈ)",
                                     detailedAnswer: "ہماری سروس کے تحت کرایہ پہلے سے طے شدہ ہوتا ہے، جس میں ٹریفک جام یا دیگر وجوہات پر اضافی چارجز نہیں لیے جاتے۔",
                                     perspectives: [
                                         { role: "بزنس", icon: "CheckCircle2", insight: "کارپوریٹ رسید فورا فراہم کی جاتی ہے۔" }

@@ -37,7 +37,7 @@ const faqs = [
     },
     {
         question: 'What is the price of an airport transfer to a Corniche hotel?',
-        answer: 'Fixed-price transfers from King Abdulaziz International Airport (JED) to Jeddah Corniche hotels start from SAR 80–120 depending on the vehicle class. All rates are agreed before travel with no extra charges for flight delays.',
+        answer: 'Fixed-price transfers from King Abdulaziz International Airport (JED) to Jeddah Corniche hotels are SAR 150 in a sedan or SAR 250 in an SUV, one way. All rates are agreed before travel with no extra charges for flight delays.',
     },
     {
         question: 'Do you offer full-day chauffeur hire from Corniche hotels?',
@@ -53,7 +53,7 @@ const serviceSchema = {
     provider: { '@type': 'Organization', name: 'Taxi Service KSA', url: 'https://taxiserviceksa.com', telephone: '+966575806733' },
     areaServed: { '@type': 'City', name: 'Jeddah' },
     description: 'Luxury hotel taxi and chauffeur transfers along the Jeddah Corniche for premium hotel guests.',
-    offers: { '@type': 'Offer', priceCurrency: 'SAR', price: '80', availability: 'https://schema.org/InStock' },
+    offers: { '@type': 'Offer', priceCurrency: 'SAR', price: '150', availability: 'https://schema.org/InStock' },
 };
 
 export default function JeddahCornicheHotelTaxiPage() {

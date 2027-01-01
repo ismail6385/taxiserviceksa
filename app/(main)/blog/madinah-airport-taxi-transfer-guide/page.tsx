@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 const faqSchema = {
     '@context': 'https://schema.org', '@type': 'FAQPage',
     mainEntity: [
-        { '@type': 'Question', name: 'How much is a taxi from Madinah Airport to the Haram / Central Area?', acceptedAnswer: { '@type': 'Answer', text: 'Official airport taxis charge flat rates or metered fares ranging from SAR 70 to SAR 120 (approx. $19 to $32 USD) for a standard sedan to the Haram area. Private pre-booked transfers are usually between SAR 100 and SAR 150, offering a meet-and-greet service and fixed pricing.' } },
+        { '@type': 'Question', name: 'How much is a taxi from Madinah Airport to the Haram / Central Area?', acceptedAnswer: { '@type': 'Answer', text: 'Official airport taxis charge flat rates or metered fares ranging from SAR 70 to SAR 120 (approx. $19 to $32 USD) for a standard sedan to the Haram area. Private pre-booked transfers are SAR 150 in a sedan and SAR 250 in an SUV, offering a meet-and-greet service and fixed pricing.' } },
         { '@type': 'Question', name: 'Is Uber or Careem available at Madinah Airport?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, ride-hailing apps like Uber, Careem, and Kaiian operate at Madinah Airport (MED). However, there can be long pickup wait times and surge pricing during peak arrival hours. A pre-booked private transfer avoids these hassles.' } },
         { '@type': 'Question', name: 'How far is Madinah Airport from Masjid an-Nabawi?', acceptedAnswer: { '@type': 'Answer', text: 'Prince Mohammad Bin Abdulaziz International Airport (MED) is located about 15 to 20 km northeast of Masjid an-Nabawi. Depending on traffic, the drive takes around 20 to 25 minutes.' } },
     ],
@@ -23,7 +23,7 @@ const faqSchema = {
 
 export default function MadinahAirportTaxiGuidePage() {
     const transitOptions = [
-        { name: '🚖 Pre-Booked Private Transfer', cost: 'SAR 100 - 150', wait: 'Zero minutes', pros: 'Meet-and-greet at arrival gate, fixed price, clean family cars/SUVs, luggage support.' },
+        { name: '🚖 Pre-Booked Private Transfer', cost: 'Sedan SAR 150 · SUV SAR 250', wait: 'Zero minutes', pros: 'Meet-and-greet at arrival gate, fixed price, clean family cars/SUVs, luggage support.' },
         { name: '🚕 Regular Airport Taxi', cost: 'SAR 70 - 120', wait: '5 - 20 minutes', pros: 'Available 24/7 at the taxi ranks outside terminal arrivals.' },
         { name: '📱 Ride-Hailing Apps (Uber/Careem)', cost: 'SAR 60 - 95', wait: '10 - 25 minutes', pros: 'Convenient to order via app; may have high demand surge prices.' },
         { name: '🚌 Airport Shuttle Bus', cost: 'SAR 10 - 15', wait: '30 - 60 minutes', pros: 'Cheapest option; drops off at selected points near Haram area.' },

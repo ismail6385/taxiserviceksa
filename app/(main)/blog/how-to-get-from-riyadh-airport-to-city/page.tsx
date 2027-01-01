@@ -50,7 +50,7 @@ const faqSchema = {
             name: 'How much does a taxi from Riyadh airport to city cost?',
             acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'A pre-booked private transfer from RUH Airport to Riyadh city centre costs approximately SAR 120–180 in a Toyota Camry. Uber and Careem typically charge SAR 80–150 but surge pricing applies during peak hours and Ramadan. Airport taxi stands charge metered fares that can exceed SAR 200.',
+                text: 'A pre-booked private transfer from RUH Airport to Riyadh city centre costs SAR 150 in a sedan or SAR 250 in an SUV. Uber and Careem typically charge SAR 80–150 but surge pricing applies during peak hours and Ramadan. Airport taxi stands charge metered fares that can exceed SAR 200.',
             },
         },
         {
@@ -76,7 +76,7 @@ export default function RiyadhAirportToCityGuide() {
     const options = [
         {
             title: 'Pre-Booked Private Transfer',
-            cost: 'SAR 120–180',
+            cost: 'Sedan SAR 150 · SUV SAR 250',
             time: '30–45 min',
             badge: 'Recommended',
             badgeColor: 'bg-emerald-600',
@@ -171,7 +171,7 @@ export default function RiyadhAirportToCityGuide() {
                     {/* TL;DR AEO block */}
                     <div className="bg-white/10 rounded-2xl p-5 text-left text-sm border border-white/20 tldr-summary">
                         <p className="font-bold text-white mb-2 flex items-center gap-2"><Plane className="w-4 h-4" /> Quick Answer</p>
-                        <p className="text-gray-300">The fastest and most reliable way from RUH Airport to Riyadh city is a <strong className="text-white">pre-booked private transfer</strong> — driver meets you at arrivals, fixed rate SAR 120–180, 30–45 minutes. Uber is available but surges at peak hours. There is no metro or direct bus to the airport.</p>
+                        <p className="text-gray-300">The fastest and most reliable way from RUH Airport to Riyadh city is a <strong className="text-white">pre-booked private transfer</strong> — driver meets you at arrivals, fixed rate SAR 150 (SUV SAR 250), 30–45 minutes. Uber is available but surges at peak hours. There is no metro or direct bus to the airport.</p>
                     </div>
                 </div>
             </section>

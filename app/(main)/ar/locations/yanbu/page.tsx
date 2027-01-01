@@ -81,7 +81,7 @@ export default function YanbuPage() {
         },
         {
             question: "How much does a taxi cost from Yanbu Airport to hotels?",
-            answer: "Taxi rates from Yanbu Airport to Yanbu city hotels start from SAR 60. Pricing depends on vehicle type (sedan, SUV, or van) and destination (city center, industrial area, or waterfront). Fares are fixed with no hidden charges."
+            answer: "Taxi rates from Yanbu Airport to Yanbu city hotels are SAR 150 in a sedan or SAR 250 in an SUV, one way. Fares are fixed with no hidden charges."
         },
         {
             question: "Can I Request a quote for a taxi from Yanbu to Madinah for pilgrimage?",

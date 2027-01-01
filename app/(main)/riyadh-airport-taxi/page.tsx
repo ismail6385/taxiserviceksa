@@ -121,7 +121,7 @@ export default function RiyadhAirportTaxiPage() {
         },
         {
             question: 'What is the price of a driver for tourists from Riyadh Airport?',
-            answer: 'Private driver rates from RUH Airport depend on the destination, vehicle type, and duration. A standard transfer to Riyadh city centre in a Toyota Camry is approximately SAR 120–180. A GMC Yukon XL for families costs more. Full-day tourist driver packages are also available. Contact us via WhatsApp for a fixed-price quote before your arrival.',
+            answer: 'Private driver rates from RUH Airport depend on the destination, vehicle type, and duration. A transfer to Riyadh city centre is SAR 150 in a sedan (Toyota Camry) and SAR 250 in an SUV (GMC Yukon XL), one way. Full-day tourist driver packages are also available. Contact us via WhatsApp for a fixed-price quote before your arrival.',
         },
         {
             question: 'Is there a personal driver service at King Khalid International Airport?',

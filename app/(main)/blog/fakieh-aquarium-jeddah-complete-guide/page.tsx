@@ -228,7 +228,7 @@ export default function FakiehAquariumGuidePage() {
                                 </thead>
                                 <tbody className="divide-y divide-gray-100">
                                     {[
-                                        { from: 'Jeddah Airport (JED)', dist: '20 km', time: '25 min', price: 'SAR 80 / SAR 150' },
+                                        { from: 'Jeddah Airport (JED)', dist: '20 km', time: '25 min', price: 'SAR 150 / SUV SAR 250' },
                                         { from: 'Jeddah Hilton / Corniche Hotels', dist: '3 km', time: '5–10 min', price: 'SAR 40 / SAR 80' },
                                         { from: 'Al Balad (Historic Old Town)', dist: '18 km', time: '25 min', price: 'SAR 60 / SAR 120' },
                                         { from: 'Makkah Al Haram Hotels', dist: '90 km', time: '65 min', price: 'SAR 300 / SAR 600' },

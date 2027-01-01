@@ -42,7 +42,7 @@ const faqSchema = {
             name: 'How much does a taxi from Riyadh airport to city centre cost?',
             acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'A pre-booked private transfer from King Khalid International Airport (RUH) to Riyadh city centre costs approximately SAR 120–180 in a Toyota Camry. Uber and Careem typically charge SAR 80–150 but add surge pricing during peak hours. Airport metered taxis cost SAR 150–250 depending on destination.',
+                text: 'A pre-booked private transfer from King Khalid International Airport (RUH) to Riyadh city centre costs SAR 150 in a sedan (Toyota Camry) or SAR 250 in an SUV (GMC Yukon XL). Uber and Careem typically charge SAR 80–150 but add surge pricing during peak hours. Airport metered taxis cost SAR 150–250 depending on destination.',
             },
         },
         {
@@ -50,7 +50,7 @@ const faqSchema = {
             name: 'Is there a fixed-price taxi from Riyadh airport?',
             acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'Yes. Pre-booked private transfer services like Taxi Service KSA offer fixed rates from RUH Airport — no meter, no surge, price agreed before you land. SAR 120–180 to city centre, SAR 500–800 for a GMC Yukon XL for families.',
+                text: 'Yes. Pre-booked private transfer services like Taxi Service KSA offer fixed rates from RUH Airport — no meter, no surge, price agreed before you land. SAR 150 to city centre in a sedan, SAR 250 in a GMC Yukon XL for families.',
             },
         },
         {
@@ -74,18 +74,18 @@ const faqSchema = {
 
 export default function RiyadhAirportTaxiFarePage() {
     const fares = [
-        { dest: 'Riyadh City Centre / Al Olaya', dist: '35 km', private: 'SAR 120–180', uber: 'SAR 80–150', metered: 'SAR 150–220', time: '30–45 min' },
-        { dest: 'KAFD (Financial District)', dist: '28 km', private: 'SAR 110–160', uber: 'SAR 75–130', metered: 'SAR 130–200', time: '25–35 min' },
-        { dest: 'Diplomatic Quarter', dist: '30 km', private: 'SAR 110–165', uber: 'SAR 78–135', metered: 'SAR 135–200', time: '25–35 min' },
-        { dest: 'Four Seasons / Ritz-Carlton', dist: '32 km', private: 'SAR 115–175', uber: 'SAR 80–140', metered: 'SAR 140–210', time: '28–40 min' },
-        { dest: 'Diriyah Heritage Site', dist: '22 km', private: 'SAR 90–130', uber: 'SAR 60–100', metered: 'SAR 100–160', time: '20–30 min' },
+        { dest: 'Riyadh City Centre / Al Olaya', dist: '35 km', private: 'SAR 150 / SUV 250', uber: 'SAR 80–150', metered: 'SAR 150–220', time: '30–45 min' },
+        { dest: 'KAFD (Financial District)', dist: '28 km', private: 'SAR 150 / SUV 250', uber: 'SAR 75–130', metered: 'SAR 130–200', time: '25–35 min' },
+        { dest: 'Diplomatic Quarter', dist: '30 km', private: 'SAR 150 / SUV 250', uber: 'SAR 78–135', metered: 'SAR 135–200', time: '25–35 min' },
+        { dest: 'Four Seasons / Ritz-Carlton', dist: '32 km', private: 'SAR 150 / SUV 250', uber: 'SAR 80–140', metered: 'SAR 140–210', time: '28–40 min' },
+        { dest: 'Diriyah Heritage Site', dist: '22 km', private: 'SAR 150 / SUV 250', uber: 'SAR 60–100', metered: 'SAR 100–160', time: '20–30 min' },
         { dest: 'Jeddah (intercity)', dist: '950 km', private: 'SAR 1,200–1,800', uber: 'N/A', metered: 'N/A', time: '9–10 hrs' },
     ];
 
     const vehiclePrices = [
-        { vehicle: 'Toyota Camry', pax: '1–3', bags: '2', price: 'SAR 120–180', note: 'Most affordable, solo/couple' },
+        { vehicle: 'Toyota Camry', pax: '1–3', bags: '2', price: 'SAR 150', note: 'Most affordable, solo/couple' },
         { vehicle: 'Genesis G80', pax: '1–3', bags: '2', price: 'SAR 180–250', note: 'Executive sedan' },
-        { vehicle: 'GMC Yukon XL', pax: '1–7', bags: '5', price: 'SAR 350–500', note: 'Families, groups' },
+        { vehicle: 'GMC Yukon XL', pax: '1–7', bags: '5', price: 'SAR 250', note: 'Families, groups' },
         { vehicle: 'Hyundai Staria VIP', pax: '1–7', bags: '4', price: 'SAR 300–450', note: 'Delegations, VIP families' },
         { vehicle: 'Toyota Hiace (van)', pax: '1–11', bags: '16', price: 'SAR 450–650', note: 'Large groups, tours' },
         { vehicle: 'Cadillac Escalade', pax: '1–6', bags: '4', price: 'SAR 500–750', note: 'Royal/diplomatic arrivals' },
@@ -110,7 +110,7 @@ export default function RiyadhAirportTaxiFarePage() {
                     </p>
                     <div className="bg-white/10 rounded-2xl p-5 text-left text-sm border border-white/20 tldr-summary">
                         <p className="font-bold text-white mb-2">Quick Answer</p>
-                        <p className="text-gray-300">Pre-booked private transfer: <strong className="text-white">SAR 120–180</strong> to city centre (fixed, no surge). Uber: <strong className="text-white">SAR 80–150</strong> off-peak, up to SAR 300+ with surge. Metered airport taxi: <strong className="text-white">SAR 150–250</strong>. Distance from airport to city: <strong className="text-white">35 km, 30–45 minutes</strong>.</p>
+                        <p className="text-gray-300">Pre-booked private transfer: <strong className="text-white">SAR 150 sedan, SAR 250 SUV</strong> to city centre (fixed, no surge). Uber: <strong className="text-white">SAR 80–150</strong> off-peak, up to SAR 300+ with surge. Metered airport taxi: <strong className="text-white">SAR 150–250</strong>. Distance from airport to city: <strong className="text-white">35 km, 30–45 minutes</strong>.</p>
                     </div>
                 </div>
             </section>

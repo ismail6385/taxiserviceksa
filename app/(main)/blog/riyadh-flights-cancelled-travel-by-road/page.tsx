@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 const faqs = [
     { q: 'Can I drive from Riyadh to Dubai if my flight is cancelled?', a: 'Yes. Dubai is about 990–1,000 km by road via the Al Batha / Al Ghuwaifat border, roughly 9–10 hours of driving plus border time. Every passenger needs permission to enter the UAE.' },
     { q: 'Which is closer to Riyadh: Doha, Abu Dhabi or Dubai?', a: 'Doha, at about 600 km. Abu Dhabi is about 850–900 km and Dubai about 990–1,000 km.' },
-    { q: 'How much does a private car from Riyadh to Doha, Dubai or Abu Dhabi cost?', a: 'With us: Doha 1,500 SAR (Standard SUV) or 2,500 SAR (GMC). Dubai and Abu Dhabi: Sedan 3,500 SAR, Toyota Fortuner 3,800 SAR, GMC Yukon/Tahoe 4,500 SAR. Prices are one way, per vehicle.' },
+    { q: 'How much does a private car from Riyadh to Doha, Dubai or Abu Dhabi cost?', a: 'With us: Doha 3,000 SAR (GMC SUV). Dubai and Abu Dhabi: Sedan 3,500 SAR, Toyota Fortuner 3,800 SAR, GMC Yukon/Tahoe 4,500 SAR. Prices are one way, per vehicle.' },
     { q: 'Is it better to fly from Dammam instead?', a: 'Dammam is the closest airport, about 4 hours away, and needs no visa. It only helps if your airline is operating from Dammam, since some carriers have paused Dammam flights as well.' },
     { q: 'How early should I leave Riyadh?', a: 'Add the driving time, a margin for the border, at least one stop and your airline’s check-in time, then work back from departure. For Dubai or Abu Dhabi that often means leaving the night before a morning flight.' },
 ];
@@ -47,7 +47,7 @@ export default function Page() {
                     </thead>
                     <tbody className="divide-y divide-black/10">
                         {[
-                            ['Doha (DOH)', '≈ 600 km', '6–8 h', 'Salwa / Abu Samra', 'SUV 1,500 · GMC 2,500 SAR'],
+                            ['Doha (DOH)', '≈ 600 km', '6–8 h', 'Salwa / Abu Samra', 'GMC 3,000 SAR'],
                             ['Abu Dhabi (AUH)', '≈ 850–900 km', '8–9 h', 'Al Batha / Al Ghuwaifat', 'From 3,500 SAR'],
                             ['Dubai (DXB)', '≈ 990–1,000 km', '9–10 h', 'Al Batha / Al Ghuwaifat', 'From 3,500 SAR'],
                             ['Dammam (DMM)', '≈ 400 km', '≈ 4 h', 'None', 'From 1,000 SAR'],

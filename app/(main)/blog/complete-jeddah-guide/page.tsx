@@ -49,7 +49,7 @@ const faqSchema = {
             name: 'How do I get from Jeddah Airport to the city?',
             acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'The best and most reliable way is a pre-booked private taxi or chauffeur service. Ride-hailing apps like Uber and Careem operate in Jeddah but surge pricing during peak pilgrimage seasons can be very high. A fixed-rate private transfer from King Abdulaziz International Airport (JED) to Jeddah city hotels costs from SAR 80–120 (~$21–32 USD) and is available 24/7.',
+                text: 'The best and most reliable way is a pre-booked private taxi or chauffeur service. Ride-hailing apps like Uber and Careem operate in Jeddah but surge pricing during peak pilgrimage seasons can be very high. A fixed-rate private transfer from King Abdulaziz International Airport (JED) to Jeddah city hotels costs SAR 150 in a sedan or SAR 250 in an SUV (~$40 / $67 USD) and is available 24/7.',
             },
         },
         {
@@ -530,10 +530,10 @@ export default function JeddahCompleteBlogPage() {
                                 </thead>
                                 <tbody className="divide-y divide-gray-100">
                                     {[
-                                        { dest: 'KAIA Airport → City Center', dist: '25 km', time: '30–40 min', price: 'SAR 80–120' },
+                                        { dest: 'KAIA Airport → City Center', dist: '25 km', time: '30–40 min', price: 'SAR 150 / SUV 250' },
                                         { dest: 'Jeddah → Makkah Al Haram', dist: '85 km', time: '55–75 min', price: 'SAR 300–600' },
                                         { dest: 'Jeddah → Madinah', dist: '420 km', time: '4 hrs', price: 'SAR 600–800' },
-                                        { dest: 'Jeddah → Riyadh', dist: '950 km', time: '9 hrs', price: 'SAR 1,500+' },
+                                        { dest: 'Jeddah → Riyadh', dist: '950 km', time: '9 hrs', price: 'SAR 1,400+' },
                                         { dest: 'Jeddah → KAEC', dist: '100 km', time: '1 hr 15 min', price: 'SAR 200–280' },
                                         { dest: 'Jeddah Port → Makkah', dist: '85 km', time: '1 hr', price: 'SAR 300–600' },
                                     ].map((row, i) => (
