@@ -65,7 +65,7 @@ const faqSchema = {
             name: 'What is the best way to get around Jeddah\'s attractions?',
             acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'The best way to see Jeddah\'s attractions is with a pre-booked private driver or chauffeur. Jeddah is a large, car-centric city and distances between attractions can be 10–25 km. A full-day private driver starting from your hotel costs from SAR 350–500 and eliminates the need to navigate traffic, find parking, or rely on surge-priced ride-hailing apps.',
+                text: 'The best way to see Jeddah\'s attractions is with a pre-booked private driver or chauffeur. Jeddah is a large, car-centric city and distances between attractions can be 10–25 km. A full-day private driver starting from your hotel costs SAR 800 in a sedan or SAR 1,040 in an SUV for 8 hours and eliminates the need to navigate traffic, find parking, or rely on surge-priced ride-hailing apps.',
             },
         },
         {

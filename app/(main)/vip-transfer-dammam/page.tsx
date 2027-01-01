@@ -48,7 +48,7 @@ const faqs = [
     },
     {
         question: 'Can I get a private car from Dammam to Bahrain?',
-        answer: 'Yes. We provide private car service from Dammam to Bahrain via the King Fahd Causeway (approximately 40 km). Our drivers handle all causeway paperwork. Single-trip pricing starts from SAR 200. This service is popular for business travelers and weekend trips. GCC residents only — valid visa/permit required.',
+        answer: 'Yes. We provide private car service from Dammam to Bahrain via the King Fahd Causeway (approximately 40 km). Our drivers handle all causeway paperwork. Single-trip pricing starts from SAR 450 for a sedan, causeway toll included. This service is popular for business travelers and weekend trips. GCC residents only — valid visa/permit required.',
     },
     {
         question: 'Is there a taxi from Dammam to Jubail?',
@@ -128,11 +128,11 @@ export default function VipTransferDammamPage() {
                     <div className="grid md:grid-cols-2 gap-4">
                         {[
                             { icon: '✈️', title: 'KKIA Airport (DMM)', desc: 'Meet & greet at King Fahd International Airport. 24/7.', price: 'From SAR 80' },
-                            { icon: '🌉', title: 'Dammam to Bahrain', desc: 'King Fahd Causeway crossing. Driver handles paperwork.', price: 'From SAR 200' },
+                            { icon: '🌉', title: 'Dammam to Bahrain', desc: 'King Fahd Causeway crossing. Driver handles paperwork.', price: 'From SAR 450' },
                             { icon: '🏭', title: 'Jubail Industrial City', desc: 'Corporate transfers for aramco contractors & executives.', price: 'From SAR 180' },
                             { icon: '🏢', title: 'Corporate Monthly', desc: 'Fixed monthly packages for Aramco & SABIC employees.', price: 'Custom quote' },
-                            { icon: '🌆', title: 'City Tours', desc: 'Al Khobar Corniche, Dhahran, Half Moon Bay.', price: 'From SAR 200/day' },
-                            { icon: '🚗', title: 'Intercity to Riyadh', desc: 'Dammam to Riyadh direct. 400 km, ~4 hours.', price: 'From SAR 400' },
+                            { icon: '🌆', title: 'City Tours', desc: 'Al Khobar Corniche, Dhahran, Half Moon Bay.', price: 'Sedan SAR 100/hr · SUV SAR 130/hr' },
+                            { icon: '🚗', title: 'Intercity to Riyadh', desc: 'Dammam to Riyadh direct. 400 km, ~4 hours.', price: 'From SAR 1,000' },
                         ].map((s) => (
                             <div key={s.title} className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:border-blue-300 transition-all">
                                 <span className="text-2xl mb-3 block">{s.icon}</span>

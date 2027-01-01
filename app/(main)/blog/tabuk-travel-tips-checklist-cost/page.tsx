@@ -37,7 +37,7 @@ export default function TabukTipsChecklistPage() {
         { item: 'Luxury beach resort (per night)', cost: 'SAR 1,200+' },
         { item: 'Local meal (cafeteria)', cost: 'SAR 15 - 35' },
         { item: 'Restaurant dinner', cost: 'SAR 60 - 120' },
-        { item: 'Private taxi (full day)', cost: 'SAR 400 - 600' },
+        { item: 'Private taxi (full day)', cost: 'SAR 800 - 1,040' },
         { item: '4x4 rental (per day)', cost: 'SAR 250 - 450' },
     ];
 

@@ -58,7 +58,7 @@ const faqSchema = {
             name: 'Is it cheaper to rent a car or hire a private driver in Saudi Arabia?',
             acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'For stays under 7 days, hiring a private driver is often cheaper when you factor in car rental (SAR 150–300/day), fuel (SAR 50–100/day), parking at hotels and malls (SAR 20–50/day), and the risk of fines. A full-day private driver costs SAR 450–600 all-inclusive with no parking stress. For longer stays (2+ weeks) with lots of independent driving, a rental car becomes cost-competitive.',
+                text: 'A rental car usually costs less per day, but a private driver is simpler for stays under 7 days. A rental means paying for the car (SAR 150–300/day), fuel (SAR 50–100/day), parking at hotels and malls (SAR 20–50/day), plus the risk of fines. A private driver costs SAR 100 per hour for a sedan or SAR 130 for an SUV (SAR 800 or SAR 1,040 for 8 hours), with fuel in the city included and no parking stress. For longer stays (2+ weeks) with lots of independent driving, a rental car makes more sense.',
             },
         },
         {
@@ -154,7 +154,7 @@ export default function ShouldIRentCarSaudiPage() {
         { item: 'Insurance excess', rental: 'SAR 2,000–5,000 risk', driver: 'Not your problem' },
         { item: 'Navigation stress', rental: 'High in Riyadh', driver: 'Zero' },
         { item: 'International Driving Permit', rental: 'Required', driver: 'Not needed' },
-        { item: 'Full-day (8–10 hrs, city)', rental: 'SAR 220–400 total', driver: 'SAR 450–600 fixed' },
+        { item: 'Full-day (8–10 hrs, city)', rental: 'SAR 220–400 total', driver: 'SAR 800–1,000 (sedan)' },
     ];
 
     return (

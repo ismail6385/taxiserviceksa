@@ -49,11 +49,11 @@ export default function Page() {
             </p>
             <h3>Jeddah (JED): more flights, a much longer drive</h3>
             <p>
-                Jeddah&apos;s King Abdulaziz International Airport has a very wide choice of flights to the subcontinent, and again no visa is needed. The catch is distance: about 950–1,000 km, a full day on the road. Private car from 1,000 SAR (sedan); the Hyundai Staria VIP at 1,600 SAR suits a family with a lot of luggage. <Link href="/routes/riyadh-to-jeddah-airport/">Riyadh to Jeddah Airport</Link>.
+                Jeddah&apos;s King Abdulaziz International Airport has a very wide choice of flights to the subcontinent, and again no visa is needed. The catch is distance: about 950–1,000 km, a full day on the road. Private car from 1,500 SAR (sedan); the Hyundai Staria VIP at 1,700 SAR suits a family with a lot of luggage. <Link href="/routes/riyadh-to-jeddah-airport/">Riyadh to Jeddah Airport</Link>.
             </p>
             <h3>Bahrain, Doha or Dubai: only if your visa allows</h3>
             <p>
-                These airports have many flights to India and Pakistan, but getting there means crossing an international border by road. Many Indian and Pakistani passport holders need a visa or entry permit for Bahrain, Qatar or the UAE; some Saudi residents qualify for easier entry depending on profession and nationality. If everyone in your group can enter, see <Link href="/routes/riyadh-bahrain/">Riyadh to Bahrain</Link> (SUV 2,000 SAR), <Link href="/blog/riyadh-to-doha-by-road-guide/">Riyadh to Doha</Link> (GMC 3,000 SAR) or <Link href="/blog/riyadh-to-dubai-airport-by-car/">Riyadh to Dubai Airport</Link> (from 3,500 SAR).
+                These airports have many flights to India and Pakistan, but getting there means crossing an international border by road. Many Indian and Pakistani passport holders need a visa or entry permit for Bahrain, Qatar or the UAE; some Saudi residents qualify for easier entry depending on profession and nationality. If everyone in your group can enter, see <Link href="/routes/riyadh-bahrain/">Riyadh to Bahrain</Link> (SUV 2,000 SAR), <Link href="/blog/riyadh-to-doha-by-road-guide/">Riyadh to Doha</Link> (from 1,500 SAR) or <Link href="/blog/riyadh-to-dubai-airport-by-car/">Riyadh to Dubai Airport</Link> (from 3,500 SAR).
             </p>
 
             <h2>Step 3: check your Saudi documents</h2>

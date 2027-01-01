@@ -140,7 +140,7 @@ export default function HowMuchAlUlaTripCost() {
                   ["Guided Tour", "SAR 100–150", "SAR 250–400", "SAR 600–1,200"],
                   ["Food (per day)", "SAR 50–80", "SAR 120–200", "SAR 300–600"],
                   ["Hot Air Balloon", "SAR 350–500", "SAR 500–700", "SAR 700+"],
-                  ["Private Taxi (full day)", "SAR 200–300", "SAR 300–450", "SAR 450–700"],
+                  ["Private Taxi (full day)", "SAR 800 (sedan, 8 hrs)", "SAR 800–1,000 (sedan)", "SAR 1,040–1,300 (SUV)"],
                   ["Flight (Riyadh–AlUla)", "SAR 180–300", "SAR 300–500", "SAR 600–2,000+"],
                 ].map(([cat, budget, mid, lux], i) => (
                   <tr key={i} className={i % 2 === 0 ? "bg-gray-50" : "bg-white"}>

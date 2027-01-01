@@ -241,7 +241,7 @@ export default function PrivateDriverVsUberRiyadhPage() {
                             {
                                 label: 'You have a full day visiting Diriyah, Al-Masmak, and Kingdom Tower',
                                 verdict: 'Private driver',
-                                reason: 'Three stops, 40+ km across the city. A full-day driver (SAR 450–600) waits at each site and drives to the next. With Uber you would book 6 separate rides, pay surge on several, and waste 30+ min waiting each time.',
+                                reason: 'Three stops, 40+ km across the city. A full-day driver (SAR 800–1,000 for a sedan, 8–10 hours) waits at each site and drives to the next. With Uber you would book 6 separate rides, pay surge on several, and waste 30+ min waiting each time.',
                                 color: 'bg-emerald-50 border-emerald-200',
                             },
                             {

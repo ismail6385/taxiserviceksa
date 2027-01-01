@@ -64,7 +64,7 @@ const faqJsonLd = {
             name: 'How much does a taxi cost in Tabuk?',
             acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'A city ride in Tabuk via Uber or Careem costs SAR 15–50 depending on distance. A pre-booked private driver for a half-day in the city costs SAR 150–250. Traditional metered taxis are rare in Tabuk — most transport is app-based or pre-booked.',
+                text: 'A city ride in Tabuk via Uber or Careem costs SAR 15–50 depending on distance. A pre-booked private driver for a half-day (4 hours) in the city costs SAR 400 in a sedan or SAR 520 in an SUV. Traditional metered taxis are rare in Tabuk — most transport is app-based or pre-booked.',
             },
         },
         {
@@ -165,8 +165,8 @@ export default function HowToGetAroundTabukPage() {
                             <h3 className="font-semibold mb-2">Private driver for the day</h3>
                             <p className="text-muted-foreground mb-2">If you want to visit multiple attractions without waiting for Uber each time, book a driver for a half-day or full day. Fixed price, English-speaking, driver waits between stops.</p>
                             <div className="grid grid-cols-2 gap-2 text-xs">
-                                <div className="bg-muted rounded p-2"><strong>Half day (4 hrs):</strong> SAR 150–200</div>
-                                <div className="bg-muted rounded p-2"><strong>Full day (8 hrs):</strong> SAR 250–350</div>
+                                <div className="bg-muted rounded p-2"><strong>Half day (4 hrs):</strong> Sedan SAR 400 · SUV SAR 520</div>
+                                <div className="bg-muted rounded p-2"><strong>Full day (8 hrs):</strong> Sedan SAR 800 · SUV SAR 1,040</div>
                             </div>
                         </div>
                     </div>
@@ -248,7 +248,7 @@ export default function HowToGetAroundTabukPage() {
                         {[
                             { q: 'Is Tabuk easy to get around as a tourist?', a: 'Tabuk is a spread-out city and not walkable for most sightseeing. You need transport for everything. Uber and Careem work for city rides. For the airport, long-distance routes (NEOM, AlUla), or night travel, a pre-booked private driver is more reliable. There is no metro or tram system.' },
                             { q: 'Is there public transport in Tabuk?', a: 'Tabuk has very limited public transport. There are some local bus routes but they are not practical for tourists — routes are limited, schedules are infrequent, and stops are not clearly marked in English. Most visitors rely on Uber, Careem, or pre-booked private drivers.' },
-                            { q: 'How much does a taxi cost in Tabuk?', a: 'A city ride in Tabuk via Uber or Careem costs SAR 15–50 depending on distance. A pre-booked private driver for a half-day in the city costs SAR 150–250. Traditional metered taxis are rare in Tabuk — most transport is app-based or pre-booked.' },
+                            { q: 'How much does a taxi cost in Tabuk?', a: 'A city ride in Tabuk via Uber or Careem costs SAR 15–50 depending on distance. A pre-booked private driver for a half-day (4 hours) in the city costs SAR 400 in a sedan or SAR 520 in an SUV. Traditional metered taxis are rare in Tabuk — most transport is app-based or pre-booked.' },
                             { q: 'Do I need a car to visit Tabuk?', a: 'You do not need your own car for Tabuk city sightseeing — Uber and Careem cover the main areas. However, if you plan to visit NEOM, AlUla, Haql, or any destination outside the city, you will need either a rental car (with international driving licence) or a private hired driver.' },
                         ].map((item, i) => (
                             <div key={i} className="border rounded-lg p-4">

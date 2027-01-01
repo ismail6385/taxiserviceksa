@@ -38,7 +38,7 @@ export const metadata: Metadata = {
 const faqs = [
     {
         question: 'How much does a private driver cost in Jeddah?',
-        answer: 'Private driver rates in Jeddah: half-day (4 hours) starts from SAR 250, full-day (8 hours) from SAR 400, and hourly hire from SAR 70–100/hour depending on the vehicle. Airport transfers have fixed one-way rates starting SAR 100. Corporate monthly packages are available. WhatsApp us for a custom quote for your specific needs.',
+        answer: 'Private driver rates in Jeddah: a sedan is SAR 100 per hour and an SUV is SAR 130 per hour. Half-day and full-day hire use the same hourly rate: 4 hours is SAR 400 (sedan) or SAR 520 (SUV), and 8 hours is SAR 800 (sedan) or SAR 1,040 (SUV). Airport transfers have fixed one-way rates starting SAR 100. Corporate monthly packages are available. WhatsApp us for a custom quote for your specific needs.',
     },
     {
         question: 'Can I hire a car with a driver for a whole day in Jeddah?',
@@ -64,11 +64,11 @@ const faqs = [
 
 const services = [
     { icon: '✈️', title: 'Airport Transfer', desc: 'Jeddah JED airport pickup & drop-off. Meet and greet, name sign, free wait.', price: 'From SAR 100' },
-    { icon: '🕐', title: 'Hourly Hire', desc: 'Flexible hourly hire — medical, shopping, meetings. Driver stays with you.', price: 'From SAR 70/hr' },
-    { icon: '🌅', title: 'Full-Day Hire', desc: '8 hours, unlimited stops. Perfect for tourism or business visits.', price: 'From SAR 400/day' },
+    { icon: '🕐', title: 'Hourly Hire', desc: 'Flexible hourly hire — medical, shopping, meetings. Driver stays with you.', price: 'Sedan SAR 100/hr · SUV SAR 130/hr' },
+    { icon: '🌅', title: 'Full-Day Hire', desc: '8 hours, unlimited stops. Perfect for tourism or business visits.', price: 'Sedan SAR 800 · SUV SAR 1,040' },
     { icon: '🕌', title: 'Jeddah to Makkah', desc: 'Direct transfer to Al Haram area hotels. Muslim-certified drivers.', price: 'From SAR 300' },
     { icon: '🏢', title: 'Corporate Travel', desc: 'Monthly packages for businesses. Invoice provided, fixed rates.', price: 'Custom quote' },
-    { icon: '🚗', title: 'Intercity Transfer', desc: 'Jeddah to Riyadh, Madinah, Taif. Door-to-door.', price: 'From SAR 400' },
+    { icon: '🚗', title: 'Intercity Transfer', desc: 'Jeddah to Madinah from SAR 450, Riyadh from SAR 1,500. Taif on request. Door-to-door.', price: 'From SAR 450' },
 ];
 
 const serviceSchema = {
@@ -79,7 +79,7 @@ const serviceSchema = {
     provider: { '@type': 'Organization', name: 'Taxi Service KSA', url: 'https://taxiserviceksa.com', telephone: '+966575806733' },
     areaServed: { '@type': 'City', name: 'Jeddah' },
     description: 'VIP chauffeur and private driver service in Jeddah. Hourly hire, full-day tours, airport transfers, business travel. Luxury fleet.',
-    offers: { '@type': 'Offer', priceCurrency: 'SAR', price: '80', availability: 'https://schema.org/InStock' },
+    offers: { '@type': 'Offer', priceCurrency: 'SAR', price: '100', availability: 'https://schema.org/InStock' },
 };
 
 export default function VipChauffeurJeddahPage() {

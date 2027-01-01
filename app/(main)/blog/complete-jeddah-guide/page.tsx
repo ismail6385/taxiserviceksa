@@ -533,7 +533,7 @@ export default function JeddahCompleteBlogPage() {
                                         { dest: 'KAIA Airport → City Center', dist: '25 km', time: '30–40 min', price: 'SAR 80–120' },
                                         { dest: 'Jeddah → Makkah Al Haram', dist: '85 km', time: '55–75 min', price: 'SAR 300–600' },
                                         { dest: 'Jeddah → Madinah', dist: '420 km', time: '4 hrs', price: 'SAR 600–800' },
-                                        { dest: 'Jeddah → Riyadh', dist: '950 km', time: '9 hrs', price: 'SAR 1,400+' },
+                                        { dest: 'Jeddah → Riyadh', dist: '950 km', time: '9 hrs', price: 'SAR 1,500+' },
                                         { dest: 'Jeddah → KAEC', dist: '100 km', time: '1 hr 15 min', price: 'SAR 200–280' },
                                         { dest: 'Jeddah Port → Makkah', dist: '85 km', time: '1 hr', price: 'SAR 300–600' },
                                     ].map((row, i) => (

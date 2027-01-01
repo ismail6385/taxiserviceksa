@@ -46,7 +46,7 @@ const faqs = [
     },
     {
         question: 'Is there a Ziyarat tour driver in Madinah?',
-        answer: 'Yes. We provide dedicated Ziyarat tour drivers in Madinah covering: Masjid Nabawi, Masjid Quba, Masjid Al-Qiblatayn, Uhud Mountain, Al-Baqi Cemetery, and the dates market. A half-day Ziyarat tour (4 hours) starts from SAR 250. Full-day (8 hours) with multiple sites from SAR 400.',
+        answer: 'Yes. We provide dedicated Ziyarat tour drivers in Madinah covering: Masjid Nabawi, Masjid Quba, Masjid Al-Qiblatayn, Uhud Mountain, Al-Baqi Cemetery, and the dates market. A half-day Ziyarat tour (3.5 hours) starts from SAR 250. A full day (8 hours) with multiple sites is from SAR 800 in a sedan.',
     },
     {
         question: 'Is there a taxi from Madinah Airport to Masjid Nabawi?',
@@ -54,7 +54,7 @@ const faqs = [
     },
     {
         question: 'Can I book a daily driver for my entire stay in Madinah?',
-        answer: 'Yes. Daily chauffeur packages in Madinah are available for 1, 3, or 7 days. Ideal for families or groups who want a dedicated driver throughout their Umrah or Ziyarat stay. The driver is assigned exclusively to your group and is available from Fajr to Isha. Packages start from SAR 500/day.',
+        answer: 'Yes. Daily chauffeur packages in Madinah are available for 1, 3, or 7 days. Ideal for families or groups who want a dedicated driver throughout their Umrah or Ziyarat stay. The driver is assigned exclusively to your group and is available from Fajr to Isha. The price follows the hourly rate: SAR 100 per hour for a sedan and SAR 130 per hour for an SUV, so an 8-hour day starts from SAR 800.',
     },
 ];
 
@@ -128,10 +128,10 @@ export default function PrivateTaxiMadinahPage() {
                         {[
                             { title: '✈️ Airport Transfer (MED)', desc: 'MED Airport to Masjid Nabawi hotels', price: 'From SAR 70', time: '15–25 min' },
                             { title: '🕌 Ziyarat Tour (Half Day)', desc: '3.5 hours — Nabawi, Quba, Uhud, Al-Baqi', price: 'From SAR 250', time: '3.5 hours' },
-                            { title: '🌟 Ziyarat Tour (Full Day)', desc: '8 hours — all major sites', price: 'From SAR 500', time: '8 hours' },
+                            { title: '🌟 Ziyarat Tour (Full Day)', desc: '8 hours — all major sites', price: 'From SAR 800', time: '8 hours' },
                             { title: '🚌 Madinah to Makkah', desc: 'Direct transfer via Highway 15', price: 'From SAR 550', time: '4–5 hours' },
                             { title: '🏨 Hotel to Hotel Transfer', desc: 'Any Madinah address to another', price: 'From SAR 30', time: 'Varies' },
-                            { title: '📅 Daily Driver Package', desc: 'Full day exclusive driver hire', price: 'From SAR 500/day', time: '8–10 hours' },
+                            { title: '📅 Daily Driver Package', desc: 'Full day exclusive driver hire', price: 'From SAR 800/day', time: '8–10 hours' },
                         ].map((s, i) => (
                             <div key={i} className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:border-green-300 transition-all">
                                 <h3 className="font-bold text-gray-900 text-lg mb-2">{s.title}</h3>

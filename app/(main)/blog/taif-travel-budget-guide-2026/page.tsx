@@ -131,7 +131,7 @@ export default function TaifTravelBudgetGuide2026() {
           <ul className="space-y-2 text-gray-700 text-sm">
             <li>• **Jeddah/Makkah to Taif Transfer:** A one-way private taxi ranges from **SAR 350 to SAR 700**, depending on vehicle size.</li>
             <li>• **City Taxi Rides:** Short trips within Taif city center cost **SAR 15 to SAR 30**.</li>
-            <li>• **Mountain Day Tours:** Hiring a private driver for a full 8-hour day to Al Shafa and Al Hada ranges from **SAR 350 to SAR 500**.</li>
+            <li>• **Mountain Day Tours:** Hiring a private driver for a full 8-hour day to Al Shafa and Al Hada costs **SAR 800 in a sedan or SAR 1,040 in an SUV**.</li>
           </ul>
         </section>
 

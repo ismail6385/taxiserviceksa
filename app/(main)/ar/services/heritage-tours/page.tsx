@@ -42,7 +42,7 @@ export default function HeritageToursPage() {
             description: 'UNESCO World Heritage Site. Hegra (Madain Saleh) Nabataean tombs, Dadan ancient city, and Elephant Rock formations.',
             highlights: ['Hegra UNESCO Site', 'Dadan Ancient City', 'Elephant Rock', 'Old Town AlUla'],
             duration: 'Full day (8-10 hours)',
-            price: 'From SAR 600',
+            price: 'From SAR 1,040',
             link: '/locations/alula',
             isUNESCO: true
         },
@@ -51,7 +51,7 @@ export default function HeritageToursPage() {
             description: 'Ancient oasis and fortress ruins. Historical sites from early Islamic period with 4x4 desert terrain access.',
             highlights: ['Khaybar Fort', 'Ancient Oases', 'Desert Terrain', 'Historical Markers'],
             duration: 'Half day (4-6 hours)',
-            price: 'From SAR 400',
+            price: 'From SAR 520',
             link: '/locations/khayber-fort'
         },
         {
@@ -59,7 +59,7 @@ export default function HeritageToursPage() {
             description: 'Combined heritage tour covering both AlUla UNESCO sites and Khaybar historical areas. 150km desert route.',
             highlights: ['Hegra + Khaybar', 'Desert Route', 'Historical Circuit', 'Photography Stops'],
             duration: '2 days recommended',
-            price: 'From SAR 1,200',
+            price: 'From SAR 2,080',
             link: '/locations/alula'
         },
     ];
@@ -99,11 +99,11 @@ export default function HeritageToursPage() {
         },
         {
             question: "Can I Request a quote for a full-day tour of AlUla UNESCO sites?",
-            answer: "Yes. Full-day AlUla heritage tour (8-10 hours) covers Hegra (Madain Saleh), Dadan ancient city, Elephant Rock, and Old Town AlUla. Tour includes 4x4 transport, driver, and flexible schedule for photography. Price from SAR 600. English-speaking guide available for additional SAR 200."
+            answer: "Yes. Full-day AlUla heritage tour (8-10 hours) covers Hegra (Madain Saleh), Dadan ancient city, Elephant Rock, and Old Town AlUla. Tour includes 4x4 transport, driver, and flexible schedule for photography. Price from SAR 1,040. English-speaking guide available for additional SAR 200."
         },
         {
             question: "Is transport available for Khaybar Fort historical tours?",
-            answer: "Yes. Khaybar Fort tour (4-6 hours) includes 4x4 transport to fortress ruins and ancient oases. Route requires desert terrain vehicles due to unpaved roads. Tour includes historical context from driver. Price from SAR 400. Advance booking (48 hours) recommended."
+            answer: "Yes. Khaybar Fort tour (4-6 hours) includes 4x4 transport to fortress ruins and ancient oases. Route requires desert terrain vehicles due to unpaved roads. Tour includes historical context from driver. Price from SAR 520. Advance booking (48 hours) recommended."
         },
         {
             question: "Do drivers provide historical information about heritage sites?",

@@ -15,7 +15,7 @@ const WHATSAPP_HREF = `https://wa.me/966575806733?text=${encodeURIComponent('Hel
 
 // Jeddah–Makkah one-way fares, the same as /routes/jeddah-makkah/ (owner confirmed 2026-10-22).
 const MAKKAH_SEDAN = 300;
-const MAKKAH_GMC = 600;
+const MAKKAH_GMC = 1000;
 const sar = (n: number) => `${n.toLocaleString('en-US')} SAR`;
 
 const TITLE = 'Jeddah Port Taxi Transfer | Makkah & Airport Transfers';

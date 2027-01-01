@@ -108,7 +108,7 @@ export default function CorporateTravelPage() {
         },
         {
             question: "Can we book transport for Riyadh to Jeddah business trips?",
-            answer: "Yes. Riyadh to Jeddah business corridor (950km, 9-10 hours) is available with executive vehicles (GMC Yukon). Service includes rest stops, refreshments, and flexible departure times. Overnight stays can be arranged for driver. Price from SAR 1,200."
+            answer: "Yes. Riyadh to Jeddah business corridor (950km, 9-10 hours) is available with executive vehicles (GMC Yukon). Service includes rest stops, refreshments, and flexible departure times. Overnight stays can be arranged for driver. The GMC Yukon is SAR 2,500 one way."
         },
         {
             question: "Do you provide dedicated account managers for corporate clients?",
@@ -139,7 +139,7 @@ export default function CorporateTravelPage() {
             "@type": "AggregateOffer",
             "priceCurrency": "SAR",
             "lowPrice": "80",
-            "highPrice": "1200",
+            "highPrice": "2500",
             "priceValidUntil": "2026-12-31"
         }
     };

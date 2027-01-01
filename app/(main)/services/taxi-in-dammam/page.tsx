@@ -143,7 +143,7 @@ export default function TaxiInDammamPage() {
         },
         {
             question: 'How much does a taxi from Dammam cost?',
-            answer: 'Dammam city rides and Al Khobar transfers cost approximately SAR 80–150 depending on distance and vehicle. Dammam to Dhahran costs SAR 80–120. Dammam to Bahrain (full trip) costs SAR 300–500 depending on vehicle and waiting time at the border. Dammam to Riyadh costs SAR 600–900. All prices are fixed — no meter, no surge. Contact us via WhatsApp for an exact quote.',
+            answer: 'Dammam city rides and Al Khobar transfers cost approximately SAR 80–150 depending on distance and vehicle. Dammam to Dhahran costs SAR 80–120. Dammam to Bahrain is from SAR 450 one way in a sedan, causeway toll included. Dammam to Riyadh is SAR 1,000 for a sedan and SAR 1,500 for an SUV. All prices are fixed — no meter, no surge. Contact us via WhatsApp for an exact quote.',
         },
         {
             question: 'Is Uber available in Dammam?',

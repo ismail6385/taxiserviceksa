@@ -28,7 +28,7 @@ const MAKKAH_FARES = [
     { vehicle: 'Toyota Camry', name: 'Sedan (Toyota Camry)', price: 300, seats: 'Up to 3 passengers' },
     { vehicle: 'Hyundai Staria VIP', name: 'Hyundai Staria VIP', price: 350, seats: 'Up to 7 passengers' },
     { vehicle: 'Toyota Hiace', name: 'Toyota Hiace', price: 500, seats: 'Up to 11 passengers' },
-    { vehicle: 'GMC Yukon XL / Denali', name: 'GMC Yukon XL', price: 600, seats: 'Up to 7 passengers' },
+    { vehicle: 'GMC Yukon XL / Denali', name: 'GMC Yukon XL', price: 1000, seats: 'Up to 7 passengers' },
 ];
 const MADINAH_SEDAN = 450;
 const sar = (n: number) => `${n.toLocaleString('en-US')} SAR`;
@@ -59,7 +59,7 @@ export const metadata: Metadata = {
 };
 
 const faqs = [
-    { q: 'How much is a taxi from Jeddah Airport to Makkah?', a: `Per vehicle, one way: Toyota Camry ${sar(300)}, Hyundai Staria VIP ${sar(350)}, Toyota Hiace ${sar(500)}, GMC Yukon XL ${sar(600)}, to a hotel or address in Makkah. The fare is agreed before you confirm.` },
+    { q: 'How much is a taxi from Jeddah Airport to Makkah?', a: `Per vehicle, one way: Toyota Camry ${sar(300)}, Hyundai Staria VIP ${sar(350)}, Toyota Hiace ${sar(500)}, GMC Yukon XL ${sar(1000)}, to a hotel or address in Makkah. The fare is agreed before you confirm.` },
     { q: 'How much is a private car from Jeddah to Madinah?', a: `A sedan starts from ${sar(MADINAH_SEDAN)} one way. Vans and SUVs are quoted on your passenger and luggage count. Send your pickup and Madinah hotel for the exact fare.` },
     { q: 'How much is a transfer from the airport to my hotel in Jeddah?', a: 'It depends on the hotel’s location and the vehicle. Send the hotel name and your flight number and we quote it before you book.' },
     { q: 'Where will the driver meet me at the airport?', a: 'At Terminal 1 the usual meeting point is near the Aquarium in the arrivals hall. For the North Terminal, the driver waits at the arrivals pickup point. The exact instructions and the driver’s phone number are sent with your confirmation.' },

@@ -150,11 +150,11 @@ export default function RiyadhChauffeurPage() {
         },
         {
             question: 'How much does a private driver for a business meeting in Riyadh cost?',
-            answer: 'A half-day private driver (4 hours) for a business meeting in Riyadh starts from approximately SAR 250–350 in a Toyota Camry, or SAR 500–700 in a Cadillac Escalade. Full-day rates (8–10 hours) range from SAR 450–600 for standard executive and SAR 900–1,400 for luxury. Rates include waiting time between stops and are fixed — no meter running. Contact us on WhatsApp for a precise quote based on your schedule.',
+            answer: 'A half-day private driver (4 hours) for a business meeting in Riyadh is SAR 400 in a sedan such as a Toyota Camry, or SAR 520 in an SUV such as a GMC Yukon XL. Hire is charged by the hour: SAR 100 per hour for a sedan and SAR 130 per hour for an SUV, so a full day is SAR 800–1,000 (sedan) or SAR 1,040–1,300 (SUV) for 8–10 hours. Luxury models such as the Cadillac Escalade are quoted on request. Rates include waiting time between stops and are fixed — no meter running. Contact us on WhatsApp for a precise quote based on your schedule.',
         },
         {
             question: 'What is the cost of a private driver for tourists in Riyadh for a business meeting?',
-            answer: 'For international tourists visiting Riyadh on a business agenda, a full-day private driver package costs approximately SAR 450–600 (Toyota Camry / Genesis G80) or SAR 900–1,400 (Cadillac Escalade / GMC Yukon XL). This covers hotel pickup, all meeting transfers, and return drop-off. An English-speaking driver is included as standard at no extra charge. Fixed pricing with no hidden fees — get your quote via WhatsApp before booking.',
+            answer: 'For international tourists visiting Riyadh on a business agenda, a full-day private driver (8–10 hours) costs SAR 800–1,000 in a sedan (SAR 100 per hour) or SAR 1,040–1,300 in an SUV such as a GMC Yukon XL (SAR 130 per hour). This covers hotel pickup, all meeting transfers, and return drop-off. An English-speaking driver is included as standard at no extra charge. Fixed pricing with no hidden fees — get your quote via WhatsApp before booking.',
         },
         {
             question: 'Can I get a professional chauffeur in Riyadh for a single meeting only?',

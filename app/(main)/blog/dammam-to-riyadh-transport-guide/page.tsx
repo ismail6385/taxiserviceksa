@@ -4,7 +4,7 @@ import AuthorCard from '@/components/AuthorCard';
 
 export const metadata: Metadata = {
     title: 'Dammam to Riyadh Transport Guide (2026) | Flight, Bus, Private Car',
-    description: 'How to get from Dammam to Riyadh: private car (4.5 hrs, SAR 600–900), SAPTCO bus, or domestic flight. All options compared with prices and booking tips.',
+    description: 'How to get from Dammam to Riyadh: private car (4.5 hrs, SAR 1,000–1,500), SAPTCO bus, or domestic flight. All options compared with prices and booking tips.',
     alternates: {
         canonical: 'https://taxiserviceksa.com/blog/dammam-to-riyadh-transport-guide/',
         languages: {
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     openGraph: {
         images: [{ url: 'https://taxiserviceksa.com/og-image.jpg', width: 1200, height: 630, alt: 'Dammam to Riyadh — All Transport Options 2026' }],
         title: 'Dammam to Riyadh — All Transport Options 2026',
-        description: 'Private car (4–4.5 hrs, SAR 600–900), SAPTCO bus, or flight from Dammam to Riyadh. Full comparison of time, cost, and convenience for every traveller.',
+        description: 'Private car (4–4.5 hrs, SAR 1,000–1,500), SAPTCO bus, or flight from Dammam to Riyadh. Full comparison of time, cost, and convenience for every traveller.',
         url: 'https://taxiserviceksa.com/blog/dammam-to-riyadh-transport-guide/',
         siteName: 'Taxi Service KSA',
         type: 'article',
@@ -56,7 +56,7 @@ const faqJsonLd = {
             name: 'How much does a private car from Dammam to Riyadh cost?',
             acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'A private car from Dammam to Riyadh costs approximately SAR 600–900 depending on vehicle type. Toyota Camry: SAR 600–700. GMC Yukon XL: SAR 750–900. All rates are fixed — agreed before departure. The driver makes scheduled rest stops on request.',
+                text: 'A private car from Dammam to Riyadh costs approximately SAR 1,000–1,500 depending on vehicle type. Toyota Camry: SAR 1,000. GMC Yukon XL: SAR 1,500. All rates are fixed — agreed before departure. The driver makes scheduled rest stops on request.',
             },
         },
         {
@@ -83,7 +83,7 @@ export default function DammamToRiyadhTransportGuidePage() {
         {
             mode: '🚗 Private Car (pre-booked)',
             time: '4–4.5 hrs',
-            cost: 'SAR 600–900 total',
+            cost: 'SAR 1,000–1,500 total',
             pros: ['Door to door — no airport transfers', 'Fixed price agreed in advance', 'Departure time is yours to choose', 'Rest stops on request', 'Better for families & groups', 'Luggage in boot — no baggage fees'],
             cons: ['Single payment upfront', 'Longer in-vehicle time than flight'],
             verdict: '✅ Best for families, groups, and corporate travel',
@@ -133,7 +133,7 @@ export default function DammamToRiyadhTransportGuidePage() {
                     <p className="font-semibold text-sm uppercase tracking-wide mb-2">TL;DR — Key Facts</p>
                     <ul className="space-y-1 text-sm">
                         <li>📏 <strong>Distance:</strong> ~400 km on Highway 40 (Dammam–Riyadh Expressway)</li>
-                        <li>🚗 <strong>Private car:</strong> 4–4.5 hrs, SAR 600–900 total</li>
+                        <li>🚗 <strong>Private car:</strong> 4–4.5 hrs, SAR 1,000–1,500 total</li>
                         <li>✈️ <strong>Domestic flight:</strong> 1 hr + 2–3 hrs at airports each end</li>
                         <li>🚌 <strong>SAPTCO bus:</strong> 5–6 hrs, SAR 80–120 per person</li>
                         <li>✅ <strong>Best for families/groups:</strong> Private car — door to door, fixed price</li>
@@ -224,7 +224,7 @@ export default function DammamToRiyadhTransportGuidePage() {
                             },
                             {
                                 q: 'How much does a private car from Dammam to Riyadh cost?',
-                                a: 'A private car from Dammam to Riyadh costs approximately SAR 600–900 depending on vehicle type. Toyota Camry: SAR 600–700. GMC Yukon XL: SAR 750–900. All rates are fixed — agreed before departure.',
+                                a: 'A private car from Dammam to Riyadh costs approximately SAR 1,000–1,500 depending on vehicle type. Toyota Camry: SAR 1,000. GMC Yukon XL: SAR 1,500. All rates are fixed — agreed before departure.',
                             },
                             {
                                 q: 'Is there a bus from Dammam to Riyadh?',

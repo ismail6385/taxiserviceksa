@@ -474,7 +474,7 @@ export default function TaifPageUrdu() {
                             <div className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-primary text-white px-4 py-1 rounded-full text-xs font-bold">زیادہ بک ہونے والا</div>
                             <Mountain className="w-12 h-12 text-primary mx-auto mb-4" />
                             <div className="text-xl font-bold mb-3 font-urdu">طائف سٹی ٹور</div>
-                            <div className="text-4xl font-black text-primary mb-3 font-urdu"><span className="text-2xl">سے</span> 300 ریال</div>
+                            <div className="text-4xl font-black text-primary mb-3 font-urdu"><span className="text-2xl">سے</span> 500 ریال</div>
                             <p className="text-gray-600 font-urdu">5 گھنٹے کا ٹور (الہدا/شفا)</p>
                         </div>
                         <div className="bg-white p-8 rounded-2xl border-2 border-gray-200 hover:border-primary/50 transition-all text-center">

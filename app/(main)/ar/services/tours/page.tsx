@@ -59,7 +59,7 @@ export default function ToursPage() {
             name: 'AlUla Heritage Tour',
             duration: 'Full Day',
             spots: ['Hegra (Madain Saleh)', 'Elephant Rock', 'Old Town', 'Dadan'],
-            price: 'From SAR 400',
+            price: 'From SAR 800',
             image: '/alula-hegra.webp', // User provided link content
             link: '/locations/alula'
         },
@@ -67,7 +67,7 @@ export default function ToursPage() {
             name: 'Taif City Tour',
             duration: '4-6 Hours',
             spots: ['Shubra Palace', 'Al Rudaf Park', 'Taif Rose Factory', 'Al Hada Mountain'],
-            price: 'From SAR 350',
+            price: 'From SAR 400',
             image: '/locations/taif.webp', // Placeholder
             link: '/locations/taif'
         },
