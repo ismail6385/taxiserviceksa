@@ -7,6 +7,8 @@ import {
     CheckCircle2, Calendar, Clock, Car, MessageSquare,
     Loader2, Phone, User, Search, Home, MapPin, ArrowLeftRight
 } from 'lucide-react';
+import TripItinerary from '@/components/TripItinerary';
+import type { ItineraryLegRow } from '@/lib/trip-legs';
 import { Button } from '@/components/ui/button';
 import { hasStructuredReturnLeg, getReturnRoute } from '@/lib/booking-validation';
 
@@ -30,6 +32,7 @@ interface Booking {
     return_time?: string | null;
     return_pickup_location?: string | null;
     return_destination?: string | null;
+    itinerary_legs?: ItineraryLegRow[] | null;
 }
 
 function ConfirmedContent() {
@@ -125,6 +128,8 @@ function ConfirmedContent() {
                                 <p className="text-sm font-bold text-gray-900">{booking.vehicle_type}</p>
                             </div>
                         </div>
+
+                        <TripItinerary booking={booking} />
 
                         {booking.has_return_trip && (
                             <div className="bg-blue-50 border border-blue-100 rounded-xl p-3">

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { itineraryRows } from '@/lib/trip-legs';
 import { sendLogged } from '@/lib/email-log';
 import { supabaseAdmin } from '@/lib/supabase-admin';
 import { checkRateLimit, getClientIp } from '@/lib/rate-limit';
@@ -56,7 +57,7 @@ export async function POST(request: NextRequest) {
         if (status === 'confirmed' || status === 'in_progress') {
             const { data: b } = await supabaseAdmin
                 .from('bookings')
-                .select('pickup_location, destination, pickup_date, pickup_time, vehicle_type, passengers, driver_name, driver_phone, driver_plate, flight_number')
+                .select('pickup_location, destination, pickup_date, pickup_time, vehicle_type, passengers, driver_name, driver_phone, driver_plate, flight_number, itinerary_legs')
                 .eq('id', bookingId)
                 .single()
                 .then((r: { data: Record<string, any> | null }) => r, () => ({ data: null }));
@@ -66,6 +67,7 @@ export async function POST(request: NextRequest) {
                     ['Pickup', escapeHtml(b.pickup_location)],
                     ['Destination', escapeHtml(b.destination)],
                     ['Date & Time', whenText(b.pickup_date, b.pickup_time)],
+                    ...itineraryRows(b).map(([k, v]): [string, string] => [k, escapeHtml(v)]),
                     ['Vehicle', escapeHtml(b.vehicle_type)],
                     b.flight_number ? ['Flight', escapeHtml(b.flight_number)] : null,
                     b.driver_name ? ['Driver', `${escapeHtml(b.driver_name)}${b.driver_phone ? ` · <a href="tel:${escapeHtml(b.driver_phone)}">${escapeHtml(b.driver_phone)}</a>` : ''}`] : null,

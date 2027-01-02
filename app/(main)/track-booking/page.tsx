@@ -2,6 +2,8 @@
 
 import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
+import TripItinerary from '@/components/TripItinerary';
+import type { ItineraryLegRow } from '@/lib/trip-legs';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Search, MapPin, Calendar, Clock, Car, Users, CheckCircle2, XCircle, AlertCircle, Loader2, Phone, Mail, FileText, Truck, ArrowLeftRight, Package } from 'lucide-react';
@@ -36,6 +38,7 @@ interface Booking {
     recipient_phone?: string | null;
     item_type?: string | null;
     item_count?: number | null;
+    itinerary_legs?: ItineraryLegRow[] | null;
 }
 
 const STATUS_CONFIG: Record<string, { label: string; color: string; bg: string; icon: any }> = {
@@ -227,6 +230,8 @@ function TrackBookingContent() {
                                     <p className="text-sm font-bold text-gray-900">{booking.destination}</p>
                                 </div>
                             </div>
+
+                            <TripItinerary booking={booking} />
 
                             {/* Return Trip */}
                             {booking.has_return_trip && (

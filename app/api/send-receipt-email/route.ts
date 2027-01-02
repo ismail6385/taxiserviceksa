@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { itineraryRows } from '@/lib/trip-legs';
 import { sendLogged } from '@/lib/email-log';
 import { supabaseAdmin } from '@/lib/supabase-admin';
 import { getAdminSession } from '@/lib/admin-auth';
@@ -62,6 +63,7 @@ export async function POST(request: NextRequest) {
                         ['Date & Time', whenText(booking.pickup_date, booking.pickup_time)],
                         hasReturn && returnRoute ? ['Return Route', `${e(returnRoute.pickupLocation)} → ${e(returnRoute.destination)}`] : null,
                         hasReturn ? ['Return Date & Time', whenText(booking.return_date, booking.return_time)] : null,
+                        ...itineraryRows(booking).map(([k, v]): [string, string] => [k, e(v)]),
                         ['Vehicle', e(booking.vehicle_type)],
                         ['Payment Method', e(paymentMethod || 'Cash to Driver')],
                     ])),

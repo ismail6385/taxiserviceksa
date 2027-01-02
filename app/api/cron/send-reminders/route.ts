@@ -4,10 +4,12 @@ import { supabaseAdmin } from '@/lib/supabase-admin';
 import { sendMail } from '@/lib/mail-server';
 import { sendLogged, appendBookingLog } from '@/lib/email-log';
 import { time12 } from '@/lib/booking-groups';
-import { returnLegs } from '@/lib/trip-legs';
+import { returnLegs, nextLegs, itineraryRows } from '@/lib/trip-legs';
 import { renderEmail, para, card, rows, highlight, notice, buttons, esc, niceDate, dataTable } from '@/lib/email-layout';
 
 export const dynamic = 'force-dynamic';
+// Always read the live email log, or a reminder could be sent twice.
+export const fetchCache = 'force-no-store';
 export const runtime = 'nodejs';
 
 function formatTime12h(timeStr?: string): string {
@@ -64,10 +66,26 @@ export async function GET(request: NextRequest) {
     if (returnError) console.error('Return reminder query error:', returnError);
     const returns = returnLegs(roundTrips || []).filter((b) => !String(b.internal_notes || '').includes(`✅ ${RETURN_LABEL} sent`));
 
+    // Later trips of multi-trip bookings (itinerary_legs) that are tomorrow,
+    // e.g. day 2 of Makkah to Riyadh to Dubai. At most one reminder per
+    // booking per day, and none when its first trip is also tomorrow.
+    const { data: multi, error: multiError } = await supabaseAdmin
+        .from('bookings')
+        .select('*')
+        .contains('itinerary_legs', JSON.stringify([{ date: tomorrowStr }]))
+        .in('status', ['confirmed', 'completed', 'in_progress'])
+        .is('group_id', null)
+        .is('deleted_at', null);
+    if (multiError) console.error('Multi-trip reminder query error:', multiError);
+    const nextLabel = (no?: number) => `Trip ${no} reminder`;
+    const next = (multi || []).filter((b) => b.pickup_date !== tomorrowStr)
+        .flatMap((b) => nextLegs([b]).filter((l) => l.pickup_date === tomorrowStr).slice(0, 1))
+        .filter((b) => !String(b.internal_notes || '').includes(`✅ ${nextLabel(b._legNo)} sent`));
+
     // Transfers of a group booking (add_booking_groups.sql) get ONE email per
     // group listing all of tomorrow's transfers, sent to the group contact.
     const grouped = (bookings || []).filter((b) => b.group_id);
-    const all = [...(bookings || []).filter((b) => !b.group_id), ...returns];
+    const all = [...(bookings || []).filter((b) => !b.group_id), ...returns, ...next];
     if (all.length === 0 && grouped.length === 0) {
         return NextResponse.json({ message: 'No reminders to send', date: tomorrowStr });
     }
@@ -126,6 +144,7 @@ export async function GET(request: NextRequest) {
 
     for (const booking of all) {
         const isReturn = booking._leg === 'return';
+        const isNext = booking._leg === 'next';
         if (!booking.customer_email) continue;
 
         const refId = `#${String(booking.id).slice(0, 8).toUpperCase()}`;
@@ -154,7 +173,9 @@ export async function GET(request: NextRequest) {
                             ['Destination', esc(booking.destination)],
                             ['Vehicle', esc(booking.vehicle_type)],
                             ['Passengers', `${booking.passengers ?? '—'}`],
-                            !isReturn && booking.flight_number ? ['Flight', esc(booking.flight_number)] : null,
+                            // Every trip after the first, so the whole plan is in one place.
+                            ...(isReturn ? [] : itineraryRows(booking).slice(isNext ? (booking._legNo || 1) - 1 : 0).map(([k, v]): [string, string] => [k, esc(v)])),
+                            !isReturn && !isNext && booking.flight_number ? ['Flight', esc(booking.flight_number)] : null,
                             booking.driver_name ? ['Driver', `${esc(booking.driver_name)}${booking.driver_phone ? ` · <a href="tel:${esc(booking.driver_phone)}">${esc(booking.driver_phone)}</a>` : ''}`] : null,
                         ])),
                         notice('💡 <strong>Please be ready 10 minutes before pickup.</strong> Your driver will contact you on arrival.', 'warning'),
@@ -162,6 +183,11 @@ export async function GET(request: NextRequest) {
                     ],
                 }),
             };
+            if (isNext) {
+                await sendLogged(booking.id, nextLabel(booking._legNo), mail, `trip ${booking.pickup_date}`);
+                sent++;
+                continue;
+            }
             if (isReturn) {
                 // Logged as "✅ Return trip reminder sent to ..." in Email Activity;
                 // that line is what stops a second reminder.

@@ -7,6 +7,7 @@ import WhatsAppIcon from '@/components/WhatsAppIcon';
 import {
     type VehicleOption, type VehicleOptionTrip, newOptionId, readVehicleOptions, sameVehicle, suggestionText,
 } from '@/lib/vehicle-options';
+import type { ItineraryLegRow } from '@/lib/trip-legs';
 
 const CURRENCIES = ['SAR', 'USD', 'AED', 'KWD', 'OMR', 'BHD', 'QAR'];
 
@@ -23,6 +24,8 @@ export interface SuggestBooking {
     currency?: string | null;
     has_return_trip?: boolean;
     vehicle_options?: unknown;
+    pickup_time?: string | null;
+    itinerary_legs?: ItineraryLegRow[] | null;
 }
 
 export type SuggestChannel = 'email' | 'whatsapp';

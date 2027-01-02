@@ -9,6 +9,8 @@
 // so every existing screen (invoice, receipt, driver message, reports) works
 // without knowing about options. The other options stay for reference.
 
+import { itineraryText, type ItineraryFields } from './trip-legs';
+
 export type VehicleOptionTrip = 'one_way' | 'round_trip';
 
 export interface VehicleOption {
@@ -113,12 +115,13 @@ export function suggestionIntro(requested: string | null | undefined, options: V
 
 /** WhatsApp message offering the suggested car(s), with the accept link. */
 export function suggestionText(
-    booking: { id: string; customer_name: string; pickup_location: string; destination: string; pickup_date?: string | null; vehicle_type?: string | null },
+    booking: { id: string; customer_name: string; pickup_location: string; destination: string; pickup_date?: string | null; vehicle_type?: string | null } & ItineraryFields,
     options: VehicleOption[],
     note = '',
 ): string {
     return [
         `Hi ${booking.customer_name}! About your trip *${booking.pickup_location} → ${booking.destination}*${booking.pickup_date ? ` on ${booking.pickup_date}` : ''}:`,
+        itineraryText(booking),
         suggestionIntro(booking.vehicle_type, options),
         vehicleOptionsText(options),
         note.trim(),

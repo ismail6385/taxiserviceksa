@@ -6,6 +6,8 @@ import { supabaseAdmin } from '@/lib/supabase-admin';
 import { findTeamDriver } from '@/lib/team-drivers';
 import { isValidDriverLinkToken } from '@/lib/driver-links';
 import { profitSplit } from '@/lib/profit-split';
+import TripItinerary from '@/components/TripItinerary';
+import { tripDates, tripDateText, type ItineraryLegRow } from '@/lib/trip-legs';
 import DriverCostForm from '@/components/DriverCostForm';
 import DriverTripActions from '@/components/DriverTripActions';
 
@@ -57,7 +59,11 @@ interface Trip {
     // Only this driver's own "🚗" update lines, extracted on the server.
     driverNotes?: string[];
     passenger_nationality?: string | null;
+    itinerary_legs?: ItineraryLegRow[] | null;
 }
+
+/** Last day of the booking, counting every trip of a multi-trip booking. */
+const lastDate = (t: Trip) => tripDates(t).sort().pop() || t.pickup_date;
 
 
 const STATUS: Record<string, string> = {
@@ -118,6 +124,8 @@ function TripCard({ t, slug, token, costsEnabled }: { t: Trip; slug: string; tok
                 {delivery && t.item_description && <span>Delivery: {t.item_description}</span>}
             </div>
 
+            <TripItinerary booking={t} title="Trips in this booking" />
+
             {t.has_return_trip && (t.return_date || t.return_pickup_location) && (
                 <p className="flex gap-2 text-sm bg-blue-50 rounded-xl px-3 py-2 text-blue-900">
                     <RotateCcw className="w-4 h-4 mt-0.5 shrink-0" />
@@ -130,7 +138,7 @@ function TripCard({ t, slug, token, costsEnabled }: { t: Trip; slug: string; tok
             )}
 
             {t.status !== 'cancelled' && (
-                <DriverTripActions slug={slug} token={token} bookingId={t.id} status={t.status} arrivedAt={t.driver_arrived_at ? fmtTime(t.driver_arrived_at) : null} startedAt={t.trip_started_at ? fmtTime(t.trip_started_at) : null} notes={t.driverNotes || []} />
+                <DriverTripActions slug={slug} token={token} bookingId={t.id} status={t.status} arrivedAt={t.driver_arrived_at ? fmtTime(t.driver_arrived_at) : null} startedAt={t.trip_started_at ? fmtTime(t.trip_started_at) : null} notes={t.driverNotes || []} laterTrip={lastDate(t) > riyadhToday() ? tripDateText(lastDate(t)) : undefined} />
             )}
 
             {t.total_price ? (() => {
@@ -202,7 +210,7 @@ export default async function DriverTripsPage({ params }: { params: { slug: stri
     });
     const earned = trips.reduce((sum, t) => sum + (profitSplit(t.total_price, t.driver_cost ?? null)?.driverShare || 0), 0);
     const missingCost = trips.filter(t => t.total_price && (t.driver_cost === null || t.driver_cost === undefined) && t.pickup_date <= today).length;
-    const upcoming = trips.filter(t => t.pickup_date >= today && t.status !== 'completed');
+    const upcoming = trips.filter(t => lastDate(t) >= today && t.status !== 'completed');
     const recent = trips.filter(t => !upcoming.includes(t)).reverse();
 
     return (

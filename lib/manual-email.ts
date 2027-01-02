@@ -4,6 +4,7 @@
 //  - text: pre-filled into Gmail's compose window (Gmail URLs take plain text)
 //  - html: copied to the clipboard as rich text for the designed version
 import { formatTime12h } from './format-time';
+import { itineraryRows, type ItineraryLegRow } from './trip-legs';
 import { hasStructuredReturnLeg, getReturnRoute } from './booking-validation';
 
 export type ManualEmailKind = 'quote' | 'invoice' | 'receipt';
@@ -30,6 +31,7 @@ export interface ManualEmailBooking {
     return_time?: string | null;
     return_pickup_location?: string | null;
     return_destination?: string | null;
+    itinerary_legs?: ItineraryLegRow[] | null;
 }
 
 const BRAND = 'Taxi Service KSA';
@@ -77,6 +79,7 @@ function tripSection(b: ManualEmailBooking, title: string, refLabel: string, ref
         ['Drop-off', b.destination],
         ['Date & time', `${longDate(b.pickup_date)}, ${formatTime12h(b.pickup_time)} (Saudi time)`],
     ];
+    rows.push(...itineraryRows(b));
     if (hasStructuredReturnLeg(b)) {
         const r = getReturnRoute(b);
         rows.push(['Return trip', `${r.pickupLocation} to ${r.destination}`]);

@@ -7,6 +7,8 @@ import {
     CheckCircle2, Calendar, Clock, Car, Users,
     MessageSquare, Loader2, XCircle, AlertCircle, Home, ArrowLeftRight
 } from 'lucide-react';
+import TripItinerary from '@/components/TripItinerary';
+import type { ItineraryLegRow } from '@/lib/trip-legs';
 import { Button } from '@/components/ui/button';
 import { hasStructuredReturnLeg, getReturnRoute } from '@/lib/booking-validation';
 import { readVehicleOptions, TRIP_LABEL, formatOptionPrice, isSuggestionOpen, suggestionIntro, sameVehicle } from '@/lib/vehicle-options';
@@ -29,6 +31,7 @@ interface Booking {
     return_pickup_location?: string | null;
     return_destination?: string | null;
     vehicle_options?: unknown;
+    itinerary_legs?: ItineraryLegRow[] | null;
 }
 
 function QuoteContent() {
@@ -190,6 +193,8 @@ function QuoteContent() {
                             <p className="text-sm font-bold text-gray-900">{choosing ? (picked ? picked.vehicle : 'Choose one of the options below') : booking.vehicle_type}</p>
                         </div>
                     </div>
+
+                    <TripItinerary booking={booking} />
 
                     {booking.has_return_trip && (
                         <div className="bg-blue-50 border border-blue-100 rounded-xl p-3">

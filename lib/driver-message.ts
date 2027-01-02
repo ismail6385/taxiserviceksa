@@ -1,4 +1,5 @@
 import { formatTime12h } from './format-time';
+import { tripList, nightText } from './trip-legs';
 import { readExtras, extrasTotal } from './extra-charges';
 
 // The WhatsApp message the office sends a driver for one booking. Kept in one
@@ -108,11 +109,14 @@ export function buildDriverMessage(b: DriverMessageBooking, o: DriverMessageOpti
         if (o.mapLinks && b.destination) add(mapLink(b.destination));
     }
 
-    const legs = (b.itinerary_legs || []).filter((l) => l?.pickup || l?.dropoff);
+    const legs = tripList(b).slice(1);
     if (legs.length) {
         add();
         add('*More trips in this booking:*');
-        legs.forEach((l, i) => add(`${i + 2}. ${prettyDate(l.date)} ${l.time ? formatTime12h(l.time) : ''} – ${l.pickup || '?'} → ${l.dropoff || '?'}`));
+        legs.forEach((l) => {
+            if (l.nightsBefore) add(`🌙 ${nightText(l)}`);
+            add(`${l.no}. ${prettyDate(l.date)} ${l.time ? formatTime12h(l.time) : ''} – ${l.pickup || '?'} → ${l.dropoff || '?'}`);
+        });
     }
     if (b.has_return_trip && b.return_date) {
         add();

@@ -9,6 +9,7 @@ import { ksaToday, shiftIsoDate } from '@/lib/ksa-time';
 import { Loader2, MapPin, ArrowRight, X, Search, Car } from 'lucide-react';
 import DriverMessageDialog from '@/components/admin/DriverMessageDialog';
 import type { DriverMessageBooking } from '@/lib/driver-message';
+import { extraLegs, legKey, legLabel, type LegKind, type ReturnFields } from '@/lib/trip-legs';
 
 interface Trip extends DriverMessageBooking {
     id: string;
@@ -23,6 +24,8 @@ interface Trip extends DriverMessageBooking {
     status: string;
     total_price: number | null;
     currency: string | null;
+    _leg?: LegKind;
+    _legNo?: number;
 }
 
 // Each city with the words that identify it in a free-text address. Bookings
@@ -145,7 +148,12 @@ export default function TripsByCity({ initialView = 'all' }: { initialView?: 'al
         });
     }, [router]);
 
-    const withCities = useMemo(() => trips.map((t) => ({ ...t, fromCity: cityOf(t.pickup_location), toCity: cityOf(t.destination) })), [trips]);
+    // Upcoming also lists return trips and later trips of multi-trip bookings
+    // on their own day, without a price so the fare is not counted twice.
+    const entries = useMemo(() => (view === 'upcoming'
+        ? [...trips, ...(extraLegs(trips as unknown as ReturnFields[]) as unknown as Trip[]).map((t) => ({ ...t, total_price: null }))]
+        : trips), [trips, view]);
+    const withCities = useMemo(() => entries.map((t) => ({ ...t, fromCity: cityOf(t.pickup_location), toCity: cityOf(t.destination) })), [entries]);
 
     const filtered = useMemo(() => {
         const test = view === 'upcoming' ? (s: string) => UPCOMING_STATUSES.includes(s) : STATUS_FILTERS.find((s) => s.key === statusKey)!.test;
@@ -345,18 +353,18 @@ export default function TripsByCity({ initialView = 'all' }: { initialView?: 'al
                             </thead>
                             <tbody className="divide-y divide-gray-100">
                                 {list.slice(0, 500).map((t) => (
-                                    <tr key={t.id} className="align-top">
+                                    <tr key={legKey(t)} className="align-top">
                                         <td className="px-4 py-2.5 whitespace-nowrap text-gray-900">{t.pickup_date || '-'}<div className="text-xs text-gray-500">{t.pickup_time?.slice(0, 5)}</div></td>
                                         <td className="px-4 py-2.5 text-gray-900">{t.customer_name || '-'}<div className="text-xs text-gray-500">{t.customer_phone}</div></td>
                                         <td className="px-4 py-2.5">
-                                            <div className="font-medium text-gray-900">{t.fromCity} → {t.toCity}</div>
+                                            <div className="font-medium text-gray-900">{t.fromCity} → {t.toCity}{t._leg && <span className="ml-1.5 rounded bg-fuchsia-100 px-1.5 py-0.5 text-[10px] font-bold text-fuchsia-800">{legLabel(t)}</span>}</div>
                                             <div className="text-xs text-gray-500 max-w-xs">{t.pickup_location} → {t.destination}</div>
                                         </td>
                                         <td className="px-4 py-2.5 text-gray-700">{t.vehicle_type || '-'}<div className="text-xs text-gray-500">{t.driver_name}</div></td>
                                         <td className="px-4 py-2.5"><span className={`rounded-full px-2 py-0.5 text-xs font-medium ${STATUS_STYLE[t.status] || 'bg-gray-100 text-gray-700'}`}>{t.status.replace('_', ' ')}</span></td>
                                         <td className="px-4 py-2.5 text-right whitespace-nowrap text-gray-900">{t.total_price ? `${t.currency || 'SAR'} ${money(Number(t.total_price))}` : '-'}</td>
                                         <td className="px-4 py-2.5 whitespace-nowrap">
-                                            <button type="button" onClick={() => setDriverMsg(t)} className="inline-flex items-center gap-1 rounded-md bg-amber-50 px-2 py-1 text-xs font-semibold text-amber-800 hover:bg-amber-100"><Car className="w-3.5 h-3.5" />Driver</button>
+                                            <button type="button" onClick={() => setDriverMsg(trips.find((x) => x.id === t.id) || t)} className="inline-flex items-center gap-1 rounded-md bg-amber-50 px-2 py-1 text-xs font-semibold text-amber-800 hover:bg-amber-100"><Car className="w-3.5 h-3.5" />Driver</button>
                                             <Link href={`/admin/bookings/${t.id}/letterhead`} className="ml-2 text-emerald-700 hover:underline text-xs font-medium">Quotation</Link>
                                         </td>
                                     </tr>

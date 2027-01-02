@@ -8,9 +8,11 @@ type Action = 'arrived' | 'picked_up' | 'completed' | 'note';
 
 // Trip status buttons and a note box on a driver's private trip page.
 // Updates go to /api/driver-trips/update and show up on the admin booking.
-export default function DriverTripActions({ slug, token, bookingId, status, arrivedAt, startedAt, notes }: {
+export default function DriverTripActions({ slug, token, bookingId, status, arrivedAt, startedAt, notes, laterTrip }: {
     slug: string; token: string; bookingId: string; status: string;
     arrivedAt: string | null; startedAt: string | null; notes: string[];
+    /** Date of the last trip when this booking still has trips on a later day. */
+    laterTrip?: string;
 }) {
     const router = useRouter();
     const [note, setNote] = useState('');
@@ -18,7 +20,7 @@ export default function DriverTripActions({ slug, token, bookingId, status, arri
     const [error, setError] = useState('');
 
     const send = async (action: Action) => {
-        if (action === 'completed' && !confirm('Mark this trip as completed?')) return;
+        if (action === 'completed' && !confirm(laterTrip ? `This booking still has a trip on ${laterTrip}. Complete the WHOLE booking now?` : 'Mark this trip as completed?')) return;
         setBusy(action); setError('');
         try {
             const res = await fetch('/api/driver-trips/update/', {
@@ -58,6 +60,7 @@ export default function DriverTripActions({ slug, token, bookingId, status, arri
                     </button>
                 </div>
             )}
+            {laterTrip && !completed && <p className="text-xs font-semibold text-amber-800">More trips until {laterTrip}. Press Completed only after the last trip.</p>}
             {(arrivedAt || startedAt) && (
                 <p className="text-xs text-gray-600">
                     {arrivedAt && <>Arrived {arrivedAt}</>}{arrivedAt && startedAt && ' · '}{startedAt && <>Picked up {startedAt}</>}

@@ -57,6 +57,9 @@ import { validateRoundTrip, hasStructuredReturnLeg, getReturnRoute, isSameDate, 
 import ItineraryLegsEditor, { type ItineraryLeg } from '@/components/admin/ItineraryLegsEditor';
 import { VehicleOptionsEditor, VehicleOptionsView } from '@/components/admin/VehicleQuoteOptions';
 import SuggestVehicleDialog, { type SuggestChannel } from '@/components/admin/SuggestVehicleDialog';
+import TripItinerary from '@/components/TripItinerary';
+import { formatTime12h as time12h } from '@/lib/format-time';
+import { itineraryText, tripDates, tripList } from '@/lib/trip-legs';
 import HourlyJobPanel from '@/components/admin/HourlyJobPanel';
 import PaymentsEditor from '@/components/admin/PaymentsEditor';
 import { type VehicleOption, readVehicleOptions, cleanVehicleOptions, applySelectedOption, vehicleOptionsText, newOptionId, isSuggestionOpen, suggestionText } from '@/lib/vehicle-options';
@@ -307,6 +310,11 @@ const optionsSummary = (b: Booking) => {
     return opts.some(o => o.selected) ? `${opts.length} options · 1 selected` : `${opts.length} vehicle options`;
 };
 
+// Shown under a list row's route when the booking has later trips.
+const moreTrips = (b: Booking) => tripList(b).slice(1).map(t => (
+    <p key={t.no} className="text-[11px] font-semibold text-indigo-700">Trip {t.no}: {t.pickup || '?'} → {t.dropoff || '?'}{t.date ? ` · ${t.date}` : ''}{t.time ? ` ${time12h(t.time)}` : ''}</p>
+));
+
 // After a save: the database silently drops vehicle_options until
 // add_booking_vehicle_options.sql has been run once.
 const warnIfOptionsNotSaved = (sent: VehicleOption[] | null | undefined, saved: Booking) => {
@@ -508,7 +516,7 @@ export default function BookingsPage() {
         return bookings.find(b =>
             b.id !== excludeId &&
             b.driver_name === driverName &&
-            b.pickup_date === pickupDate &&
+            tripDates(b).includes(pickupDate) &&
             b.status !== 'cancelled'
         );
     };
@@ -1208,9 +1216,9 @@ export default function BookingsPage() {
         let matchesStatus = true;
         const today = ksaToday();
         if (statusFilter === 'today') {
-            matchesStatus = booking.pickup_date === today;
+            matchesStatus = tripDates(booking).includes(today);
         } else if (statusFilter === 'upcoming') {
-            matchesStatus = booking.pickup_date > today;
+            matchesStatus = tripDates(booking).some(d => d > today);
         } else if (statusFilter !== 'all') {
             matchesStatus = booking.status === statusFilter;
         }
@@ -1239,8 +1247,9 @@ export default function BookingsPage() {
             matchesBookingType = booking.booking_type !== 'delivery';
         }
 
-        const dateInRange = (!startDate || booking.pickup_date >= startDate) &&
-                          (!endDate || booking.pickup_date <= endDate);
+        // Any trip of a multi-trip booking inside the range counts.
+        const dateInRange = (!startDate && !endDate) ||
+                          tripDates(booking).some(d => (!startDate || d >= startDate) && (!endDate || d <= endDate));
 
         return matchesSearch && matchesStatus && matchesPayment && matchesTripType && matchesBookingType && dateInRange;
     }).sort((a, b) => {
@@ -1346,6 +1355,12 @@ export default function BookingsPage() {
         });
     };
 
+    // All trips of a multi-trip booking, as its own paragraph; empty otherwise.
+    const tripsBlock = (booking: Booking) => {
+        const t = itineraryText(booking);
+        return t ? `\n\n${t}\n` : '';
+    };
+
     const shareClientDetails = (booking: Booking) => {
         const isDelivery = booking.booking_type === 'delivery';
         const hourlyLine = !isDelivery && booking.trip_type === 'hourly' ? `\n*Duration:* ${booking.duration_hours || '?'} hours (Hourly Hire)` : '';
@@ -1353,7 +1368,7 @@ export default function BookingsPage() {
         const loadLine = isDelivery
             ? `*Recipient:* ${booking.recipient_name || '—'} (${booking.recipient_phone || '—'})\n*Item:* ${itemTypeLabel(booking)} × ${booking.item_count || 1}`
             : `*Pax:* ${booking.passengers} | *Bags:* ${booking.luggage}`;
-        const text = `${isDelivery ? '*DELIVERY Details (Sender)*' : '*Booking Details (Client)*'} \n\n*Ref:* #${booking.id.slice(0, 8).toUpperCase()}\n*${isDelivery ? 'Sender' : 'Client'}:* ${booking.customer_name}\n*Phone:* ${booking.customer_phone}\n*Pickup:* ${booking.pickup_location}\n*Dropoff:* ${booking.destination}\n*Date:* ${booking.pickup_date} at ${booking.pickup_time}${hourlyLine}${contractLine}\n*Vehicle:* ${booking.vehicle_type}\n${loadLine}\n\n*Fare:* ${booking.currency || 'SAR'} ${booking.total_price || 'Confirming'}\n\n*Notes:* ${booking.special_requests || 'N/A'}\n\nThank you for choosing Taxi Service KSA.`;
+        const text = `${isDelivery ? '*DELIVERY Details (Sender)*' : '*Booking Details (Client)*'} \n\n*Ref:* #${booking.id.slice(0, 8).toUpperCase()}\n*${isDelivery ? 'Sender' : 'Client'}:* ${booking.customer_name}\n*Phone:* ${booking.customer_phone}\n*Pickup:* ${booking.pickup_location}\n*Dropoff:* ${booking.destination}\n*Date:* ${booking.pickup_date} at ${booking.pickup_time}${hourlyLine}${contractLine}${tripsBlock(booking)}\n*Vehicle:* ${booking.vehicle_type}\n${loadLine}\n\n*Fare:* ${booking.currency || 'SAR'} ${booking.total_price || 'Confirming'}\n\n*Notes:* ${booking.special_requests || 'N/A'}\n\nThank you for choosing Taxi Service KSA.`;
 
         navigator.clipboard.writeText(text).then(() => {
             alert('Client details copied to clipboard!');
@@ -1377,7 +1392,7 @@ We have received your DELIVERY request (${itemTypeLabel(booking)}) ${tripDescrip
 
 Our team is reviewing the availability and will send you the quotation shortly. Thank you!` : `Hello ${booking.customer_name}! 🚕 *Taxi Service KSA* here.
 
-We have received your booking request ${tripDescription} on *${booking.pickup_date}*${returnText}${childSeatText}${contractText}.
+We have received your booking request ${tripDescription} on *${booking.pickup_date}*${returnText}${childSeatText}${contractText}.${tripsBlock(booking)}
 
 Our team is reviewing the availability and will send you the quotation shortly. Thank you!`;
         openWhatsApp(booking.customer_phone, text);
@@ -1420,7 +1435,7 @@ Your professional chauffeur will contact you shortly via WhatsApp/Call. Have a s
             return;
         }
         if (opts.length > 1 && !opts.some(o => o.selected)) {
-            openWhatsApp(booking.customer_phone, `Hi ${booking.customer_name}! Here are the vehicle options for your trip *${booking.pickup_location} → ${booking.destination}* on ${booking.pickup_date}. These are alternatives for the *same trip*, please choose one:
+            openWhatsApp(booking.customer_phone, `Hi ${booking.customer_name}! Here are the vehicle options for your trip *${booking.pickup_location} → ${booking.destination}* on ${booking.pickup_date}. These are alternatives for the *same trip*, please choose one:${tripsBlock(booking)}
 
 ${vehicleOptionsText(opts)}
 
@@ -1428,7 +1443,7 @@ Reply with the option number to confirm. *Taxi Service KSA*`);
             return;
         }
 
-        const text = `Hi ${booking.customer_name}! The total fare for your ${isDelivery ? 'delivery' : 'trip'} is *${booking.currency || 'SAR'} ${booking.total_price || 0}* ${tripNote}.${contractNote}
+        const text = `Hi ${booking.customer_name}! The total fare for your ${isDelivery ? 'delivery' : 'trip'} is *${booking.currency || 'SAR'} ${booking.total_price || 0}* ${tripNote}.${contractNote}${tripsBlock(booking)}
 
 💳 *Payment Status:* ${(booking.payment_status || 'unpaid').toUpperCase()}
 
@@ -2115,6 +2130,7 @@ Please let us know if you would like to proceed with the booking. *Taxi Service 
                                                     <span className="w-1.5 h-1.5 rounded-full bg-red-500 mt-1.5 shrink-0"></span>
                                                     <LocationText value={booking.destination} className="min-w-0" />
                                                 </div>
+                                                {moreTrips(booking)}
                                                 <div className="2xl:hidden text-xs text-gray-500 pl-3">
                                                     {booking.vehicle_type}
                                                     {booking.actual_vehicle && booking.actual_vehicle !== booking.vehicle_type && <span className="text-amber-600 font-bold"> · Sent: {booking.actual_vehicle}</span>}
@@ -2334,6 +2350,7 @@ Please let us know if you would like to proceed with the booking. *Taxi Service 
                                             <span className="w-1.5 h-1.5 rounded-full bg-red-500 shrink-0 mt-1.5"></span>
                                             <LocationText value={booking.destination} className="min-w-0" />
                                         </div>
+                                        {moreTrips(booking)}
                                     </div>
                                     <div>
                                         <p className="text-[9px] text-gray-400 font-bold uppercase tracking-wider">Date & Time</p>
@@ -2736,6 +2753,7 @@ Please let us know if you would like to proceed with the booking. *Taxi Service 
                                     {isEditing ? (
                                         <div className="pl-4 bg-white border border-gray-200 rounded-lg p-3">
                                             <ItineraryLegsEditor
+                                                first={editedBooking}
                                                 legs={editedBooking.itinerary_legs || []}
                                                 onChange={(legs) => setEditedBooking({ ...editedBooking, itinerary_legs: legs })}
                                                 minDate={editedBooking.pickup_date}
@@ -2743,15 +2761,7 @@ Please let us know if you would like to proceed with the booking. *Taxi Service 
                                         </div>
                                     ) : selectedBooking.itinerary_legs && selectedBooking.itinerary_legs.length > 0 ? (
                                         <div className="pl-4">
-                                            <span className="block text-xs text-gray-500 mb-1.5">Additional Itinerary Legs</span>
-                                            <div className="space-y-1.5">
-                                                {selectedBooking.itinerary_legs.map((leg, i) => (
-                                                    <div key={i} className="text-sm bg-white border border-gray-200 rounded-lg px-3 py-2 flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                                                        <span className="font-mono text-xs text-gray-500">{leg.date} {leg.time && `· ${formatTime12h(leg.time)}`}</span>
-                                                        <span className="font-medium text-gray-900">{leg.pickup} → {leg.dropoff}</span>
-                                                    </div>
-                                                ))}
-                                            </div>
+                                            <TripItinerary booking={selectedBooking} title="Trips in this booking" />
                                         </div>
                                     ) : null}
 
@@ -4172,6 +4182,7 @@ Please let us know if you would like to proceed with the booking. *Taxi Service 
 
                                 <div className="bg-gray-50 border border-gray-200 rounded-xl p-3">
                                     <ItineraryLegsEditor
+                                        first={newBooking}
                                         legs={newBooking.itinerary_legs || []}
                                         onChange={(legs) => setNewBooking({ ...newBooking, itinerary_legs: legs })}
                                         minDate={newBooking.pickup_date}

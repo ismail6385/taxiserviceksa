@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase';
 import { fetchAll } from '@/lib/fetch-all';
-import { returnLegs, legKey, RETURN_LEG_COLUMNS } from '@/lib/trip-legs';
+import { extraLegs, legKey, legLabel, RETURN_LEG_COLUMNS, type LegKind, type ItineraryLegRow } from '@/lib/trip-legs';
 import { ksaToday } from '@/lib/ksa-time';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
@@ -25,7 +25,9 @@ interface Booking {
     return_time?: string | null;
     return_pickup_location?: string | null;
     return_destination?: string | null;
-    _leg?: 'return';
+    itinerary_legs?: ItineraryLegRow[] | null;
+    _leg?: LegKind;
+    _legNo?: number;
 }
 
 const STATUS_COLORS: Record<string, string> = {
@@ -84,8 +86,9 @@ export default function AdminCalendarPage() {
     const today = ksaToday();
 
     const bookingsByDate: Record<string, Booking[]> = {};
-    // Round trips also appear on their return date.
-    [...bookings, ...returnLegs(bookings)].forEach(b => {
+    // Round trips also appear on their return date, multi-trip bookings on
+    // the date of every trip.
+    [...bookings, ...extraLegs(bookings)].forEach(b => {
         if (!bookingsByDate[b.pickup_date]) bookingsByDate[b.pickup_date] = [];
         bookingsByDate[b.pickup_date].push(b);
     });
@@ -170,7 +173,7 @@ export default function AdminCalendarPage() {
                                     <div className="space-y-0.5">
                                         {dayBookings.slice(0, 3).map(b => (
                                             <div key={legKey(b)} className={`text-[9px] font-bold px-1 py-0.5 rounded truncate border ${b._leg ? 'bg-fuchsia-100 text-fuchsia-800 border-fuchsia-300' : STATUS_COLORS[b.status] || STATUS_COLORS.pending}`}>
-                                                {b._leg ? '↩ ' : ''}{b.pickup_time} {b.customer_name.split(' ')[0]}
+                                                {b._leg === 'return' ? '↩ ' : b._leg ? `${b._legNo}. ` : ''}{b.pickup_time} {b.customer_name.split(' ')[0]}
                                             </div>
                                         ))}
                                         {dayBookings.length > 3 && (
@@ -231,7 +234,7 @@ export default function AdminCalendarPage() {
                                         <div key={legKey(b)} className="p-3 hover:bg-gray-50 transition-colors">
                                             <div className="flex items-start justify-between gap-2 mb-2">
                                                 <div>
-                                                    <p className="font-bold text-sm text-gray-900">{b.customer_name}{b._leg && <span className="ml-1.5 rounded bg-fuchsia-100 px-1.5 py-0.5 text-[10px] font-black uppercase text-fuchsia-700">↩ Return trip</span>}</p>
+                                                    <p className="font-bold text-sm text-gray-900">{b.customer_name}{b._leg && <span className="ml-1.5 rounded bg-fuchsia-100 px-1.5 py-0.5 text-[10px] font-black uppercase text-fuchsia-700">{legLabel(b)}</span>}</p>
                                                     <p className="text-xs text-gray-500 flex items-center gap-1"><Clock className="w-3 h-3" /> {b.pickup_time}</p>
                                                 </div>
                                                 <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border capitalize ${STATUS_COLORS[b.status] || STATUS_COLORS.pending}`}>

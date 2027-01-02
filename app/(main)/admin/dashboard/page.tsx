@@ -18,7 +18,7 @@ import { Badge } from '@/components/ui/badge';
 import { TEAM_DRIVERS } from '@/lib/team-drivers';
 import LocationText from '@/components/admin/LocationText';
 import { ksaToday } from '@/lib/ksa-time';
-import { returnLegs, legKey, RETURN_LEG_COLUMNS } from '@/lib/trip-legs';
+import { extraLegs, legKey, legLabel, RETURN_LEG_COLUMNS, type LegKind, type ItineraryLegRow } from '@/lib/trip-legs';
 
 interface Booking {
     id: string;
@@ -40,7 +40,9 @@ interface Booking {
     return_time?: string | null;
     return_pickup_location?: string | null;
     return_destination?: string | null;
-    _leg?: 'return';
+    itinerary_legs?: ItineraryLegRow[] | null;
+    _leg?: LegKind;
+    _legNo?: number;
 }
 
 const STATUS_COLORS: Record<string, string> = {
@@ -154,8 +156,8 @@ export default function AdminDashboard() {
     };
 
     const needsAction    = bookings.filter(b => b.status === 'pending' || b.status === 'quote_sent');
-    // Return legs of round trips, each on its own return date.
-    const returns        = returnLegs(bookings);
+    // Return legs and later trips of multi-trip bookings, each on its own date.
+    const returns        = extraLegs(bookings);
     const todaysTrips    = [...bookings, ...returns].filter(b => b.pickup_date === today && b.status !== 'cancelled');
     const confirmedToday = bookings.filter(b => b.pickup_date === today && b.status === 'confirmed');
     const inProgress     = bookings.filter(b => b.status === 'in_progress');
@@ -267,7 +269,7 @@ export default function AdminDashboard() {
                                                         {b.customer_name}
                                                         {b.customer_phone && <span className="font-normal text-neutral-400"> · {b.customer_phone}</span>}
                                                     </p>
-                                                    <p className="text-xs text-neutral-300">{b._leg && <span className="mr-1.5 rounded bg-fuchsia-500/20 px-1.5 py-0.5 text-[10px] font-black uppercase tracking-wide text-fuchsia-300">↩ Return trip</span>}<LocationText value={b.pickup_location} /> → <LocationText value={b.destination} /></p>
+                                                    <p className="text-xs text-neutral-300">{b._leg && <span className="mr-1.5 rounded bg-fuchsia-500/20 px-1.5 py-0.5 text-[10px] font-black uppercase tracking-wide text-fuchsia-300">{legLabel(b)}</span>}<LocationText value={b.pickup_location} /> → <LocationText value={b.destination} /></p>
                                                     <div className="text-xs text-neutral-500 flex flex-wrap items-center gap-x-1.5 gap-y-1">
                                                         <span>{b.vehicle_type} ·</span>
                                                         {assigning === legKey(b) ? (
