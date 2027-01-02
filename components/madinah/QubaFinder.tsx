@@ -5,8 +5,8 @@ import Link from 'next/link';
 import { ArrowRight, MoveRight, Repeat, Route, Users, Clock } from 'lucide-react';
 
 const OPTIONS = [
-    { key: 'visit', icon: MoveRight, q: 'Just going to Quba?', title: 'One-way transfer', text: 'A private car from your hotel to Masjid Quba. Useful if you plan to walk back, or continue with friends.', href: '#quote', cta: 'Book one way' },
-    { key: 'return', icon: Repeat, q: 'Coming back to your hotel?', title: 'Return transfer', text: 'Hotel → Quba → hotel, with the ride back agreed before you set off.', href: '#quote', cta: 'Book a return' },
+    { key: 'visit', icon: MoveRight, q: 'Just going to Quba?', title: 'One-way transfer', text: 'A private car from your hotel to Masjid Quba. Useful if you plan to walk back, or continue with friends.', href: '/booking/', cta: 'Book one way' },
+    { key: 'return', icon: Repeat, q: 'Coming back to your hotel?', title: 'Return transfer', text: 'Hotel → Quba → hotel, with the ride back agreed before you set off.', href: '/booking/', cta: 'Book a return' },
     { key: 'stops', icon: Route, q: 'Want several stops?', title: 'Private Ziyarat', text: 'Add Qiblatain, Uhud or other places to the same trip in one vehicle.', href: '/services/madinah-ziyarat/', cta: 'Plan private Ziyarat' },
     { key: 'family', icon: Users, q: 'Travelling with family?', title: 'Staria, Yukon or van', text: 'Pick a vehicle with room for everyone - tell us about older family members or children.', href: '#vehicles', cta: 'Choose a vehicle' },
     { key: 'longer', icon: Clock, q: 'Need a car for longer?', title: 'Private driver by the hour', text: 'Keep one car and driver for a set number of hours around your plans.', href: '/services/private-driver/', cta: 'Private driver service' },
