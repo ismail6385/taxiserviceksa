@@ -18,8 +18,8 @@ const RUH = 'King Khalid International Airport (RUH)';
 const DXB = 'Dubai International Airport (DXB)';
 const q = (p: Record<string, string>) => `/booking/?${new URLSearchParams({ from: 'Riyadh', to: 'Dubai', ...p }).toString()}`;
 
-const TITLE = 'Riyadh to Dubai Taxi | Private Transfer from 3,500 SAR';
-const DESCRIPTION = 'Book a private Riyadh to Dubai taxi with door-to-door service, professional drivers and border assistance. Sedan from 3,500 SAR and GMC from 4,500 SAR.';
+const TITLE = 'Riyadh to Dubai Taxi | Private Transfer from 5,500 SAR';
+const DESCRIPTION = 'Book a private Riyadh to Dubai taxi with door-to-door service, professional drivers and border assistance. Sedan from 5,500 SAR and GMC from 6,000 SAR.';
 
 export const metadata: Metadata = {
     title: TITLE,
@@ -50,9 +50,9 @@ export const metadata: Metadata = {
 
 // The three fixed fares for this route. Everything else on the page (cards, FAQ, schema) reads from here.
 const FARES = [
-    { name: 'Sedan', booking: 'Toyota Camry', price: 3500, seats: 'Up to 3–4 passengers', note: 'Toyota Camry or similar. Comfortable private transfer for a couple or a small family travelling light.' },
-    { name: 'Toyota Fortuner', booking: 'Toyota Fortuner', price: 3800, seats: 'Up to 5–6 passengers', note: 'Spacious SUV for families and small groups with more luggage than a sedan can take.' },
-    { name: 'GMC Yukon / Tahoe', booking: 'GMC Yukon XL / Denali', price: 4500, seats: 'Up to 6–7 passengers', note: 'Premium full-size SUV with extra luggage space. Popular with families for the long drive.' },
+    { name: 'Sedan', booking: 'Toyota Camry', price: 5500, seats: 'Up to 3–4 passengers', note: 'Toyota Camry or similar. Comfortable private transfer for a couple or a small family travelling light.' },
+    { name: 'Toyota Fortuner', booking: 'Toyota Fortuner', price: 6000, seats: 'Up to 5–6 passengers', note: 'Spacious SUV for families and small groups with more luggage than a sedan can take.' },
+    { name: 'GMC Yukon / Tahoe', booking: 'GMC Yukon XL / Denali', price: 6000, seats: 'Up to 6–7 passengers', note: 'Premium full-size SUV with extra luggage space. Popular with families for the long drive.' },
 ] as const;
 const sar = (n: number) => `${n.toLocaleString('en-US')} SAR`;
 const [SEDAN, FORTUNER, GMC] = FARES;

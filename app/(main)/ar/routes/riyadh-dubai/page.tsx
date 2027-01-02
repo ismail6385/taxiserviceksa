@@ -47,7 +47,7 @@ export default function RiyadhDubaiRoutePageArabic() {
                 cityName="Riyadh to Dubai"
                 description="Professional private car service for Riyadh to Dubai. Reliable 24/7 door-to-door transfers with luxury vehicles and professional chauffeurs."
                 services={[
-                    { name: 'Riyadh to Dubai Taxi', description: 'Private transfer: Sedan 3,500 SAR, Toyota Fortuner 3,800 SAR, GMC/Tahoe 4,500 SAR.' },
+                    { name: 'Riyadh to Dubai Taxi', description: 'Private transfer: Sedan 5,500 SAR, Toyota Fortuner 6,000 SAR, GMC/Tahoe 6,000 SAR.' },
                     { name: 'Executive Chauffeur', description: 'Professional drivers for business and leisure travel.' },
                     { name: 'Family SUV Service', description: 'Spacious vehicles for groups up to 7 passengers.' },
                     { name: 'Border Crossing Assistance', description: 'Driver handles all border paperwork and vehicle insurance.' }

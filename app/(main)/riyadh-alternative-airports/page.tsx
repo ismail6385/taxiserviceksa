@@ -43,7 +43,7 @@ const AIRPORTS = [
     {
         code: 'DXB', name: 'Dubai', airport: 'Dubai International Airport', country: 'UAE',
         distance: 'About 990–1,000 km', drive: 'Around 9–10 hours', border: 'Al Batha / Al Ghuwaifat',
-        fares: 'Sedan 3,500 SAR · Fortuner 3,800 SAR · GMC 4,500 SAR', href: '/routes/riyadh-dubai/',
+        fares: 'Sedan 5,500 SAR · Fortuner 6,000 SAR · GMC 6,000 SAR', href: '/routes/riyadh-dubai/',
         note: 'The longest drive, plus a land border. Worth it when Dubai is where the airline has rebooked you.',
     },
 ];
@@ -78,7 +78,7 @@ const faqs = [
     { q: 'Is Riyadh airport closed?', a: `As of ${UPDATED}, King Khalid International Airport has had repeated short suspensions, delays and cancellations after attacks on Saudi Arabia, and several foreign airlines have paused Riyadh flights for a period. It is not a single permanent closure. Check your own flight with the airline before you decide to travel to another airport.` },
     { q: 'Which airport is closest to Riyadh?', a: 'King Fahd International Airport in Dammam (DMM), about 400 km and around 4 hours by car. It is a domestic trip, so no visa is needed.' },
     { q: 'Which alternative airport needs no visa?', a: 'Dammam (DMM) and Jeddah (JED) are inside Saudi Arabia. Bahrain, Doha and Dubai are international road crossings, so every passenger needs permission to enter that country, and Saudi residents need a valid exit/re-entry visa.' },
-    { q: 'How much is a taxi from Riyadh to Dubai Airport?', a: 'Sedan 3,500 SAR, Toyota Fortuner 3,800 SAR, GMC Yukon/Tahoe 4,500 SAR, one way per vehicle.' },
+    { q: 'How much is a taxi from Riyadh to Dubai Airport?', a: 'Sedan 5,500 SAR, Toyota Fortuner 6,000 SAR, GMC Yukon/Tahoe 6,000 SAR, one way per vehicle.' },
     { q: 'How much is a taxi from Riyadh to Bahrain Airport?', a: 'The private SUV is 2,000 SAR one way, including fuel and the King Fahd Causeway toll.' },
     { q: 'How much is a taxi from Riyadh to Doha Airport?', a: 'We run this route with a private GMC SUV at 3,000 SAR one way.' },
     { q: 'How much is a taxi from Riyadh to Jeddah Airport?', a: 'Sedan 1,500 SAR, Hyundai Staria VIP 1,700 SAR, GMC Yukon XL 2,500 SAR, one way per vehicle.' },
@@ -262,7 +262,7 @@ export default function RiyadhAlternativeAirportsPage() {
                             ['Dammam Airport → Riyadh', 'Sedan 1,000 · SUV 1,500 SAR', '/routes/dammam-riyadh/'],
                             ['Bahrain → Riyadh', 'SUV 2,000 SAR', '/routes/bahrain-riyadh/'],
                             ['Doha → Riyadh', 'GMC from 3,000 SAR', '/routes/doha-riyadh/'],
-                            ['Dubai → Riyadh', 'From 5,000 SAR', '/routes/dubai-riyadh/'],
+                            ['Dubai → Riyadh', 'From 5,500 SAR', '/routes/dubai-riyadh/'],
                         ].map(([t, p, h]) => (
                             <li key={h}>
                                 <Link href={h} className="group flex h-full flex-col rounded-2xl bg-white/[0.08] p-5 hover:bg-white/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300">

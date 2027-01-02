@@ -115,7 +115,7 @@ export default function DammamAbuDhabiRoutePage() {
                 <div className="flex flex-col sm:flex-row gap-4 justify-center mt-8">
                     <Link href="/booking/?from=Dammam&to=Abu+Dhabi">
                         <Button size="lg" className="bg-white text-black hover:bg-gray-200 font-bold text-lg px-10 py-7 rounded-2xl shadow-xl hover:shadow-2xl transition-all transform hover:scale-105 group w-full sm:w-auto">
-                            Request a Quote from 3,000 SAR
+                            Request a Quote from 5,500 SAR
                             <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
                         </Button>
                     </Link>
@@ -249,7 +249,7 @@ export default function DammamAbuDhabiRoutePage() {
                 <div className="max-w-3xl mx-auto text-center">
                     <h2 className="text-2xl md:text-3xl font-bold mb-4">Dammam to Abu Dhabi Taxi Fare</h2>
                     <p className="text-gray-300 leading-relaxed mb-2">
-                        Private Dammam to Abu Dhabi transfers start from <strong>3,000 SAR</strong>. The final price depends on the vehicle, number of passengers, luggage, travel date and whether you require a one-way or return transfer.
+                        Private Dammam to Abu Dhabi transfers start from <strong>5,500 SAR</strong>. The final price depends on the vehicle, number of passengers, luggage, travel date and whether you require a one-way or return transfer.
                     </p>
                     <p className="text-gray-400 text-sm mb-8">For an exact quote, send us your pickup location, travel date, passenger count and preferred vehicle.</p>
                     <Link href="/booking/?from=Dammam&to=Abu+Dhabi">
@@ -315,7 +315,7 @@ export default function DammamAbuDhabiRoutePage() {
                     <h2 className="text-3xl md:text-4xl font-black mb-6">Book Your Dammam to Abu Dhabi Transfer</h2>
                     <p className="text-gray-400 mb-10 text-lg">Send your pickup location, travel date, passenger count and preferred vehicle to receive a quote.</p>
                     <Link href="/booking/?from=Dammam&to=Abu+Dhabi">
-                        <Button size="lg" className="bg-primary text-black hover:bg-white font-black text-lg px-10 py-7 h-auto rounded-2xl shadow-2xl transition-all transform hover:-translate-y-1">Request a Quote from 3,000 SAR</Button>
+                        <Button size="lg" className="bg-primary text-black hover:bg-white font-black text-lg px-10 py-7 h-auto rounded-2xl shadow-2xl transition-all transform hover:-translate-y-1">Request a Quote from 5,500 SAR</Button>
                     </Link>
                 </div>
             </section>

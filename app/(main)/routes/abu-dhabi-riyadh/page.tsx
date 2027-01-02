@@ -18,8 +18,8 @@ const AUH = 'Zayed International Airport (AUH)';
 const RUH = 'King Khalid International Airport (RUH)';
 const q = (p: Record<string, string>) => `/booking/?${new URLSearchParams({ from: 'Abu Dhabi', to: 'Riyadh', ...p }).toString()}`;
 
-const TITLE = 'Abu Dhabi to Riyadh Taxi | Private Transfer from 3,500 SAR';
-const DESCRIPTION = 'Private Abu Dhabi to Riyadh taxi, door to door via the Al Ghuwaifat / Al Batha border. Sedan 3,500 SAR, Toyota Fortuner 3,800 SAR, GMC Yukon 4,500 SAR per vehicle.';
+const TITLE = 'Abu Dhabi to Riyadh Taxi | Private Transfer from 5,500 SAR';
+const DESCRIPTION = 'Private Abu Dhabi to Riyadh taxi, door to door via the Al Ghuwaifat / Al Batha border. Sedan 5,500 SAR, Toyota Fortuner 6,000 SAR, GMC Yukon 6,000 SAR per vehicle.';
 
 export const metadata: Metadata = {
     title: TITLE,
@@ -43,9 +43,9 @@ export const metadata: Metadata = {
 
 // The three fixed fares for this route (same as Riyadh to Abu Dhabi). Cards, FAQ and schema all read from here.
 const FARES = [
-    { name: 'Sedan', booking: 'Toyota Camry', price: 3500, seats: 'Up to 3–4 passengers', note: 'Toyota Camry or similar. A quiet private car for one to three people travelling with normal luggage.' },
-    { name: 'Toyota Fortuner', booking: 'Toyota Fortuner', price: 3800, seats: 'Up to 5–6 passengers', note: 'Higher, roomier SUV for a family or small group with more bags than a sedan boot can take.' },
-    { name: 'GMC Yukon / Tahoe', booking: 'GMC Yukon XL / Denali', price: 4500, seats: 'Up to 6–7 passengers', note: 'Full-size premium SUV with the most luggage space. The usual pick for families on the long desert stretch.' },
+    { name: 'Sedan', booking: 'Toyota Camry', price: 5500, seats: 'Up to 3–4 passengers', note: 'Toyota Camry or similar. A quiet private car for one to three people travelling with normal luggage.' },
+    { name: 'Toyota Fortuner', booking: 'Toyota Fortuner', price: 6000, seats: 'Up to 5–6 passengers', note: 'Higher, roomier SUV for a family or small group with more bags than a sedan boot can take.' },
+    { name: 'GMC Yukon / Tahoe', booking: 'GMC Yukon XL / Denali', price: 6000, seats: 'Up to 6–7 passengers', note: 'Full-size premium SUV with the most luggage space. The usual pick for families on the long desert stretch.' },
 ] as const;
 const sar = (n: number) => `${n.toLocaleString('en-US')} SAR`;
 const [SEDAN, FORTUNER, GMC] = FARES;

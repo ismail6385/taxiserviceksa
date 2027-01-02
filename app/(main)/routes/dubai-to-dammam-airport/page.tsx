@@ -12,8 +12,8 @@ import RouteQuoteCard from '@/components/routes/RouteQuoteCard';
 // offers DMM as a drop-off. This page is about catching (or meeting) a flight.
 const PAGE_URL = 'https://taxiserviceksa.com/routes/dubai-to-dammam-airport/';
 const PHONE = '+966575806733';
-const PRICE = 5000; // owner, 2027-01-02
-const PRICE_TEXT = '5,000 SAR';
+const PRICE = 5500; // owner, 2027-01-02
+const PRICE_TEXT = '5,500 SAR';
 const SUV = 'GMC Yukon XL / Denali'; // booking-system vehicle name (lib/supabase.ts)
 const DMM = 'King Fahd International Airport (DMM)';
 const DXB = 'Dubai International Airport (DXB)';

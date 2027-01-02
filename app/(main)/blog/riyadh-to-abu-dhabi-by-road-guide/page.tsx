@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 const faqs = [
     { q: 'How far is Abu Dhabi from Riyadh by road?', a: 'About 850–900 km, depending on your pickup in Riyadh and where in Abu Dhabi you are going.' },
     { q: 'How long is the drive from Riyadh to Abu Dhabi?', a: 'Around 8–9 hours of driving, plus the Al Batha / Al Ghuwaifat border and stops. Allow 10–11 hours or more in total.' },
-    { q: 'How much is a private car from Riyadh to Abu Dhabi?', a: 'Sedan 3,500 SAR, Toyota Fortuner 3,800 SAR, GMC Yukon/Tahoe 4,500 SAR, one way per vehicle.' },
+    { q: 'How much is a private car from Riyadh to Abu Dhabi?', a: 'Sedan 5,500 SAR, Toyota Fortuner 6,000 SAR, GMC Yukon/Tahoe 6,000 SAR, one way per vehicle.' },
     { q: 'What is the airport in Abu Dhabi called now?', a: 'Zayed International Airport (AUH), formerly Abu Dhabi International Airport.' },
     { q: 'Is Abu Dhabi on the way to Dubai?', a: 'Yes. The road from the Saudi border reaches Abu Dhabi first; Dubai is roughly another 140 km along the coast.' },
 ];
@@ -28,7 +28,7 @@ export default function Page() {
             slug="riyadh-to-abu-dhabi-by-road-guide"
             eyebrow="Saudi Arabia → UAE"
             lead="Abu Dhabi is the first major UAE city you reach driving from Riyadh, and its airport is a strong alternative when Riyadh flights are cancelled. Here is what the trip involves."
-            facts={[['Distance', '≈ 850–900 km'], ['Driving', '≈ 8–9 hours'], ['Border', 'Al Batha / Al Ghuwaifat'], ['From', '3,500 SAR']]}
+            facts={[['Distance', '≈ 850–900 km'], ['Driving', '≈ 8–9 hours'], ['Border', 'Al Batha / Al Ghuwaifat'], ['From', '5,500 SAR']]}
             faqs={faqs}
         >
             <h2>Why Abu Dhabi</h2>
@@ -64,7 +64,7 @@ export default function Page() {
 
             <h2>What it costs</h2>
             <p>
-                A private car from Riyadh to Abu Dhabi is <strong>3,500 SAR</strong> for a sedan, <strong>3,800 SAR</strong> for a Toyota Fortuner and <strong>4,500 SAR</strong> for a GMC Yukon/Tahoe, one way per vehicle, the same as Riyadh to Dubai. Booking and details are on the <Link href="/routes/riyadh-abu-dhabi/">Riyadh to Abu Dhabi taxi page</Link>. Heading home afterwards? See <Link href="/routes/abu-dhabi-riyadh/">Abu Dhabi to Riyadh</Link>.
+                A private car from Riyadh to Abu Dhabi is <strong>5,500 SAR</strong> for a sedan, <strong>6,000 SAR</strong> for a Toyota Fortuner and <strong>6,000 SAR</strong> for a GMC Yukon/Tahoe, one way per vehicle, the same as Riyadh to Dubai. Booking and details are on the <Link href="/routes/riyadh-abu-dhabi/">Riyadh to Abu Dhabi taxi page</Link>. Heading home afterwards? See <Link href="/routes/abu-dhabi-riyadh/">Abu Dhabi to Riyadh</Link>.
             </p>
         </ClusterArticle>
     );

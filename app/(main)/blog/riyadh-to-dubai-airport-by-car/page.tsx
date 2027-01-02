@@ -4,7 +4,7 @@ import ClusterArticle from '@/components/blog/GccRoadCluster';
 
 const URL = 'https://taxiserviceksa.com/blog/riyadh-to-dubai-airport-by-car/';
 const TITLE = 'Riyadh to Dubai Airport by Car: Planning Around Your Flight';
-const DESCRIPTION = 'Catching a flight from Dubai (DXB) after a Riyadh cancellation? When to leave Riyadh, the Al Batha border, what to carry and private car fares from 3,500 SAR.';
+const DESCRIPTION = 'Catching a flight from Dubai (DXB) after a Riyadh cancellation? When to leave Riyadh, the Al Batha border, what to carry and private car fares from 5,500 SAR.';
 
 export const metadata: Metadata = {
     title: TITLE,
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 const faqs = [
     { q: 'How long does it take from Riyadh to Dubai Airport by car?', a: 'Roughly 9–10 hours of driving for about 990–1,000 km, plus the Al Batha / Al Ghuwaifat border and stops. Plan for 10–12 hours or more door to terminal.' },
     { q: 'When should I leave Riyadh for a morning flight from Dubai?', a: 'Usually the evening before. Work back from departure: airline check-in time, plus 10–12 hours on the road, plus a margin.' },
-    { q: 'How much is a private car from Riyadh to Dubai Airport?', a: 'Sedan 3,500 SAR, Toyota Fortuner 3,800 SAR, GMC Yukon/Tahoe 4,500 SAR, one way per vehicle.' },
+    { q: 'How much is a private car from Riyadh to Dubai Airport?', a: 'Sedan 5,500 SAR, Toyota Fortuner 6,000 SAR, GMC Yukon/Tahoe 6,000 SAR, one way per vehicle.' },
     { q: 'Can you drop me at Al Maktoum (DWC) instead of DXB?', a: 'Yes, if that is where your flight leaves from. Tell us the airport when you book; DWC is south of Dubai, so the timing is slightly different.' },
     { q: 'Is Abu Dhabi airport closer?', a: 'Yes. Zayed International Airport in Abu Dhabi is on the way and roughly 1–2 hours closer by road. Check whether your airline can fly you from there.' },
 ];
@@ -28,7 +28,7 @@ export default function Page() {
             slug="riyadh-to-dubai-airport-by-car"
             eyebrow="Saudi Arabia → UAE · Airport transfer"
             lead="If your Riyadh flight has been cancelled and the airline has moved you to Dubai, this is how to plan the drive so you reach the terminal on time."
-            facts={[['Distance', '≈ 990–1,000 km'], ['Driving', '≈ 9–10 hours'], ['Border', 'Al Batha / Al Ghuwaifat'], ['From', '3,500 SAR']]}
+            facts={[['Distance', '≈ 990–1,000 km'], ['Driving', '≈ 9–10 hours'], ['Border', 'Al Batha / Al Ghuwaifat'], ['From', '5,500 SAR']]}
             faqs={faqs}
         >
             <h2>The short version</h2>
@@ -69,7 +69,7 @@ export default function Page() {
 
             <h2>What it costs</h2>
             <p>
-                A private car from Riyadh to Dubai Airport is <strong>3,500 SAR</strong> for a sedan, <strong>3,800 SAR</strong> for a Toyota Fortuner and <strong>4,500 SAR</strong> for a GMC Yukon/Tahoe, one way per vehicle. A family or group travelling together pays one price for the car. See the <Link href="/routes/riyadh-dubai/">Riyadh to Dubai taxi page</Link> for what is included and to book.
+                A private car from Riyadh to Dubai Airport is <strong>5,500 SAR</strong> for a sedan, <strong>6,000 SAR</strong> for a Toyota Fortuner and <strong>6,000 SAR</strong> for a GMC Yukon/Tahoe, one way per vehicle. A family or group travelling together pays one price for the car. See the <Link href="/routes/riyadh-dubai/">Riyadh to Dubai taxi page</Link> for what is included and to book.
             </p>
 
             <h2>If the airline changes your flight again</h2>

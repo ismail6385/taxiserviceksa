@@ -12,8 +12,8 @@ import RouteJourney from '@/components/routes/RouteJourney';
 const PAGE_URL = 'https://taxiserviceksa.com/routes/dubai-dammam/';
 const QUOTE_HREF = '/booking/?from=Dubai&to=Dammam';
 const PHONE = '+966575806733';
-const PRICE = 4500;
-const PRICE_TEXT = '4,500 SAR';
+const PRICE = 5500;
+const PRICE_TEXT = '5,500 SAR';
 const SUV = 'GMC Yukon XL / Denali'; // booking-system vehicle name (lib/supabase.ts)
 const DXB = 'Dubai International Airport (DXB)';
 const DMM = 'King Fahd International Airport (DMM)';

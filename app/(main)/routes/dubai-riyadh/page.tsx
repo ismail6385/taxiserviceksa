@@ -14,8 +14,8 @@ import RouteFleetSection from '@/components/RouteFleetSection';
 
 
 export const metadata: Metadata = {
-    title: 'Dubai to Riyadh Taxi | Private Transfer from 5,000 SAR',
-    description: 'Private taxi from Dubai to Riyadh, starting from 5,000 SAR one way per vehicle. Door-to-door cross-border transfer with border assistance.',
+    title: 'Dubai to Riyadh Taxi | Private Transfer from 5,500 SAR',
+    description: 'Private taxi from Dubai to Riyadh, starting from 5,500 SAR one way per vehicle. Door-to-door cross-border transfer with border assistance.',
     keywords: ['Taxi Dubai to Riyadh', 'Dubai to Riyadh transfer', 'cross border taxi Saudi Arabia', 'VIP transport Dubai Riyadh'],
     alternates: {
         canonical: 'https://taxiserviceksa.com/routes/dubai-riyadh/',
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
         images: [{ url: 'https://taxiserviceksa.com/og-image.jpg', width: 1200, height: 630, alt: 'Dubai to Riyadh Taxi | Taxi Service KSA' }],
         siteName: 'Taxi Service KSA',
         title: 'Dubai to Riyadh Taxi | Taxi Service KSA',
-        description: 'Private taxi from Dubai to Riyadh, starting from 5,000 SAR one way per vehicle. Door-to-door cross-border transfer with border assistance.',
+        description: 'Private taxi from Dubai to Riyadh, starting from 5,500 SAR one way per vehicle. Door-to-door cross-border transfer with border assistance.',
         url: 'https://taxiserviceksa.com/routes/dubai-riyadh/',
         type: 'website',
     },
@@ -45,7 +45,7 @@ export default function DubaiRiyadhRoutePage() {
                 cityName="Dubai to Riyadh"
                 description="Professional private car service for Dubai to Riyadh. Reliable 24/7 door-to-door transfers with luxury vehicles and professional chauffeurs."
                 services={[
-                    { name: 'Dubai to Riyadh Taxi', description: 'Private transfer starting from 5,000 SAR one way, per vehicle.' },
+                    { name: 'Dubai to Riyadh Taxi', description: 'Private transfer starting from 5,500 SAR one way, per vehicle.' },
                     { name: 'Executive Chauffeur', description: 'Professional drivers for business and leisure travel.' },
                     { name: 'Family Van Service', description: 'Spacious vehicles perfect for groups with luggage.' },
                     { name: 'Airport & Hotel Transfers', description: 'Convenient pickups and drop-offs at all major locations.' }
@@ -68,7 +68,7 @@ export default function DubaiRiyadhRoutePage() {
                 <div className="flex flex-col sm:flex-row gap-4 justify-center mt-8">
                     <Link href="/booking/?from=Dubai&to=Riyadh">
                         <Button size="lg" className="bg-white text-black hover:bg-gray-200 font-bold text-lg px-10 py-7 rounded-2xl shadow-xl hover:shadow-2xl transition-all transform hover:scale-105 group w-full sm:w-auto">
-                            Book Now (starting from 5,000 SAR)
+                            Book Now (starting from 5,500 SAR)
                             <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
                         </Button>
                     </Link>
@@ -178,8 +178,8 @@ export default function DubaiRiyadhRoutePage() {
                 faqs={[
                     {
                         question: "How much is a taxi from Dubai to Riyadh?",
-                        shortAnswer: "Starting from 5,000 SAR",
-                        detailedAnswer: "Fares start from 5,000 SAR, one way per vehicle. The exact fare depends on the vehicle and is confirmed before you book. Pickup anywhere in Dubai, including Dubai International Airport (DXB).",
+                        shortAnswer: "Starting from 5,500 SAR",
+                        detailedAnswer: "Sedan 5,500 SAR, SUV (Toyota Fortuner or GMC Yukon/Tahoe) 6,000 SAR, one way per vehicle. The fare is confirmed before you book. Pickup anywhere in Dubai, including Dubai International Airport (DXB).",
                         perspectives: []
                     },
                     {
@@ -197,7 +197,7 @@ export default function DubaiRiyadhRoutePage() {
                     {
                         question: "Is the border vehicle insurance included in the price?",
                         shortAnswer: "Yes",
-                        detailedAnswer: "Yes. Vehicle crossing insurance and tolls are included in the fare, which starts from 5,000 SAR per vehicle.",
+                        detailedAnswer: "Yes. Vehicle crossing insurance and tolls are included in the fare, which starts from 5,500 SAR per vehicle.",
                         perspectives: []
                     }
                 ]}
