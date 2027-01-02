@@ -75,7 +75,7 @@ export default function Page() {
 
             <h2>Coming back</h2>
             <p>
-                The return trip works the same way in reverse, at the same fare. If you land in Doha and need to reach Riyadh, see <Link href="/routes/doha-riyadh/">Doha to Riyadh</Link>.
+                The return trip works the same way in reverse, and is priced separately. If you land in Doha and need to reach Riyadh, see <Link href="/routes/doha-riyadh/">Doha to Riyadh</Link>.
             </p>
         </ClusterArticle>
     );

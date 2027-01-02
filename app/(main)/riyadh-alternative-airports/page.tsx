@@ -261,8 +261,8 @@ export default function RiyadhAlternativeAirportsPage() {
                         {[
                             ['Dammam Airport → Riyadh', 'Sedan 1,000 · SUV 1,500 SAR', '/routes/dammam-riyadh/'],
                             ['Bahrain → Riyadh', 'SUV 2,000 SAR', '/routes/bahrain-riyadh/'],
-                            ['Doha → Riyadh', 'GMC 3,000 SAR', '/routes/doha-riyadh/'],
-                            ['Dubai → Riyadh', 'From 3,500 SAR', '/routes/dubai-riyadh/'],
+                            ['Doha → Riyadh', 'GMC from 3,000 SAR', '/routes/doha-riyadh/'],
+                            ['Dubai → Riyadh', 'From 5,000 SAR', '/routes/dubai-riyadh/'],
                         ].map(([t, p, h]) => (
                             <li key={h}>
                                 <Link href={h} className="group flex h-full flex-col rounded-2xl bg-white/[0.08] p-5 hover:bg-white/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300">

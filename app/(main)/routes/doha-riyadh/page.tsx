@@ -14,14 +14,16 @@ const QUOTE_HREF = '/booking/?from=Doha%2C+Qatar&to=Riyadh';
 const PHONE = '+966575806733';
 const PRICE = 3000;
 const PRICE_TEXT = '3,000 SAR';
+// Owner (2027-01-02): shown as a starting fare, not a fixed one.
+const FROM_TEXT = `from ${PRICE_TEXT}`;
 const GMC = 'GMC Yukon XL / Denali'; // booking-system vehicle name (lib/supabase.ts)
 const DOH = 'Hamad International Airport (DOH)';
 const RUH = 'King Khalid International Airport (RUH)';
-const WHATSAPP_HREF = `https://wa.me/966575806733?text=${encodeURIComponent(`Hello, I want a private transfer from Doha to Riyadh (GMC, ${PRICE_TEXT}). Pickup in Doha (or flight number), Riyadh drop-off, date, passengers and luggage: `)}`;
+const WHATSAPP_HREF = `https://wa.me/966575806733?text=${encodeURIComponent(`Hello, I want a private transfer from Doha to Riyadh (GMC, ${FROM_TEXT}). Pickup in Doha (or flight number), Riyadh drop-off, date, passengers and luggage: `)}`;
 const BOOK_GMC = `/booking/?${new URLSearchParams({ from: 'Doha', to: 'Riyadh', vehicle: GMC }).toString()}`;
 
-const TITLE = `Doha to Riyadh Taxi | Private Airport Transfer – ${PRICE_TEXT}`;
-const DESCRIPTION = `Private Doha to Riyadh transfer in a GMC SUV, ${PRICE_TEXT} one way. Pickup at Hamad International Airport or any Doha address, door-to-door via the Abu Samra / Salwa border.`;
+const TITLE = `Doha to Riyadh Taxi | Private Airport Transfer ${FROM_TEXT}`;
+const DESCRIPTION = `Private Doha to Riyadh transfer in a GMC SUV, starting ${FROM_TEXT} one way. Pickup at Hamad International Airport or any Doha address, door-to-door via the Abu Samra / Salwa border.`;
 
 export const metadata: Metadata = {
     title: TITLE,
@@ -46,7 +48,7 @@ export const metadata: Metadata = {
 const faqs = [
     { q: 'Can I book a private transfer from Doha Airport to Riyadh?', a: `Yes. You can ask for pickup at ${DOH} and drop-off at your address in Riyadh. Send your flight number and arrival time when you request the quote, and we confirm the pickup arrangement before the trip.` },
     { q: 'Where will the driver meet me at Hamad International Airport?', a: 'The meeting point is agreed with you before the trip and shared together with the driver’s name and phone number. Keep your phone on after landing so the driver can reach you. We do not promise access to restricted airport areas.' },
-    { q: 'How much is a taxi from Doha to Riyadh?', a: `A private GMC Yukon / Denali from Doha to Riyadh is ${PRICE_TEXT} one way for the whole vehicle, not per passenger. The fare is confirmed with you before the booking is final.` },
+    { q: 'How much is a taxi from Doha to Riyadh?', a: `A private GMC Yukon / Denali from Doha to Riyadh starts ${FROM_TEXT} one way for the whole vehicle, not per passenger. The fare is confirmed with you before the booking is final.` },
     { q: 'How far is Doha from Riyadh by road?', a: 'Roughly 570–620 km, depending on where you are collected in Doha and where you are going in Riyadh.' },
     { q: 'How long does the Doha to Riyadh journey take?', a: 'Plan on around 6–7 hours of driving. The full door-to-door journey is usually longer, because the border, rest stops and traffic all add time. We cannot guarantee an exact arrival time.' },
     { q: 'Which border crossing does this route use?', a: 'You leave Qatar at Abu Samra and enter Saudi Arabia at Salwa. It is an international crossing with immigration and customs checks on both sides.' },
@@ -54,7 +56,7 @@ const faqs = [
     { q: 'Can I travel from a Doha hotel to a Riyadh hotel?', a: 'Yes. Give us the exact names and addresses of both hotels, and the driver collects you at the Doha hotel and drops you at the Riyadh hotel.' },
     { q: 'Which vehicle should I choose for a family with luggage?', a: 'We run this route with a GMC Yukon / Denali. Tell us the number of adults, children and suitcases. Seven people with seven large cases will not fit comfortably, so we check the load with you before confirming.' },
     { q: 'Can I request a different vehicle?', a: 'You can ask. Other vehicles may be possible on some dates, but availability and price must be confirmed with us first. The fare on this page is for the GMC.' },
-    { q: 'Can I book the return trip from Riyadh to Doha?', a: 'Yes. Tick the return option in the form or send the return date on WhatsApp. The Riyadh to Doha leg is the same fare and is confirmed separately.' },
+    { q: 'Can I book the return trip from Riyadh to Doha?', a: 'Yes. Tick the return option in the form or send the return date on WhatsApp. The Riyadh to Doha leg is priced and confirmed separately.' },
     { q: 'Is my booking confirmed as soon as I send the form?', a: 'No. Sending the form or a WhatsApp message is a request. The booking is confirmed only after we have checked the vehicle for your date and agreed the fare and pickup details with you.' },
     { q: 'What if my flight into Doha is delayed or changed?', a: 'Message us on WhatsApp as soon as you know, with the new flight number or time. We then adjust the pickup where the driver’s schedule allows, and tell you if the change affects the booking.' },
     { q: 'What is included in the fare?', a: 'The GMC, the driver for the whole trip, fuel, road tolls and the vehicle’s cross-border insurance. Passenger visas or entry fees, meals and any detours or long waits not agreed at booking are not included.' },
@@ -152,6 +154,7 @@ export default function DohaRiyadhRoutePage() {
                             One private GMC SUV and one driver, from your flight, hotel or home in Doha to your hotel, office or residence in Riyadh. Every booking is confirmed against availability before you travel.
                         </p>
                         <div className="inline-flex flex-col rounded-2xl bg-[#e9c48a] text-[#0e2a3b] px-6 py-4 mb-7">
+                            <span className="text-sm font-semibold mb-1">Starting from</span>
                             <span className="text-4xl font-black leading-none">{PRICE_TEXT}</span>
                             <span className="text-sm font-semibold mt-1.5">Private GMC SUV · One Way · Per Vehicle</span>
                         </div>
@@ -172,14 +175,14 @@ export default function DohaRiyadhRoutePage() {
                     <div id="quote" className="scroll-mt-32 min-w-0">
                         <RouteQuoteCard
                             title="Request your Doha to Riyadh transfer"
-                            cta={`Request GMC — ${PRICE_TEXT}`}
+                            cta={`Request GMC — ${FROM_TEXT}`}
                             fromPlaceholder="Hamad Airport, hotel, home or office in Doha"
                             toPlaceholder="Hotel, residence, office or airport in Riyadh"
                             fromChips={[DOH, 'Doha hotel', 'West Bay', 'The Pearl', 'Lusail']}
                             toChips={['Riyadh city', 'Riyadh hotel', 'Office address', RUH]}
                             showFlight="auto"
                             returnNote="Return trip Riyadh to Doha also needed - dates to confirm."
-                            vehicleOptions={[{ value: GMC, label: `GMC Yukon / Denali - ${PRICE_TEXT}` }]}
+                            vehicleOptions={[{ value: GMC, label: `GMC Yukon / Denali - ${FROM_TEXT}` }]}
                             buttonClass="bg-[#0f6b78] hover:bg-[#0b5560] focus-visible:ring-[#0f6b78]"
                         />
                     </div>
@@ -212,7 +215,7 @@ export default function DohaRiyadhRoutePage() {
                                 ['Border', 'Abu Samra (Qatar) / Salwa (Saudi)'],
                                 ['Pickup', 'Hamad Airport or any Doha address'],
                                 ['Vehicle', 'GMC Yukon / Denali'],
-                                ['Fare', `${PRICE_TEXT}, one way`],
+                                ['Fare', `Starting ${FROM_TEXT}, one way`],
                             ].map(([k, v]) => (
                                 <div key={k} className="flex justify-between gap-4 border-b border-white/10 pb-3 last:border-0 last:pb-0">
                                     <dt className="text-white/60">{k}</dt>
@@ -382,7 +385,8 @@ export default function DohaRiyadhRoutePage() {
                             </div>
                             <div className="p-7 flex flex-col flex-1">
                                 <h3 className="text-xl font-bold text-white">GMC Yukon / Denali</h3>
-                                <p className="text-5xl font-black text-[#e9c48a] mt-2">{PRICE.toLocaleString('en-US')} <span className="text-lg font-semibold text-white/70">SAR</span></p>
+                                <p className="text-sm font-semibold text-white/80 mt-2">Starting from</p>
+                                <p className="text-5xl font-black text-[#e9c48a]">{PRICE.toLocaleString('en-US')} <span className="text-lg font-semibold text-white/70">SAR</span></p>
                                 <p className="text-sm text-white/70 mt-1 mb-5">Private one-way transfer · Price per vehicle</p>
                                 <ul className="space-y-2 text-sm text-white/85 mb-6">
                                     <li>Included: the vehicle and driver for the whole trip, fuel, road tolls and the vehicle&apos;s cross-border insurance.</li>
@@ -470,7 +474,7 @@ export default function DohaRiyadhRoutePage() {
                             ['Destination in Riyadh', 'Hotel, residence, office or airport.'],
                             ['Date and time', 'Your preferred local pickup time.'],
                             ['Passengers and luggage', 'Adults, children and suitcases.'],
-                            ['Vehicle', `The GMC at ${PRICE_TEXT}, or ask about others.`],
+                            ['Vehicle', `The GMC ${FROM_TEXT}, or ask about others.`],
                             ['Flight details', 'Flight number and arrival time for airport pickups.'],
                             ['Quote and availability', 'We confirm the vehicle, fare and what is included.'],
                             ['Confirmation', 'You receive the confirmed booking and pickup instructions.'],
@@ -541,7 +545,7 @@ export default function DohaRiyadhRoutePage() {
             <section aria-labelledby="related" className="py-16 px-4 sm:px-6 lg:px-8">
                 <div className="max-w-6xl mx-auto">
                     <h2 id="related" className="text-2xl md:text-3xl font-extrabold text-[#0e2a3b] mb-3">Related Routes and Services</h2>
-                    <p className="text-stone-700 mb-5 flex items-center gap-2"><Clock className="w-4 h-4 text-[#0f6b78]" aria-hidden="true" />Going back later? The <Link href="/routes/riyadh-doha/" className={link}>Riyadh to Doha transfer</Link> runs at the same fare.</p>
+                    <p className="text-stone-700 mb-5 flex items-center gap-2"><Clock className="w-4 h-4 text-[#0f6b78]" aria-hidden="true" />Going back later? The <Link href="/routes/riyadh-doha/" className={link}>Riyadh to Doha transfer</Link> is priced separately.</p>
                     <div className="flex flex-wrap gap-2">
                         {[
                             ['Riyadh to Doha taxi', '/routes/riyadh-doha/'],

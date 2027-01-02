@@ -12,11 +12,11 @@ const QUOTE_HREF = '/booking/';
 const PHONE = '+966575806733';
 const WHATSAPP_HREF = `https://wa.me/966575806733?text=${encodeURIComponent('Hello, I need a car for the Salwa border. Direction (Qatar to Saudi or Saudi to Qatar), through-trip from Doha or pickup at Salwa, expected time at the border, destination, passengers and luggage: ')}`;
 
-// Through-trip fares from the route pages (owner confirmed): Doha–Riyadh GMC 3,000; Doha–Dammam SUV 2,500.
+// Through-trip fares from the route pages (owner confirmed): Doha–Riyadh GMC from 3,000; Doha–Dammam SUV 2,500.
 const sar = (n: number) => `${n.toLocaleString('en-US')} SAR`;
 
 const TITLE = 'Salwa Border Taxi | Private Transfers to Saudi Arabia';
-const DESCRIPTION = `Private car across the Salwa / Abu Samra border: Doha to Riyadh (GMC ${sar(3000)}) or Dammam (SUV ${sar(2500)}) in one car, pickups on the Saudi side at Salwa, and Saudi to Doha.`;
+const DESCRIPTION = `Private car across the Salwa / Abu Samra border: Doha to Riyadh (GMC from ${sar(3000)}) or Dammam (SUV ${sar(2500)}) in one car, pickups on the Saudi side at Salwa, and Saudi to Doha.`;
 
 export const metadata: Metadata = {
     title: TITLE,
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 };
 
 const faqs = [
-    { q: 'Can one car take me from Doha across Salwa to Riyadh or Dammam?', a: `Yes. The same car and driver collect you in Doha and drive you through Abu Samra and Salwa to your door: Doha to Riyadh in a GMC Yukon for ${sar(3000)}, Doha to Dammam in a private SUV for ${sar(2500)}, one way. The driver handles the vehicle side of the crossing.` },
+    { q: 'Can one car take me from Doha across Salwa to Riyadh or Dammam?', a: `Yes. The same car and driver collect you in Doha and drive you through Abu Samra and Salwa to your door: Doha to Riyadh in a GMC Yukon from ${sar(3000)}, Doha to Dammam in a private SUV for ${sar(2500)}, one way. The driver handles the vehicle side of the crossing.` },
     { q: 'Can you pick me up at Salwa on the Saudi side?', a: 'Yes. If you are crossing into Saudi Arabia by other transport, the driver meets you at an agreed point on the Saudi side once you are through immigration and customs. The meeting point is confirmed in advance; drivers do not enter restricted checkpoint areas.' },
     { q: 'Do you drive from Saudi Arabia to Doha?', a: 'Yes, through the same crossing: Riyadh to Doha and Dammam to Doha, in one car.' },
     { q: 'How far is Salwa from Riyadh and Dammam?', a: 'Roughly 450–500 km to Riyadh and roughly 300 km to Dammam, depending on your destination. Driving time is extra to whatever the border takes.' },
@@ -113,7 +113,7 @@ export default function SalwaBorderPage() {
                             Two ways to get across: one car all the way from Doha to Riyadh or Dammam, or a driver waiting for you on the Saudi side at Salwa. Planned in advance, with the fare agreed before you travel.
                         </p>
                         <ul className="grid grid-cols-2 gap-2 mb-7 max-w-lg">
-                            <li className="rounded-2xl bg-white/10 border border-white/15 px-4 py-3"><span className="block text-xs text-white/70">Doha → Riyadh (GMC)</span><span className="block text-xl font-black text-[#f0cf9c]">{sar(3000)}</span></li>
+                            <li className="rounded-2xl bg-white/10 border border-white/15 px-4 py-3"><span className="block text-xs text-white/70">Doha → Riyadh (GMC)</span><span className="block text-xl font-black text-[#f0cf9c]">From {sar(3000)}</span></li>
                             <li className="rounded-2xl bg-white/10 border border-white/15 px-4 py-3"><span className="block text-xs text-white/70">Doha → Dammam (SUV)</span><span className="block text-xl font-black text-[#f0cf9c]">{sar(2500)}</span></li>
                         </ul>
                         <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 mb-6">
@@ -162,7 +162,7 @@ export default function SalwaBorderPage() {
                                 The same car and driver collect you in Doha, cross Abu Samra and Salwa with you, and drop you at your address in Saudi Arabia, or the other way round. The driver deals with the vehicle&apos;s side of the border: its papers and its insurance. You go through passport control as normal.
                             </p>
                             <ul className="space-y-1.5 text-sm text-white/85 mb-5">
-                                <li className="flex justify-between gap-4"><span>Doha → Riyadh, GMC Yukon</span><b className="text-[#f0cf9c]">{sar(3000)}</b></li>
+                                <li className="flex justify-between gap-4"><span>Doha → Riyadh, GMC Yukon</span><b className="text-[#f0cf9c]">From {sar(3000)}</b></li>
                                 <li className="flex justify-between gap-4"><span>Doha → Dammam, private SUV</span><b className="text-[#f0cf9c]">{sar(2500)}</b></li>
                             </ul>
                             <div className="mt-auto flex flex-wrap gap-x-4 gap-y-2 text-sm">
