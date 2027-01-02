@@ -4,7 +4,7 @@ import { supabaseAdmin } from '@/lib/supabase-admin';
 import { checkRateLimit, getClientIp } from '@/lib/rate-limit';
 import { getAdminSession } from '@/lib/admin-auth';
 import { hasStructuredReturnLeg, getReturnRoute } from '@/lib/booking-validation';
-import { readVehicleOptions, TRIP_LABEL, formatOptionPrice } from '@/lib/vehicle-options';
+import { readVehicleOptions, TRIP_LABEL, formatOptionPrice, isSuggestionOpen, suggestionIntro } from '@/lib/vehicle-options';
 import { renderEmail, para, card, rows, highlight, buttons, dataTable, list, whatsappUrl, whenText, niceTime, changeRows, type FieldChange } from '@/lib/email-layout';
 
 async function appendEmailLog(bookingId: string, entry: string) {
@@ -47,6 +47,11 @@ export async function POST(request: NextRequest) {
         const vehicleOptions = readVehicleOptions(booking?.vehicle_options).filter(o => o.price > 0);
         const showOptions = vehicleOptions.length > 0 && !vehicleOptions.some(o => o.selected);
 
+        // The office offers another car than the one the client requested.
+        const isSuggestion = showOptions && isSuggestionOpen(vehicleOptions);
+        const single = vehicleOptions.length === 1;
+        const suggestionNote = isSuggestion && typeof body.suggestionNote === 'string' ? body.suggestionNote.trim().slice(0, 600) : '';
+
         if (!booking || !booking.customer_email || (!booking.total_price && !showOptions)) {
             return NextResponse.json({ error: 'Missing booking data or price' }, { status: 400 });
         }
@@ -80,7 +85,7 @@ export async function POST(request: NextRequest) {
             hasReturn && returnRoute ? ['Return Route', `${escapeHtml(returnRoute.pickupLocation)} → ${escapeHtml(returnRoute.destination)}`] : null,
             hasReturn ? ['Return Date & Time', `${whenText(booking.return_date, booking.return_time)}${booking.return_date === booking.pickup_date ? ' (same day)' : ''}`] : null,
             !hasReturn && booking.has_return_trip ? ['Trip Type', 'Round Trip'] : null,
-            ['Vehicle', showOptions ? `${vehicleOptions.length} options, see below` : safeVehicle],
+            [isSuggestion ? 'Vehicle Requested' : 'Vehicle', isSuggestion ? safeVehicle : showOptions ? `${vehicleOptions.length} options, see below` : safeVehicle],
             isDelivery
                 ? ['Item', `${escapeHtml(itemTypeLabels[booking.item_type] || booking.item_type) || 'Item'} × ${booking.item_count || 1}`]
                 : ['Passengers', `${booking.passengers ?? '—'}`],
@@ -96,11 +101,11 @@ export async function POST(request: NextRequest) {
             ? card('Sites to Visit', list(additionalStops.map((stop) => `${stop.time ? `<strong>${niceTime(stop.time)}</strong> — ` : ''}${escapeHtml(stop.location)}`)))
             : '';
 
-        const optionsHtml = card('Choose Your Vehicle',
-            para(`These are <strong>alternative vehicle options for the same trip</strong>, not separate bookings. Please choose <strong>one</strong> option and let us know.`, { size: 14 })
+        const optionsHtml = card(isSuggestion && single ? 'Suggested Vehicle' : 'Choose Your Vehicle',
+            para(single ? 'This price is for the same trip shown above.' : `These are <strong>alternative vehicle options for the same trip</strong>, not separate bookings. Please choose <strong>one</strong> option and let us know.`, { size: 14 })
             + dataTable(['#', 'Vehicle', 'Trip', 'Price'], vehicleOptions.map((o, i) => [
                 `<strong>${i + 1}</strong>`,
-                `<strong>${escapeHtml(o.vehicle)}</strong>${o.notes ? `<br><span style="font-size:12px;color:#6b7280;font-weight:400;">${escapeHtml(o.notes)}</span>` : ''}`,
+                `<strong>${escapeHtml(o.vehicle)}</strong>${isSuggestion && !single && o.suggested ? '<br><span style="font-size:12px;color:#b45309;">Our suggestion</span>' : ''}${o.notes ? `<br><span style="font-size:12px;color:#6b7280;font-weight:400;">${escapeHtml(o.notes)}</span>` : ''}`,
                 TRIP_LABEL[o.trip],
                 escapeHtml(formatOptionPrice(o)),
             ]), { alignLastRight: true })
@@ -114,28 +119,33 @@ export async function POST(request: NextRequest) {
                 : 'Includes fuel, tolls and parking',
         });
 
-        const whatsappMsg = `Hello, I'd like to confirm my booking.\n\n*Quote Ref:* ${refId}\n*Route:* ${booking.pickup_location} → ${booking.destination}\n*Date:* ${booking.pickup_date || 'TBC'}${booking.pickup_time ? ` at ${niceTime(booking.pickup_time)}` : ''}${hasReturn && returnRoute ? `\n*Return Route:* ${returnRoute.pickupLocation} → ${returnRoute.destination}\n*Return:* ${booking.return_date}${booking.return_time ? ` at ${niceTime(booking.return_time)}` : ''}` : ''}\n${showOptions
+        const acceptMsg = isSuggestion && single
+            ? `*Vehicle:* ${vehicleOptions[0].vehicle}\n*Quote:* ${formatOptionPrice(vehicleOptions[0])}`
+            : null;
+        const whatsappMsg = `Hello, I'd like to confirm my booking.\n\n*Quote Ref:* ${refId}\n*Route:* ${booking.pickup_location} → ${booking.destination}\n*Date:* ${booking.pickup_date || 'TBC'}${booking.pickup_time ? ` at ${niceTime(booking.pickup_time)}` : ''}${hasReturn && returnRoute ? `\n*Return Route:* ${returnRoute.pickupLocation} → ${returnRoute.destination}\n*Return:* ${booking.return_date}${booking.return_time ? ` at ${niceTime(booking.return_time)}` : ''}` : ''}\n${acceptMsg ? acceptMsg : showOptions
             ? `*Vehicle options quoted:*\n${vehicleOptions.map((o, i) => `${i + 1}. ${o.vehicle} (${TRIP_LABEL[o.trip]}) ${formatOptionPrice(o)}`).join('\n')}\n\n*I choose option number:* `
             : `*Vehicle:* ${booking.vehicle_type}\n*Quote:* ${curr} ${price}`}`;
 
         const quoteHtml = renderEmail({
-            preheader: showOptions
+            preheader: isSuggestion ? suggestionIntro(booking.vehicle_type, vehicleOptions) : showOptions
                 ? `${vehicleOptions.length} vehicle options for ${booking.pickup_location || 'your trip'} → ${booking.destination || ''}. Valid for 48 hours.`
                 : `Your quote ${refId}: ${curr} ${money(Number(booking.total_price))} for ${booking.pickup_location || 'your trip'} → ${booking.destination || ''}.`,
-            title: isUpdate ? 'Your Updated Quote' : 'Your Quote',
+            title: isSuggestion ? 'A Vehicle Suggestion for Your Trip' : isUpdate ? 'Your Updated Quote' : 'Your Quote',
             subtitle: `Reference ${refId}`,
             greeting: `Dear <strong>${safeName || 'Customer'}</strong>,`,
             blocks: [
                 isUpdate ? para(`We have updated your quote as discussed. The changes are shown below, followed by the full updated quote.`) : '',
                 isUpdate ? card('What Changed', changeRows(changes, curr)) : '',
-                isUpdate ? '' : para(`Thank you for choosing <strong>Taxi Service KSA</strong>. Here is your quote for the requested journey.${body.pdfBase64 ? ' The full quotation is attached as a PDF.' : ''}`),
+                isSuggestion ? para(escapeHtml(suggestionIntro(booking.vehicle_type, vehicleOptions))) : '',
+                suggestionNote ? para(escapeHtml(suggestionNote).replace(/\n/g, '<br>')) : '',
+                isUpdate || isSuggestion ? '' : para(`Thank you for choosing <strong>Taxi Service KSA</strong>. Here is your quote for the requested journey.${body.pdfBase64 ? ' The full quotation is attached as a PDF.' : ''}`),
                 card('Journey Details', rows(journeyRows)),
                 itineraryHtml,
                 additionalStopsHtml,
                 showOptions ? optionsHtml : priceHtml,
                 para(`This quote is valid for <strong>48 hours</strong>. To confirm, tap a button below or simply reply to this email.`, { size: 14 }),
                 buttons([
-                    { href: `https://taxiserviceksa.com/booking/quote?ref=${String(booking.id).slice(0, 8)}`, label: showOptions ? '✅ Choose & Confirm Online' : '✅ Accept Quote Online', tone: 'primary' },
+                    { href: `https://taxiserviceksa.com/booking/quote?ref=${String(booking.id).slice(0, 8)}`, label: isSuggestion && single ? '✅ Accept This Vehicle' : showOptions ? '✅ Choose & Confirm Online' : '✅ Accept Quote Online', tone: 'primary' },
                     { href: whatsappUrl(whatsappMsg), label: '💬 Confirm on WhatsApp', tone: 'whatsapp' },
                 ]),
             ],
@@ -149,13 +159,13 @@ export async function POST(request: NextRequest) {
         }] : undefined;
 
         // 1. Send quote to customer (+ CC additional emails)
-        await sendLogged(booking.id, isUpdate ? 'Updated quote' : 'Quote', {
+        await sendLogged(booking.id, isSuggestion ? 'Vehicle suggestion' : isUpdate ? 'Updated quote' : 'Quote', {
             to: booking.customer_email,
             cc: cc.length ? cc : undefined,
-            subject: `${isUpdate ? 'Updated Quote' : 'Your Quote'} ${refId} - Taxi Service KSA`,
+            subject: `${isSuggestion ? 'Vehicle Suggestion' : isUpdate ? 'Updated Quote' : 'Your Quote'} ${refId} - Taxi Service KSA`,
             html: quoteHtml,
             attachments,
-        }, showOptions ? `${vehicleOptions.length} vehicle options: ${vehicleOptions.map(o => `${o.vehicle} ${formatOptionPrice(o)}`).join(' / ')}` : `${curr} ${price}`);
+        }, showOptions ? `${isSuggestion ? `Client requested ${booking.vehicle_type || 'no car'}; ` : ''}${vehicleOptions.length} vehicle option${single ? '' : 's'}: ${vehicleOptions.map(o => `${o.vehicle} ${formatOptionPrice(o)}`).join(' / ')}` : `${curr} ${price}`);
 
 
         return NextResponse.json({ success: true });

@@ -121,7 +121,7 @@ export function VehicleOptionsView({ options, onSelect, busy }: {
                     <div key={o.id} className={`flex flex-wrap items-center gap-x-3 gap-y-1 p-3 ${o.selected ? 'bg-emerald-50' : ''}`}>
                         <span className="text-[11px] font-bold text-gray-400 w-5">{i + 1}.</span>
                         <div className="flex-1 min-w-[150px]">
-                            <p className="text-sm font-semibold text-gray-900">{o.vehicle}</p>
+                            <p className="text-sm font-semibold text-gray-900">{o.vehicle}{o.suggested && <span className="ml-2 rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-800">Suggested by us</span>}</p>
                             <p className="text-[11px] text-gray-500">{TRIP_LABEL[o.trip]}{o.notes ? ` · ${o.notes}` : ''}</p>
                         </div>
                         <span className="text-sm font-bold text-gray-900 whitespace-nowrap">{formatOptionPrice(o)}</span>

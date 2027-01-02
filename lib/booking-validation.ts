@@ -373,6 +373,7 @@ const bookingFieldsShape = {
             trip: z.enum(['one_way', 'round_trip']),
             notes: z.string().max(500).optional().nullable(),
             selected: z.boolean().optional(),
+            suggested: z.boolean().optional(),
         })).max(10).optional().nullable(),
 };
 

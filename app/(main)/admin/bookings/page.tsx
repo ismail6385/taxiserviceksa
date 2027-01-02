@@ -56,9 +56,10 @@ import { getPrice } from '@/lib/pricing';
 import { validateRoundTrip, hasStructuredReturnLeg, getReturnRoute, isSameDate, DELIVERY_ITEM_TYPES } from '@/lib/booking-validation';
 import ItineraryLegsEditor, { type ItineraryLeg } from '@/components/admin/ItineraryLegsEditor';
 import { VehicleOptionsEditor, VehicleOptionsView } from '@/components/admin/VehicleQuoteOptions';
+import SuggestVehicleDialog, { type SuggestChannel } from '@/components/admin/SuggestVehicleDialog';
 import HourlyJobPanel from '@/components/admin/HourlyJobPanel';
 import PaymentsEditor from '@/components/admin/PaymentsEditor';
-import { type VehicleOption, readVehicleOptions, cleanVehicleOptions, applySelectedOption, vehicleOptionsText, newOptionId } from '@/lib/vehicle-options';
+import { type VehicleOption, readVehicleOptions, cleanVehicleOptions, applySelectedOption, vehicleOptionsText, newOptionId, isSuggestionOpen, suggestionText } from '@/lib/vehicle-options';
 import AdditionalStopsEditor, { type AdditionalStop } from '@/components/admin/AdditionalStopsEditor';
 import DriverMessageDialog from '@/components/admin/DriverMessageDialog';
 import { waNumber } from '@/lib/driver-message';
@@ -228,7 +229,7 @@ const rebookFields = (b: Booking, reverse = false): Partial<Booking> => ({
     item_size_weight: b.item_size_weight || '',
     tags: b.tags || '',
     // Same alternatives again, none chosen yet for the new trip.
-    vehicle_options: readVehicleOptions(b.vehicle_options).map(o => ({ ...o, id: newOptionId(), selected: false })),
+    vehicle_options: readVehicleOptions(b.vehicle_options).map(o => ({ ...o, id: newOptionId(), selected: false, suggested: false })),
 });
 
 interface Booking {
@@ -301,6 +302,7 @@ interface Booking {
 // Shown under a list row's price when a booking carries several vehicle quotes.
 const optionsSummary = (b: Booking) => {
     const opts = readVehicleOptions(b.vehicle_options);
+    if (isSuggestionOpen(opts)) return `Suggested: ${opts.filter(o => o.suggested).map(o => o.vehicle).join(', ')}`;
     if (opts.length < 2) return null;
     return opts.some(o => o.selected) ? `${opts.length} options · 1 selected` : `${opts.length} vehicle options`;
 };
@@ -922,12 +924,8 @@ export default function BookingsPage() {
     // Customer chose one of the quoted vehicles: mark it Selected (others stay
     // for reference) and make it the booking's vehicle and price.
     const [savingOption, setSavingOption] = useState(false);
-    const selectVehicleOption = async (optionId: string | null) => {
-        if (!selectedBooking) return;
-        const next = applySelectedOption(selectedBooking, readVehicleOptions(selectedBooking.vehicle_options), optionId);
+    const saveVehicleOptions = async (next: Booking): Promise<Booking> => {
         const { id, created_at, status, ...b } = next;
-        setSavingOption(true);
-        try {
             const response = await adminFetch(`/api/admin/bookings/${id}`, {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
@@ -951,10 +949,68 @@ export default function BookingsPage() {
             warnIfOptionsNotSaved(b.vehicle_options, updated);
             setBookings(prev => prev.map(x => x.id === id ? updated : x));
             setSelectedBooking(updated);
+            setEditedBooking(updated);
+            return updated;
+    };
+
+    const selectVehicleOption = async (optionId: string | null) => {
+        if (!selectedBooking) return;
+        setSavingOption(true);
+        try {
+            await saveVehicleOptions(applySelectedOption(selectedBooking, readVehicleOptions(selectedBooking.vehicle_options), optionId));
         } catch (error) {
             alert(error instanceof Error ? error.message : 'Failed to save the selected option.');
         } finally {
             setSavingOption(false);
+        }
+    };
+
+    // Client asked for one car, we offer another: save the offer on the
+    // booking, then email it or open WhatsApp. The client accepts it on the
+    // normal quote link, which makes it the booking's vehicle and price.
+    const [suggestFor, setSuggestFor] = useState<Booking | null>(null);
+    const [sendingSuggestion, setSendingSuggestion] = useState(false);
+    const sendSuggestion = async (options: VehicleOption[], note: string, channel: SuggestChannel) => {
+        if (!suggestFor) return;
+        // Opened before any waiting, otherwise the browser blocks the popup.
+        const waTab = channel === 'whatsapp' ? window.open('', '_blank') : null;
+        setSendingSuggestion(true);
+        let saved = false;
+        try {
+            const updated = await saveVehicleOptions({ ...suggestFor, vehicle_options: options });
+            if (!('vehicle_options' in updated)) throw new Error('The suggested car could not be stored.');
+            saved = true;
+            if (channel === 'email') {
+                const res = await adminFetch('/api/send-quote-email', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ booking: updated, currency: updated.currency || 'SAR', suggestionNote: note }),
+                });
+                if (res.status === 401) throw new Error('Your admin login has expired. Please log in again.');
+                if (!res.ok) {
+                    const body = await res.json().catch(() => ({}));
+                    throw new Error(body.error || `HTTP ${res.status}`);
+                }
+            } else {
+                const url = `https://wa.me/${waNumber(updated.customer_phone)}?text=${encodeURIComponent(suggestionText(updated, options, note))}`;
+                if (waTab) { waTab.opener = null; waTab.location.href = url; }
+                else window.location.href = url;
+            }
+            // Status only, without updateStatus(): that would email a second
+            // quote showing the old car's price.
+            if (updated.status === 'pending') {
+                const { error } = await supabase.from('bookings').update({ status: 'quote_sent' }).eq('id', updated.id);
+                if (error) console.error('Suggestion sent, status not updated:', error);
+                else setEditedBooking(prev => prev && prev.id === updated.id ? { ...prev, status: 'quote_sent' } : prev);
+            }
+            await refreshSelectedBooking(updated.id);
+            setSuggestFor(null);
+            if (channel === 'email') alert(`Suggestion emailed to ${updated.customer_email} ✓`);
+        } catch (e) {
+            if (waTab) waTab.close();
+            alert(`${saved ? 'The suggestion was saved, but NOT sent' : 'The suggestion was not saved'}:\n${e instanceof Error ? e.message : e}`);
+        } finally {
+            setSendingSuggestion(false);
         }
     };
 
@@ -1359,6 +1415,10 @@ Your professional chauffeur will contact you shortly via WhatsApp/Call. Have a s
         const contractNote = booking.contract_id ? '\n\n📋 This trip is part of your active Monthly Contract.' : '';
 
         const opts = readVehicleOptions(booking.vehicle_options);
+        if (isSuggestionOpen(opts)) {
+            openWhatsApp(booking.customer_phone, suggestionText(booking, opts));
+            return;
+        }
         if (opts.length > 1 && !opts.some(o => o.selected)) {
             openWhatsApp(booking.customer_phone, `Hi ${booking.customer_name}! Here are the vehicle options for your trip *${booking.pickup_location} → ${booking.destination}* on ${booking.pickup_date}. These are alternatives for the *same trip*, please choose one:
 
@@ -1645,6 +1705,7 @@ Please let us know if you would like to proceed with the booking. *Taxi Service 
     return (
         <div className="text-gray-900 p-4 md:p-6 max-w-full xl:max-w-7xl mx-auto w-full">
             <DriverMessageDialog booking={driverMsgBooking} onClose={() => setDriverMsgBooking(null)} />
+            <SuggestVehicleDialog booking={suggestFor} vehicles={dynamicVehicleOptions} busy={sendingSuggestion} onClose={() => setSuggestFor(null)} onSend={sendSuggestion} />
             {/* Real-time New Booking Alert */}
             {newBookingAlert && (
                 <div className="fixed top-20 right-4 z-50 animate-in fade-in slide-in-from-right-4">
@@ -2415,7 +2476,7 @@ Please let us know if you would like to proceed with the booking. *Taxi Service 
                                 <Button variant="outline" size="sm" onClick={openReturnTripPrompt} className="bg-white text-blue-600 hover:bg-blue-50 border-blue-200">
                                     <ArrowUpDown className="w-4 h-4 mr-2" /> Return Trip
                                 </Button>
-                                <Button variant="outline" size="sm" onClick={() => setIsEditing(true)} className="bg-white text-gray-700 hover:bg-gray-50 border-gray-200">
+                                <Button variant="outline" size="sm" onClick={() => { setEditedBooking(selectedBooking); setIsEditing(true); }} className="bg-white text-gray-700 hover:bg-gray-50 border-gray-200">
                                     <Edit2 className="w-4 h-4 mr-2" /> Edit Details
                                 </Button>
                             </div>
@@ -3021,6 +3082,11 @@ Please let us know if you would like to proceed with the booking. *Taxi Service 
                                                 <Badge variant="outline" className="text-sm bg-white border-gray-200 text-gray-900 font-medium">
                                                     {selectedBooking.vehicle_type}
                                                 </Badge>
+                                            )}
+                                            {!isEditing && ['pending', 'quote_sent'].includes(selectedBooking.status) && (
+                                                <Button size="sm" variant="outline" onClick={() => setSuggestFor(selectedBooking)} className="mt-2 flex h-8 text-xs font-bold border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100">
+                                                    <Repeat className="w-3.5 h-3.5 mr-1.5" /> Suggest Another Car
+                                                </Button>
                                             )}
                                         </div>
                                         <div>

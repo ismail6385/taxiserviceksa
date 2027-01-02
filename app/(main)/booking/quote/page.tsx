@@ -9,7 +9,7 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { hasStructuredReturnLeg, getReturnRoute } from '@/lib/booking-validation';
-import { readVehicleOptions, TRIP_LABEL, formatOptionPrice } from '@/lib/vehicle-options';
+import { readVehicleOptions, TRIP_LABEL, formatOptionPrice, isSuggestionOpen, suggestionIntro, sameVehicle } from '@/lib/vehicle-options';
 
 interface Booking {
     id: string;
@@ -62,6 +62,13 @@ function QuoteContent() {
             });
     }, [ref]);
 
+    // Several vehicles quoted for this same trip: the customer picks one.
+    const options = readVehicleOptions(booking?.vehicle_options).filter(o => o.price > 0);
+    const choosing = options.length > 0 && !options.some(o => o.selected);
+    // Only one car offered: nothing to choose between, so it starts ticked.
+    const picked = choosing ? options.find(o => o.id === chosenOption) || (options.length === 1 ? options[0] : null) : null;
+    const suggestion = isSuggestionOpen(options);
+
     const acceptQuote = async () => {
         if (!booking) return;
         setAccepting(true);
@@ -69,7 +76,7 @@ function QuoteContent() {
             const res = await fetch('/api/booking/accept-quote', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ bookingId: booking.id, optionId: chosenOption })
+                body: JSON.stringify({ bookingId: booking.id, optionId: picked?.id ?? null })
             });
             if (!res.ok) {
                 const data = await res.json().catch(() => ({}));
@@ -119,10 +126,6 @@ function QuoteContent() {
     if (!booking) return null;
 
     const curr = booking.currency || 'SAR';
-    // Several vehicles quoted for this same trip: the customer picks one.
-    const options = readVehicleOptions(booking.vehicle_options).filter(o => o.price > 0);
-    const choosing = options.length > 0 && !options.some(o => o.selected);
-    const picked = choosing ? options.find(o => o.id === chosenOption) || null : null;
     const price = choosing ? null : booking.total_price ? Number(booking.total_price).toFixed(2) : null;
     const refId = `#${booking.id.slice(0, 8).toUpperCase()}`;
     const returnLine = booking.has_return_trip
@@ -213,14 +216,18 @@ function QuoteContent() {
                 {/* Vehicle options: alternatives for the same trip */}
                 {choosing && (
                     <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-5 mb-6">
-                        <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Choose Your Vehicle</p>
-                        <p className="text-xs text-gray-500 mb-3">These are alternative vehicles for the <b>same trip</b>, not separate bookings. Pick one.</p>
+                        <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">{options.length === 1 ? 'Suggested Vehicle' : 'Choose Your Vehicle'}</p>
+                        {suggestion && <p className="text-sm text-gray-800 mb-3">{suggestionIntro(booking.vehicle_type, options)}</p>}
+                        {options.length > 1 && <p className="text-xs text-gray-500 mb-3">These are alternative vehicles for the <b>same trip</b>, not separate bookings. Pick one.</p>}
                         <div className="space-y-2" role="radiogroup" aria-label="Vehicle options">
                             {options.map((o, i) => (
-                                <label key={o.id} className={`flex items-center gap-3 rounded-xl border-2 p-3 cursor-pointer transition-colors ${chosenOption === o.id ? 'border-primary bg-primary/10' : 'border-gray-100 hover:border-gray-300'}`}>
-                                    <input type="radio" name="vehicle-option" className="accent-black w-4 h-4" checked={chosenOption === o.id} onChange={() => { setChosenOption(o.id); setError(''); }} />
+                                <label key={o.id} className={`flex items-center gap-3 rounded-xl border-2 p-3 cursor-pointer transition-colors ${picked?.id === o.id ? 'border-primary bg-primary/10' : 'border-gray-100 hover:border-gray-300'}`}>
+                                    <input type="radio" name="vehicle-option" className="accent-black w-4 h-4" checked={picked?.id === o.id} onChange={() => { setChosenOption(o.id); setError(''); }} />
                                     <div className="flex-1 min-w-0">
-                                        <p className="text-sm font-bold text-gray-900">{i + 1}. {o.vehicle}</p>
+                                        <p className="text-sm font-bold text-gray-900">{options.length > 1 ? `${i + 1}. ` : ''}{o.vehicle}</p>
+                                        {suggestion && (o.suggested || sameVehicle(o.vehicle, booking.vehicle_type)) && (
+                                            <p className="text-[11px] font-bold text-amber-700">{o.suggested ? 'Our suggestion' : 'Your requested car'}</p>
+                                        )}
                                         <p className="text-[11px] text-gray-500">{TRIP_LABEL[o.trip]}{o.notes ? ` · ${o.notes}` : ''}</p>
                                     </div>
                                     <p className="text-base font-black text-gray-900 whitespace-nowrap">{formatOptionPrice(o)}</p>
