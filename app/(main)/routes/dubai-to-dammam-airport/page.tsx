@@ -8,12 +8,12 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import WhatsAppIcon from '@/components/WhatsAppIcon';
 import RouteQuoteCard from '@/components/routes/RouteQuoteCard';
 
-// Same fare, distance and inclusions as /routes/dubai-dammam/, which already
+// Same distance and inclusions as /routes/dubai-dammam/, which already
 // offers DMM as a drop-off. This page is about catching (or meeting) a flight.
 const PAGE_URL = 'https://taxiserviceksa.com/routes/dubai-to-dammam-airport/';
 const PHONE = '+966575806733';
-const PRICE = 4500;
-const PRICE_TEXT = '4,500 SAR';
+const PRICE = 5000; // owner, 2027-01-02
+const PRICE_TEXT = '5,000 SAR';
 const SUV = 'GMC Yukon XL / Denali'; // booking-system vehicle name (lib/supabase.ts)
 const DMM = 'King Fahd International Airport (DMM)';
 const DXB = 'Dubai International Airport (DXB)';
