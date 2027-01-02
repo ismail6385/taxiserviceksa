@@ -525,6 +525,7 @@ export default function DubaiDammamRoutePage() {
                             ['Abu Dhabi to Dammam taxi', '/routes/abu-dhabi-dammam/'],
                             ['Riyadh to Dubai taxi', '/routes/riyadh-dubai/'],
                             ['Doha to Dammam taxi', '/routes/doha-dammam/'],
+                            ['Dubai to Dammam Airport (DMM)', '/routes/dubai-to-dammam-airport/'],
                             ['Dammam Airport taxi', '/dammam-airport-taxi/'],
                             ['Taxi in Dammam', '/locations/dammam/'],
                             ['Taxi in Al Khobar', '/locations/al-khobar/'],

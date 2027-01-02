@@ -359,6 +359,7 @@ export default function RiyadhToDammamAirportPage() {
                     <div className="flex flex-wrap gap-2">
                         {[
                             ['Dammam Airport taxi', '/dammam-airport-taxi/'],
+                            ['Dubai to Dammam Airport', '/routes/dubai-to-dammam-airport/'],
                             ['Riyadh to Dammam city', '/routes/riyadh-dammam/'],
                             ['Dammam to Riyadh', '/routes/dammam-riyadh/'],
                             ['Dammam Airport to Al Khobar', '/routes/dammam-airport-to-khobar/'],

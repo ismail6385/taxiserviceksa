@@ -34,6 +34,7 @@ const EXCLUDED_SLUGS = new Set([
     'khobar-to-dammam-airport',
     'kuwait-to-dammam-airport',
     'riyadh-to-dammam-airport',
+    'dubai-to-dammam-airport',
     'riyadh-to-jeddah-airport',
 ]);
 
@@ -79,7 +80,7 @@ const ROUTE_SLUGS = [
     'dammam-bahrain', 'dammam-doha', 'dammam-dubai', 'dammam-jeddah', 'dammam-kuwait', 'dammam-madinah',
     'dammam-makkah', 'dammam-muscat', 'dammam-riyadh',
     'dammam-sharjah', 'doha-dammam', 'doha-jeddah', 'doha-madinah', 'doha-makkah', 'doha-riyadh',
-    'dubai-dammam', 'dubai-jeddah', 'dubai-madinah', 'dubai-makkah', 'dubai-riyadh',
+    'dubai-dammam', 'dubai-jeddah', 'dubai-madinah', 'dubai-makkah', 'dubai-riyadh', 'dubai-to-dammam-airport',
     'jeddah-abha', 'jeddah-abu-dhabi', 'jeddah-alula', 'jeddah-amman', 'jeddah-bahrain', 'jeddah-dammam', 'jeddah-doha', 'jeddah-dubai',
     'jeddah-kuwait', 'jeddah-madinah', 'jeddah-makkah', 'jeddah-makkah-old', 'jeddah-muscat', 'jeddah-riyadh',
     'jeddah-sharjah', 'jeddah-taif', 'jeddah-to-dar-al-taqwa-madinah', 'jeddah-to-fairmont-makkah',

@@ -245,6 +245,7 @@ const intlCityPairs = [
     { slug: 'dubai-madinah', from: 'Dubai', to: 'Madinah' },
     { slug: 'dubai-makkah', from: 'Dubai', to: 'Makkah' },
     { slug: 'dubai-riyadh', from: 'Dubai', to: 'Riyadh' },
+    { slug: 'dubai-to-dammam-airport', from: 'Dubai', to: 'Dammam Airport (DMM)' },
     { slug: 'jeddah-abu-dhabi', from: 'Jeddah', to: 'Abu Dhabi' },
     { slug: 'jeddah-amman', from: 'Jeddah', to: 'Amman' },
     { slug: 'jeddah-bahrain', from: 'Jeddah', to: 'Bahrain' },
